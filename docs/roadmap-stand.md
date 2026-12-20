@@ -2,19 +2,186 @@
 
 **16. Dezember 2026 · OpenHealth 10.0.0-alpha.1 · Schema 17 · Basisversion für synthetische Daten**
 
-## Zusätzliche Laborfunktionen im Quellstand mit Schema 18
+Die folgenden Laborproben beziehen sich auf den Entwicklungszweig mit Schema 25. Die genannten Testskripte und Module setzen den jeweiligen Laborstand voraus. Das öffentliche Paket 10.0.0-alpha.1 enthält den weiter unten beschriebenen Basisumfang.
 
-Die drei folgenden Versuche sind im Entwicklungszweig unabhängig von den Abrechnungsschritten 11.0 und 12.0 nutzbar. Die Nummern bezeichnen die jeweiligen Ziele. Für den Testbetrieb der ersten beiden Funktionen braucht die Installation `SEED_DEMO=true`. Die bisherigen 61 Laborschritte der Basisversion sind unten getrennt dokumentiert.
+## Privatpraxis Pakete 21 bis 23
+
+**20. Dezember 2026 · [Fachroadmap](roadmap-privatpraxis.md#pakete-21-bis-23) · [Bedienung](privatpraxis-21-23.md)**
+
+| Probe | Beobachtung mit synthetischen Daten |
+| --- | --- |
+| Tagesabschluss | Acht Termine, drei Klärfälle. Zwei gleichzeitige Nachträge ergaben eine Buchung und einen Konflikt. Danach blieben zwei Klärfälle, vier verbrauchte Einheiten und fünf Positionen im Monatslauf. Empfang, reduzierte Abrechnungssicht und entzogene Vertretung wurden getrennt geprüft. |
+| Gebühren | Die siebte Einheit wurde über Jahreswechsel und zwei Kontingente hinweg erkannt. Entwurf, Rechnung, Storno und Neuausstellung erhöhten den Zähler nicht zusätzlich. 85 analog ergab für einen Ansatz 67,03 € in Einzelentwurf und Monatslauf. Der PDF-Inhalt blieb nach einer Änderung des Prüfstatus erhalten. Die separate Berichtsleistung erzeugte keine Sitzung. |
+| Kostenplan | 12 × 100 € ergaben bei 70 % für zwölf und 30 % für acht Sitzungen 1.080 € erwartete Erstattung und 120 € ungeklärten Anteil. Die Verlängerung änderte den alten Plan nicht. Das PKV-Schreiben enthielt weder Gutachtertext noch Beihilfeaktenzeichen. Ablehnung, Nachreichung, Folgeantrag und Selbstzahlung wurden geprüft. |
+
+**Prüfumgebung** · In isolierten Projektkopien liefen 112 Servertests einschließlich der sechs neuen Fälle (`server/modules/private-closing.test.ts`) mit temporärem PostgreSQL sowie die beiden Prüfungen von `npm run test:private-recovery` erfolgreich. Die TypeScript-Prüfungen für den Server, die neuen Tests und die beteiligten Fachansichten bestanden. In der Browserprobe mit den drei React-Komponenten und lokalem Testserver wurden unter anderem die getrennte Freigabe, der begründete Abschluss und die Begründungspflicht beim vierten Berichtsansatz geprüft.
+
+**Grenzen** · Ausgelagerte Quelldateien verhinderten den vollständigen Frontend-Build. Beim Vergleich mit dem früheren lokalen App-Einstieg blieben die Diagnosen der unvollständigen Kopie unverändert. Vor einer Praxisfreigabe den vollständigen Stand prüfen, Gebühren unabhängig nachrechnen und die Formulare fachlich abnehmen. Alle Ausgaben bleiben Laborfassungen.
+
+## Betriebsprobe der Privatpraxis
+
+**20. Dezember 2026 · Fachroadmap, Paket 20 · Laborprobe bestanden**
+
+OpenHealth 10.0.0-alpha.1 mit Schema 25 im Entwicklungszweig. Geprüft wurden Psychotherapie 1.2.0, Therapieplanung 1.0.0, Abrechnung 1.2.0 und Privatpraxis mit Wechsel von 1.1.0 auf 1.2.0. Der [Ablauf und die Zuständigkeiten](betriebsprobe-privatpraxis.md) gehören zur Probe. Wiederholbar mit `npm run test:private-recovery`.
+
+Der Leistungsmonat umfasste den 1. bis 30. November 2026. Am Prüftag wurden die drei Musterfälle PKV, Beihilfe und Selbstzahlung abgerechnet. Die Serverprobe (`scripts/private-month.mjs`) hat den Ausgangsbestand mit einer leeren zweiten PostgreSQL-Instanz nach Sicherung und Wiederherstellung verglichen.
+
+| Prüfgröße | Vor Sicherung | Nach Wiederanlauf |
+| --- | ---: | ---: |
+| Abgeschlossene Sitzungen und Leistungen | 9 / 9 | 9 / 9 |
+| Zusagen und Vereinbarungen / verbleibende Einheiten | 3 / 6 | 3 / 6 |
+| Rechnungen / Summe | 3 / 904,95 € | 3 / 904,95 € |
+| Zahlungen / Summe | 2 / 502,20 € | 2 / 502,20 € |
+| Offene Forderungen | 402,75 € | 402,75 € |
+| Empfangsaufgaben / davon offen | 3 / 1 | 3 / 1 |
+
+**Rechte und Freigaben** · Die Vertretung kann nach Widerruf auch mit neuer Anmeldung keine der drei Akten öffnen. Die Abrechnung behält die Saldenansicht und darf nach dem Entzug keine Zahlungen mehr buchen. Die IT darf die Akten nicht aufrufen. Der bereits widerrufene persönliche Zugang bleibt gesperrt. Beim Wiederanlauf wurden wie vorgesehen die Aushilfe gesperrt und alle alten Anmeldungen beendet. Der zuvor offene App-Zugang und sein Kalenderlink sind abgelaufen.
+
+**Gegenprüfung** · Der unabhängige Python-Prüfer (`scripts/check-private-month.py`) hat drei Aktenkopien mit 85 Moduleinträgen, einem freigegebenen Original und dem Ausstieg abgeglichen. Der Prüfer wies einen falschen Archivfingerabdruck, eine abweichende Rechnungsnummer und zwei vertauschte Aktenkopien ab. Der Ausstieg entfernt bei privaten Kontakten auch Push-Abonnements und die Prüfwerte für Kalenderzugänge.
+
+**Entscheidung** · Keine ungeklärte Abweichung im abschließenden Laborlauf. Keine Freigabe für echte Patientendaten. Eine unabhängige Standortprobe mit realen Rolleninhabern, Identitätsdienst, gesicherter Schlüsselrückgabe und vollständigem Installationsupdate steht aus. Die noch offenen externen Prüfungen der [Fachroadmap](roadmap-privatpraxis.md) behalten ihren Status.
+
+## Zusätzliche Laborfunktionen ab Schema 18
+
+Die Tabelle trennt lokale Proben im Entwicklungszweig mit Schema 25 von ausstehenden Prüfungen. Die Nummern bezeichnen Planungsziele. Für Quartalslabor, KIM und Videosprechstunde die Testinstallation mit `SEED_DEMO=true` verwenden. Die bisherigen 61 Laborschritte der Basisversion sind unten getrennt dokumentiert.
 
 | Ziel | Im Quellstand erprobt | Nächster Nachweis |
 | --- | --- | --- |
+| [11.0 · Privatrechnung](#103-bis-106--kontingent-brief-und-privatrechnung) | Getrennte Rollen prüfen Termin, Antrag, Restkontingent, Brief und Rechnung. Nach 80 Euro Teilzahlung auf 120 Euro bleiben 40 Euro im Mahnentwurf. | Fachliche und steuerliche Prüfung von Formularen, Gebühren und Mahnablauf |
+| [12.0 · KV-Quartal](#111-bis-116--kv-quartalsprobe) | Zehn synthetische Fälle, zwei korrigierte Kennungen, acht unveränderte Fälle und eine simulierte Quittung im internen Testformat. | Offizielles Prüfmodul, gepflegte EBM-Stände und unabhängige Gegenprüfung |
 | [13.0 · KIM und eArztbrief](kim.md) | Zwei Testbestände tauschen verschlüsselte Briefdateien aus. Freigabe, Quittung, Antwort und bestätigte Aktenzuordnung bleiben getrennt. Unklare Identitäten und abweichende Anlagen sperren die Übernahme. | TI-Testzugang, unabhängige Gegenstelle, Signatur und Prüfung des Primärsystems |
-| [14.0 · Videosprechstunde](video.md) | Zwei Browser verbinden sich per WebRTC. Nach Abbruch, neuer Zutrittsprüfung und Fortsetzung erhält der Termin genau einen Akteneintrag. Die Buchung einer Leistung bleibt offen. | Anbieteranbindung, zwei physische Geräte und fachliche Abrechnungsprüfung |
-| [15.0 · Sitzungsprotokoll](session-protocol.md) | Die Fachkraft prüft jeden vorgeschlagenen Abschnitt am Original. Bei Ausfall des lokalen Modells bleibt der Entwurf manuell bearbeitbar. Die automatisierten Tests verwenden simulierte Modellausgaben. | Auf Zielhardware zwanzig Fallpaare bearbeiten, Zeiten und Korrekturen erfassen und durch zwei Fachkräfte prüfen lassen |
+| [14.0 · Videosprechstunde](video.md) | WebRTC, Umbuchung, erneuter Einlass und getrennte Leistungsfreigabe sind mit zwei Browsern erprobt. Die MeetOne-Probe simuliert die Gegenstelle. | Testmandant beim Anbieter, zwei physische Geräte und fachliche Abrechnungsprüfung |
+| [15.0 · Sitzungsprotokoll](session-protocol.md) | Die Fachkraft prüft jeden vorgeschlagenen Abschnitt am Original. Bei Ausfall des lokalen Modells bleibt der Entwurf manuell bearbeitbar. Die Protokolltests simulieren Modellausgaben. Der [separate Vergleich für Gutachterentwürfe](psychotherapie-modellvergleich.md) verwendet lokale Modelle. | Auf Zielhardware zwanzig Fallpaare bearbeiten, Zeiten und Korrekturen erfassen und durch zwei Fachkräfte prüfen lassen |
 
-Die Anwendung migriert beim Start auf Schema 18. Eine Wiederherstellung entfernt alte Videoeinladungen und deaktiviert den Testdienst. Der Archivleser prüft die Bezüge zwischen Videoterminen und Einträgen. Der Aktenverlauf enthält für KIM nur den Herkunftsnachweis. Die Briefinhalte bleiben im getrennt geschützten Postfach.
+Im Entwicklungszweig ergänzt Schema 25 die verschlüsselten Videoaufgaben. Die Basisversion bleibt separat ausgewiesen. Eine Wiederherstellung entfernt alte Videoeinladungen und deaktiviert den Testdienst. Der Archivleser prüft die Bezüge zwischen Videoterminen und Einträgen. Der Aktenverlauf enthält für KIM nur den Herkunftsnachweis. Die Briefinhalte bleiben im getrennt geschützten Postfach.
 
 Die [Roadmap](../ROADMAP.md) hat 15 Kapitel. Die Versionsnummer kennzeichnet den Entwicklungszweig. Für eine Praxisfreigabe von 1.0 fehlen weiterhin ein Pilotstandort, die Beobachtungszeit, unabhängige Prüfungen und verbindliche Verantwortung. Die neuen Laborfunktionen erweitern diesen Freigabeumfang nicht.
+
+## 10.1 · Vom Kalender zur Privatsitzung
+
+**19. Dezember 2026 · Privatpraxis 1.2.0 · synthetische Fälle**. Die Serverprobe (`server/modules/private-appointment.test.ts`) verwendet getrennte Konten für Empfang, Behandlung und Leistungsprüfung. Die Browserprobe (`scripts/private-appointment-browser.mjs`) prüft den Einstieg im Kalender und den Abschluss auch bei 390 Pixeln Breite.
+
+1. In der [eingerichteten Privatpraxis](privatpraxis.md#einrichten) haben beide Personen den Namen Kim Berg und je eine eigene Kostenzusage. Die Behandlung öffnet den Termin um 10 Uhr für die erste Kim, geboren am 21.01.1988.
+2. Der Empfang sagt den Termin ab und vergibt die Zeit über die Warteliste an die zweite Kim, geboren am 17.05.1995. **Zur Privatsitzung** im alten Dialog zeigt einen Hinweis. Die neue Buchung hat eine eigene Kennung.
+3. Über **Zurück zum Kalender** den neuen Termin öffnen und das Geburtsdatum prüfen. **Zur Privatsitzung → Termin zuordnen** reserviert nach Bestätigung eine Einheit im gewählten Kontingent. Bei bestehender Zuordnung entfällt die Auswahl. Unter **Sitzung abschließen** die Dokumentation ergänzen und Ziffer, Menge und Verbrauch bestätigen.
+4. Die erste Akte bleibt ohne Sitzung und Leistung. In der zweiten Akte verbraucht eine bestätigte Sitzung eine Einheit. Die Abrechnung kann die Leistung ohne Gesprächsnotiz lesen. Ein erneuter Abschluss scheitert. In der [Praxissteuerung](privatpraxis.md#praxissteuerung) erscheint einmal GOP 870 mit dem Testwert 100,55 € als vorgemerktes Honorar. Es wurde noch keine Rechnung ausgestellt.
+
+Für die Wiederholung eine separate PostgreSQL-Testdatenbank in `TEST_DATABASE_URL` verwenden. Die Browserprobe benötigt außerdem den gebauten Webclient, Playwright und Chromium.
+
+```sh
+node --import tsx --test server/modules/private-appointment.test.ts
+node --import tsx --test scripts/private-appointment-browser.mjs
+```
+
+Die [Zielprobe bis zum Zahlungseingang](#103-bis-106--kontingent-brief-und-privatrechnung) führt den Fall fort. Die fachliche Prüfung der Gebühren bleibt offen.
+
+## 10.2 · Sams Therapieantrag
+
+**19. Dezember 2026 · Therapieplanung 1.0.0 · synthetischer Fall**. Die Serverprobe (`server/modules/ptv2.test.ts`) und die Browserprobe (`scripts/ptv2-browser.mjs`) vergleichen den PTV-2-Entwurf mit der internen Testvorlage OH-PTV2/1 (`examples/ptv2-sam.json`).
+
+1. In Sams [Therapieplanung](https://docs.openhealth.whatifthis.works/start/practice/) unter **Unterlagen → PTV 2 vorbereiten** die Übernahme aus der Akte prüfen. Für den 10.03.2025 erscheinen KZT 1, Verhaltenstherapie, Einzel und F40.1 mit Fassung 2025. Später erfasste ältere Befunde überschreiben diese Angaben nicht.
+2. **Erstantrag** wählen und die Einheiten leer lassen. Das markierte Pflichtfeld verhindert das Speichern. Nach Eingabe von sechs Einheiten speichern und die **Druckvorschau** öffnen. Alle zehn Zeilen stimmen mit der Vorlage überein, einschließlich Chiffre M170595 und Testkasse Mitte.
+3. Auch Druckansicht und PDF-Kontrollblatt enthalten weder Klarnamen noch Anschrift, Wiedervorlage oder private Notizen. Ein Nachtrag zum Arbeitsblatt sperrt die Ausgabe auch bei bereits geöffneter Vorschau. Die Serverprobe prüft zusätzlich eine fehlende Kasse, vertauschte Akten und fehlende Rechte.
+
+Für die Wiederholung gelten dieselben Testvoraussetzungen wie bei 10.1.
+
+```sh
+node --import tsx --test server/modules/ptv2.test.ts
+node --import tsx --test scripts/ptv2-browser.mjs
+```
+
+Die fachliche Freigabe der Vorlage, der Positionsabgleich am Original und die Prüfung weiterer Antragsfälle stehen aus. Der Test versendet keinen Antrag und erzeugt keine Bewilligung.
+
+## 10.3 bis 10.6 · Kontingent, Brief und Privatrechnung
+
+**19. Dezember 2026 · Synthetische Zielprobe für 11.0**. Die Serverprobe (`server/modules/therapy-v10.test.ts`) und die Browserprobe (`scripts/therapy-v10-browser.mjs`) trennen Empfang, Behandlung und Abrechnung. Die Testfälle (`server/therapy-v10-fixture.ts`) verwenden die Module Psychotherapie, Therapieplanung, Privatabrechnung und Privatpraxis.
+
+1. **10.3 · Sam.** Den Antrag mit der Kontrollliste (`examples/ptv2-sam.json`) vergleichen. Die Bewilligung separat eintragen. Von sechs bewilligten Einheiten sind fünf verbraucht. Zwei gleichzeitige Anfragen für die letzte Einheit ergeben eine Reservierung. Die Akte zeigt fünf verbrauchte, eine geplante und null frei planbare Einheiten. Nach der Absage ist wieder eine frei. Bei höchstens einer frei planbaren Einheit bietet die Akte **Folgeantrag vormerken** an. Auch bei zwei gleichzeitigen Bestätigungen entsteht pro Kontingent nur ein Antrag mit Wiedervorlage.
+2. **10.4 · Behandlungsverlauf.** In **Protokolle und Briefe** je eine persönliche Vorlage mit allgemeinen Bausteinen anlegen. Eine dokumentierte Sitzung um ein internes Protokoll ergänzen. Für den Brief nur Anrede und Plan auswählen, Vorschau prüfen und bestätigen. Der Zwischenbericht bleibt nach einer neuen Vorlagenversion unverändert. Der Empfang sieht nur den Bearbeitungsstand.
+3. **10.5 · Kim.** Unter **Privatabrechnung → Leistungen** die bestätigte GOP-Position 870 mit Faktor 2,50 und Testbegründung übernehmen. Die Rechnung enthält eine Position über 109,29 € und keinen Gesprächsverlauf. Fehlende Begründung, geänderte Gebührenfassung und doppelte Leistung sperren den Entwurf. Nach Zahlung von 109,29 € beträgt der Saldo 0,00 €.
+4. **10.6 · Separater Zahlungsfall.** Von 120,00 € sind 80,00 € bezahlt. Bei überschrittener Frist enthält der Mahnentwurf 40,00 €. **Strittig · zurückstellen** sperrt die Ausgabe bis zur begründeten Aufhebung. Eine weitere Zahlung oder ein Storno sperrt auch eine geöffnete Vorschau. Die lokale PDF-Ausgabe ändert die Mahnstufe nicht.
+
+Die folgenden Vergleichswerte gelten für je eine Position der lokalen [Gebührenauswahl](gebuehren.md) in Fassung 2026.12, Auswahl 1. Die Abrechnungsfachkraft muss die Auswahl und die Beträge noch unabhängig prüfen.
+
+| Auswahl | Punkte | Faktor | Erwarteter Betrag |
+| --- | ---: | ---: | ---: |
+| GOÄ 1 | 80 | 1,00 | 4,66 € |
+| GOÄ 3 | 150 | 2,30 | 20,11 € |
+| GOP 870 | 750 | 2,30 | 100,55 € |
+| GOP 870 | 750 | 2,50 | 109,29 € |
+
+Für die Wiederholung gelten die Testvoraussetzungen aus 10.1.
+
+```sh
+node --import tsx --test server/modules/therapy-v10.test.ts
+node --import tsx --test scripts/therapy-v10-browser.mjs
+```
+
+Die [Zielprobe 11.0](roadmap-10-20.md#110--vom-termin-zur-privatrechnung) bleibt auf Testdaten beschränkt. Fachteam, Abrechnungsfachkraft und steuerliche Beratung prüfen noch Formularfassungen, Rollen, Gebühren, Belege und Mahnablauf. Es gibt keinen Versand und keine echte Forderung.
+
+## 11.1 bis 11.6 · KV-Quartalsprobe
+
+**20. Dezember 2026 · Lokaler Teil der [Zielprobe 12.0](roadmap-10-20.md#120--kv-abrechnung-für-psychotherapie)**. Die zehn synthetischen Fälle (`server/kv-fixture.ts`) prüfen den Weg von der bestätigten Sitzung bis zum simulierten Eingang. Das Ergebnis gilt für das lokale Testprofil. Die unabhängige Prüfstelle, ein offizielles Prüfmodul, die Pflege aktueller EBM-Stände und die Freigabe für echte Daten bleiben offen. Es findet keine Einreichung statt.
+
+Im Testbetrieb mit `SEED_DEMO=true` die Module **Psychotherapie**, **Therapieplanung** und **Kassenfall und TI** aktivieren. Unter **Kontingente → Psychotherapie → KV-Abrechnung · Quartalslabor** arbeiten. Der Zugriff erfordert die vollständigen Leserechte für den Verlauf, die Versicherungsnachweise, Diagnosen und Leistungen. Schreiben und Export sind separat geschützt. Der Pilotbetrieb und eingeschränkte Vertretungszugänge sind ausgeschlossen.
+
+| Schritt | Lokale Prüfung | Ergebnis |
+| --- | --- | --- |
+| 11.1 | Testquartal 2026-Q1, KV-Test Nord, OH-TEST-2026-Q1/1, OH-ADT-Prüfung/1 und Zuständigkeit festlegen | Der Stand 2025-Q4 wird abgewiesen. Die Testbereiche und die Stände für 2026 sind interne Übungsdaten. |
+| 11.2 | Pro Fall Testkennungen für Betriebsstätte und behandelnde Person erfassen. Den Versicherungsnachweis und die Diagnose aus der Akte prüfen. | Der Leistungstag bestimmt den geltenden Nachweis. Beide Kostenträger bleiben im Verlauf. Fehlende Angaben sperren den Fall. |
+| 11.3 | Den Vorschlag aus der Sitzungsdauer prüfen und übernehmen. | Das Labor meldet fehlende Bewilligung, überschrittenes Kontingent, Zeit, Dublette und das vereinbarte Ausschlusspaar 35151 und 35152 getrennt. Privatleistungen fehlen im Export. |
+| 11.4 | In zehn Fällen je einmal 35150 am 08.01.2026 exportieren. | Die erste Fassung enthält zwei Meldungen. Bei Fall 09 ist die Betriebsstätte TEST-BS-00 im Feld 9903 unbekannt, bei Fall 10 die behandelnde Person TEST-BH-00 im Feld 9904. |
+| 11.5 | Aus beiden Meldungen **Fall korrigieren** wählen. Jeweils die Endung 00 auf 01 ändern und erneut prüfen. | Die zweite Fassung enthält zehn Fälle und zehn Leistungen ohne offene Meldung. Acht Fälle bleiben unverändert. Die erste Datei bleibt abrufbar. |
+| 11.6 | Fallzahl und Leistungsmenge abgleichen, freigeben, Übergabe simulieren und Testquittung erfassen. | Bis zur Rückmeldung bleibt der Eingang ungeklärt. Zwei zeitgleiche Quittungen schließen nur einmal ab. Eine begründete Wiederöffnung erfasst einen Nachzügler genau einmal. |
+
+Die Datei `OH-KVDT-TEST/1` enthält pro Fall private Laborfelder 9900 bis 9906 für Testprofil, Regelstand, Bereich, Betriebsstätte, Behandelnde, Kostenträger je Leistungstag und Diagnosen. Es folgt der [ADT-Feldausschnitt 0101](../shared/interfaces/kvdt.ts). Die Datei enthält Testkennungen, keine Klarnamen oder Sitzungsnotizen. Downloads sind unverschlüsselt.
+
+Die Serverprobe (`server/modules/kv-quarter.test.ts`) benötigt eine separate PostgreSQL-Testdatenbank in `TEST_DATABASE_URL`. Die Browserprobe (`scripts/kv-quarter-browser.mjs`) benötigt zusätzlich den gebauten Webclient, Playwright und Chromium. Sie speichert beide Fassungen unter `output/playwright/`. Das Leseskript (`scripts/kv-countercheck.mjs`) liest die Feldlängen und vergleicht beide Dateien mit der Kontrollliste, ohne den Exportcode oder die Datenbank zu verwenden.
+
+```sh
+npm run build
+node --import tsx --test server/modules/kv-quarter.test.ts
+node --import tsx --test scripts/kv-quarter-browser.mjs
+node scripts/kv-countercheck.mjs output/playwright/TEST-KVDT-2026-Q1-1.txt output/playwright/TEST-KVDT-2026-Q1-2.txt
+```
+
+## 12.1 bis 12.6 · KIM-Postfachprobe
+
+**20. Dezember 2026 · synthetische Fälle.** Zwei OpenHealth-Prozesse laufen mit getrennten PostgreSQL-Schemata, lokalen Datenschlüsseln, Sitzungen und Testakten. Nur der Schlüssel für das [Dateiformat im KIM-Labor](kim.md) ist gemeinsam. Der Versuch enthält keine echten Nachrichten oder Zugangsdaten.
+
+| Stufe | Probe | Ergebnis |
+| --- | --- | --- |
+| 12.1 | Nord fordert bei Süd eine Antwort ohne Personendaten an. Danach fällt ein Server aus und der andere startet mit fehlerhafter Postfachkonfiguration. | Die passende Antwort bestätigt den Rückweg. Bei einer Störung bleiben Kalender und Akte erreichbar. |
+| 12.2 | Dieselbe Nachricht über Süd und West einlesen. Anschließend eine andere Fassung von Anlage.txt prüfen. | Ein Eingang zeigt beide Importwege. Eine neue Nachricht mit geänderter Anlage verlangt eine eigene Prüfung. Abweichender Inhalt unter derselben Kennung sperrt die Ablage. |
+| 12.3 | Für Sam Winter gibt es zwei Akten mit verschiedenen Geburtsdaten. | Ohne passenden Abgleich bleibt die Übernahme gesperrt. Die zweite Akte bleibt leer. Bei ununterscheidbaren Personen müssen zuerst die Stammdaten geklärt werden. |
+| 12.4 | Empfänger oder Anlage wechseln und einen berichtigten Bericht erneut senden. | Die Freigabe gilt nur für die geprüfte Fassung. Der Brief enthält keine interne Sitzungsnotiz. |
+| 12.5 | Den Verbindungsabbruch vermerken, denselben Brief erneut ausgeben und zunächst nur fachlich antworten. | Die Zustellung bleibt bis zur passenden technischen Quittung ungeklärt. Der erneute Import erzeugt keinen zweiten Brief und keinen weiteren Akteneintrag. |
+| 12.6 | Zwei Antworten mit gleichem Betreff in umgekehrter Reihenfolge einlesen. Beide Prozesse neu starten und anschließend im Test eine Ausgangsnachricht entfernen. | Beide Antworten behalten ihren Aktenbezug. Fehlt später das Original, meldet das Postfach die unterbrochene Zuordnung und blendet die Antwort in der Akte aus. |
+
+Die Serverprobe (`server/kim-v12.test.ts`) benötigt eine separate PostgreSQL-Testdatenbank in `TEST_DATABASE_URL`. Für die Browserprobe (`scripts/kim-v12-browser.mjs`) müssen zusätzlich Playwright, Chromium und der gebaute Webclient verfügbar sein.
+
+```sh
+npm run build
+node --import tsx --test server/kim.test.ts server/kim-v12.test.ts
+node --import tsx --test scripts/communication-browser.mjs scripts/kim-v12-browser.mjs
+```
+
+**Offen bleiben** der Zugang eines unabhängigen TI-Partners, die Prüfung des Primärsystems, interoperable eArztbriefe, qualifizierte Signaturen und die Freigabe für den Betrieb.
+
+## 13.1 bis 13.6 · Videoprobe
+
+**20. Dezember 2026 · synthetische Fälle.** Die [Anleitung zur Videosprechstunde](video.md) trennt die lokale WebRTC-Verbindung vom optionalen Anbieterzugang. Zwei Chromium-Fenster verwenden künstliche Bild- und Tonspuren. Das Gastfenster ist 375 Pixel breit. Für den Anbietertest beantwortet eine Testfunktion die Anfragen innerhalb des Testprozesses.
+
+| Stufe | Probe | Ergebnis |
+| --- | --- | --- |
+| 13.1 | Ohne Dienst einen Termin anlegen, einen abgelaufenen Nachweis ablehnen und den Dienst wieder abschalten. | Der Kalender bleibt verfügbar. Die Praxisleitung kann die Freigabe zurückziehen. |
+| 13.2 | Zwei Einladungen gleichzeitig anfordern und die Übergabe an den Anbieter untersuchen. | Eine Einladung gilt. Die Gegenstelle erhält erst nach dem Einlass Zeit, Dauer, technische Einstellungen und eine undurchsichtige Referenz. |
+| 13.3 | Den Termin von 10.30 auf 11.30 Uhr verlegen und den alten Link im Gastfenster öffnen. Die simulierte Gegenstelle verweigert eine Raumsperre. | Der alte Link ist ungültig. Eine offene Anbietersperre bleibt bis zum erfolgreichen Abgleich sichtbar. |
+| 13.4 | Bild und Ton prüfen, Prüfcode vergleichen und einen zweiten Browser am selben Zugang testen. | Nur das zugelassene Gastfenster erhält die Verbindung. Gastgeber- und Gastlink bleiben getrennt. |
+| 13.5 | Mit begonnenem Protokoll unterbrechen und neu einlassen. Bei einem weiteren Termin die Raumerstellung abbrechen und Rückruf wählen. | Der Entwurf bleibt im offenen Dialog erhalten. Der Abschluss muss erneut bestätigt werden. Der Ausfall erzeugt weder Verbrauch noch Leistung. |
+| 13.6 | 40 Minuten und Gesprächsform bestätigen. Danach den privaten Abrechnungsweg prüfen. Im Servertest gleichzeitig zweimal freigeben. | Ein Termin, ein Protokoll und eine Prüfentscheidung. Keine Rechnung und keine Einreichung. |
+
+Die Serverprobe (`server/video-v13.test.ts`) testet die externe Schnittstelle ohne Netzversand. Die [Browserprobe](../scripts/video-browser.mjs) prüft den vollständigen lokalen Weg. Ein echter Testmandant, zwei physische Geräte, Anbieterstatus, Datenschutz und fachliche Abrechnungsregeln bleiben unabhängig zu prüfen.
 
 ## Laborstand 10.0 Alpha
 
@@ -218,7 +385,7 @@ In der [Landesprobe für 10.0 Alpha](landesmodule.md) vergleichen zwei
 Testpraxen Noras Belege für Deutschland und die erfundene Insel Auen.
 Die unabhängige Prüfung durch ein zweites Fachteam steht aus.
 
-Ab 10.1 liegt der Schwerpunkt auf den [Lücken im Vergleich mit Praxissoftware für Psychotherapie](../ROADMAP.md#was-nach-100-vorrang-hat). Die fünf nächsten Vorschläge betreffen Anträge und Privatrechnungen, KV-Abrechnung, KIM, Videosprechstunden und lokale KI für Sitzungsprotokolle. Diese Planung ergänzt keine Laborergebnisse und hat keinen Liefertermin. [Praxisumzug und Heilmittelabrechnung](roadmap-weitere-prueffaelle.md) bleiben als eigene Partnerproben erhalten.
+Ab 10.1 liegt der Schwerpunkt auf den [Lücken im Vergleich mit Praxissoftware für Psychotherapie](../ROADMAP.md#was-nach-100-vorrang-hat). Die fünf nächsten Ziele betreffen Anträge und Privatrechnungen, KV-Abrechnung, KIM, Videosprechstunden und lokale KI für Sitzungsprotokolle. Für den [Kalenderfall 10.1](#101--vom-kalender-zur-privatsitzung) und den [Therapieantrag 10.2](#102--sams-therapieantrag) liegen Laborergebnisse vor. Liefertermine bleiben offen. [Praxisumzug und Heilmittelabrechnung](roadmap-weitere-prueffaelle.md) bleiben als eigene Partnerproben erhalten.
 
 ## Neu in 1.5 Alpha
 
@@ -248,7 +415,7 @@ getrennten Ziel durchführen. Bereits installierte Fachmodule behalten ihre
 Version, bis die Praxis ein Update bestätigt.
 
 1. **Module** öffnen. Physiotherapie 1.1.0 und anschließend **Heilmittel** aktivieren. Mit dem [fertigen Testfall](examples/heilmittel.json) und der [Anleitung](heilmittel.md) die Ausgabe einer Serie und die Antwort der lokalen Teststelle prüfen.
-2. Unter **Patienten** eine Testakte wählen. Die zusätzlichen Reiter sind nach Aktivierung für die Praxisleitung sichtbar. Für Ergotherapie, Logopädie, Hausarzt, Augenheilkunde und Heilpraktiker gibt es [15 Fälle mit Importvorschau](fachmodule.md). Die Beispieldateien werden nicht automatisch in vorhandene Bestände eingespielt.
+2. Unter **Patienten** eine Testakte wählen. Die zusätzlichen Reiter sind nach Aktivierung für die Praxisleitung sichtbar. Für Ergotherapie, Logopädie, Hausarzt, Augenheilkunde, Heilpraktiker, Zahnmedizin und Zahntechnik gibt es [21 Fälle mit Importvorschau](fachmodule.md). Die Beispieldateien werden nicht automatisch in vorhandene Bestände eingespielt.
 3. **Aktensuche** öffnen und eine Wortfolge aus einer gespeicherten Testnotiz eingeben. Am Original prüfen. Ein vertrauliches Dokument mit einem zweiten Konto gegenprüfen. Unter **Module → Formular entwerfen** oder **Aufgaben → Workflows → Regel entwerfen** ein Beispiel ohne Modell ausprobieren.
 4. Für den optionalen [Praxisablauf](praxisablauf.md) mit aktiver Physiotherapie 1.1.0 eine neue Generalprobe anlegen. Unter **Generalprobe → Praxisablauf** je eine Testakte für Desktop und Tablet vorbereiten. Getrennte Prüfkürzel verwenden. Jede Person bearbeitet Verordnung A und lässt die Kontrollserie B unverändert. Der Server wertet die Schritte aus. Dauer und Aktionen für beide Geräte erfassen. Nach dem Start müssen beide Fälle in ihrem aktuellen Stand bestätigt werden.
 5. Für die zweite Fachrichtung außerhalb einer laufenden Pilotsimulation **Psychotherapie 1.2.0** aktivieren. Bei einer installierten Vorversion den [Wechsel von 1.0.0 oder 1.1.0](psychotherapie.md#modulupdate-auf-120) separat prüfen. Die [Testquelle](examples/psychotherapie.json) über **Generalprobe → Datenumzug** einlesen. Unter **Kontingente** die Ansichten für Verwaltung und Behandlung mit getrennten Testkonten vergleichen. Einen Sitzungsentwurf behalten und mit demselben Konto über das Formular erneut öffnen.
@@ -283,7 +450,7 @@ Version, bis die Praxis ein Update bestätigt.
 | 09 · Prüfplan | [Prüfplan](pruefplan.md) und [Register](pruefregister.md) mit Entscheidungen und Folgeprüfung | Verantwortliche für fachliche, rechtliche, technische und datenschutzbezogene Prüfungen bestätigen Umfang und Belege |
 | 10 · Pilot und 1.0 | [Stopp, Abgleich und Wiederaufnahme](pilotbetrieb.md), [Abschlussprüfung](abschlusspruefung.md) | Schriftliche Entscheidung, vier aufeinanderfolgende Wochen, 30 tatsächlich abgeschlossene Serien und [zweiter Standort](zweiter-standort.md) |
 | 11 · Erweiterungen | [Offline-SDK mit Prüfauftrag](sdk-werkstatt.md), [Integrationstest](sdk.md), [Marktplatz](marktplatz.md), [Katalog und Archiv](modulkatalog.md), [Signatur, Spiegel, Sperren und Wasm-Probe](community.md), [OCR-Dienst](suche.md) | Eigenständige Entwicklung durch eine externe Person, unabhängige Gegenprüfung, Vertrauensanker, Rückrufbetrieb und Überprüfung der Isolation |
-| 12 · Fachrichtungen | [Psychotherapie 1.2.0](psychotherapie.md) mit [rollengetrennter Arbeitsliste](kontingentliste.md) und [Entwürfen](modulentwuerfe.md) sowie [fünf deklarative Module](fachmodule.md) | Fachperson pro Disziplin, Rollen, Ausnahmen und Fallabnahmen. Die Augenheilkunde ist ein Beispiel für eine Facharztpraxis |
+| 12 · Fachrichtungen | [Psychotherapie 1.2.0](psychotherapie.md) mit [rollengetrennter Arbeitsliste](kontingentliste.md) und [Entwürfen](modulentwuerfe.md) sowie [sieben deklarative Module](fachmodule.md) einschließlich [Zahnmedizin](https://openhealth.whatifthis.works/roadmap/#zahnarztpraxis) und [Zahntechnik](https://openhealth.whatifthis.works/roadmap/#zahnarztpraxis) | Fachperson pro Disziplin, Rollen, Ausnahmen und Fallabnahmen. Die Augenheilkunde ist ein Beispiel für eine Facharztpraxis |
 | 13 · Austausch und Abrechnung | [Entlassung mit Plan- und Befundabgleich](entlassung.md), [Privatabrechnung](privatabrechnung.md), [Heilmittelprüfung](heilmittel.md), [Geräteeingang](geraeteadapter.md), [GDT, LDT, DICOM und FHIR](austauschlabor.md), [Quartals- und TI-Probe](partnerlabor.md) | Tarife und Steuerfälle abnehmen, Herstellerprofile, Geräte, Annahmestellen, tatsächliche Übertragung und Rückmeldungen je Verfahren mit Partnern testen |
 | 14 · Oberfläche und KI | [Zweisprachige persönliche Übersicht](notfalluebersicht.md), [Haushalt und Abfahrt](haushalt.md), [Übungswoche und Terminfrage](home.md), [Wochenvergleich](wochenvergleich.md), [Patienten-App](patienten-app.md), [Tastatur und schmale Ansicht](tastatur.md), [Arbeitsbereiche](arbeitsbereich.md), [Workflow-Editor](workflows.md), [Aktenfundstellen und OCR](suche.md), [Suchmessung](suchmessung.md), [Entwürfe](entwurfsassistent.md) und [Modelltests](modellprobe.md) | Bedienung mit Nutzenden, Screenreadern und Browserzoom testen, Barrierefreiheit vollständig prüfen, Modelle auf Zielhardware messen und fachlich abnehmen |
 | 15 · Verantwortung | [Entscheidungen](entscheidungen.md), [Wartungsentwurf](wartung.md), [Paketverfahren](releasepaket.md), [Meldeverfahren](../SECURITY.md) | Zuständigkeiten, Budget, getesteter Meldeweg, veröffentlichte Prüfschlüssel und Pflegefristen verbindlich zusagen |
@@ -298,19 +465,19 @@ Der Katalog im Browser bleibt auf deklarative Module beschränkt. Die Wasm-Probe
 
 ## Nächste Entscheidungen
 
-- **Ab 10.1 für Psychotherapie.** Den [ersten Termin- und Abrechnungsfall](roadmap-10-20.md#110--vom-termin-zur-privatrechnung) zwischen Empfang, Behandlung und Abrechnung aufteilen. PTV-Muster, Gebührenfälle und erwartete Ergebnisse vorab mit dem Fachteam abgleichen. Teststellen, Prüfwege und offene Voraussetzungen für KV, KIM und Video getrennt dokumentieren.
+- **Ab 14.1 für Psychotherapie.** Mit zwei Fachkräften die Vergleichsfälle für die lokale Protokollassistenz festlegen. Die [Videoprobe](#131-bis-136--videoprobe) mit einem unabhängigen Anbieter wiederholen. Parallel die [Postfachprobe](#121-bis-126--kim-postfachprobe) mit einem unabhängigen TI-Partner und die [Quartalsprobe](#111-bis-116--kv-quartalsprobe) mit einer externen Prüfstelle abgleichen. Die [Fälle für Sam und Kim](#103-bis-106--kontingent-brief-und-privatrechnung) mit dem Fachteam nachprüfen.
 - **Nächste 30 Tage.** Den Sechs-Einheiten-Fall mit einer interessierten Physiotherapiepraxis anhand erfundener Daten durchgehen. Geräte, vorhandene Software und Zuständigkeiten erfassen. Für die drei häufigsten Abweichungen Nachtests mit erwartetem Ergebnis vereinbaren. Ohne Standort bleiben diese Angaben offen. Parallel die SDK-Werkstatt unabhängig erproben lassen und die Lastproben auf einem weiteren Gerät wiederholen.
 - **Erstes Quartal nach Standortwahl.** Testexport, Zielumgebung, Berechtigungsentzug, Rücksicherung und Ausfallverfahren mit zwei Verantwortlichen prüfen. Abweichungen beheben und wiederholen. Keine Übernahme echter Daten allein aufgrund der Laborergebnisse.
 - **Folgequartal.** Nur nach dokumentierter Zustimmung aller zuständigen Stellen den begrenzten Pilotumfang starten. Beobachtungszeit und Serien anhand der [Kriterien](abschlusspruefung.md) ermitteln. Die Psychotherapie getrennt mit eigenem Fachteam prüfen. Fach- und Partnerfunktionen bleiben unabhängig freizugeben.
 
 ## Gemeinsam geprüfter Bestand
 
-Die [Modulprobe](../scripts/module-rehearsal.mjs) führt alle sechs Dateien in
-einem isolierten Bestand zusammen. Sie prüft 16 Personen, zwei Termine und
-91 importierte Moduleinträge. Mit Freigabe und Ausgabe der Heilmitteldatei
-sind es 93 Einträge. Nach dem Schlüsselwechsel müssen die erneute Ausgabe
+Die [Modulprobe](../scripts/module-rehearsal.mjs) führt alle acht Dateien in
+einem isolierten Bestand zusammen. Sie prüft 22 Personen, zwei Termine und
+118 importierte Moduleinträge. Mit Freigabe und Ausgabe der Heilmitteldatei
+sind es 120 Einträge. Nach dem Schlüsselwechsel müssen die erneute Ausgabe
 bytegleich und alle ursprünglichen Zuordnungen erhalten sein. Nach
-Deaktivierung der sechs Erweiterungen werden Bestand, Prüffassung und
+Deaktivierung der acht Erweiterungen werden Bestand, Prüffassung und
 Zielkennungen mit dem unabhängigen Leser abgeglichen.
 
 ## Prüfprotokoll für 10.0 Alpha

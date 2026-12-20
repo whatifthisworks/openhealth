@@ -1,0 +1,62 @@
+---
+title: Connect a SMART test app
+description: Check the FHIR endpoint, approve patient access and verify a transaction with synthetic records.
+---
+
+> **Development preview.** This exercise requires the schema 25 development build and the `fhir:setup` script. The public 10.0 Alpha release and the online demo cover a smaller set of features. Use synthetic data only.
+
+The [standalone FHIR package](/interfaces/) validates a narrow R4 Observation profile locally. The practice server has a separate FHIR router with session and SMART authorization. Start with a [local development instance](/start/development/) and two synthetic records. Use a disposable database for writes.
+
+## Inspect the server
+
+Use the application's `/api/v1/fhir` base for the browser session. The server also maps `/fhir` into the same router for clients that supply their own headers. Browser cookies are scoped to `/api/v1`. The practice UI sends both the session cookie and `X-OpenHealth-Session`. Request `GET /api/v1/fhir/metadata` with `Accept: application/fhir+json`. Inspect the returned R4 capability statement before choosing a resource or operation. Check the login and origin if the server asks for authentication.
+
+Install Node.js 24, Python 3.9 or later and JDK 17 or later. Run the server fixture from the repository root after `npm ci` with `TEST_DATABASE_URL` set to an isolated test database.
+
+```sh
+npm run fhir:setup
+node --import tsx --test server/fhir.test.ts web/fhir.test.ts server/exchange.test.ts
+```
+
+The setup command installs the local HL7 validator required for writes and profile checks. Set `OPENHEALTH_FHIR_HOME` consistently at setup and server start if you change the default location. For `POST /$validate` inspect the severity in `OperationOutcome.issue` even on HTTP 200. Inspect `docs/fhir-interoperabilitaet.md` before running `npm run fhir:setup` or `npm run fhir:terminology`. Record which profiles and terminology files were actually installed.
+
+## Check app access
+
+Set `OPENHEALTH_SMART_CLIENTS` on the server to a JSON array like this one. Replace the placeholder addresses with those of your controlled HTTPS test client and restart the API.
+
+```json
+[{
+  "client_id": "test-messwerte",
+  "name": "Synthetic test reader",
+  "redirect_uri": "https://app.example.invalid/callback",
+  "launch_uri": "https://app.example.invalid/start",
+  "scopes": ["launch", "launch/patient", "patient/Patient.rs"]
+}]
+```
+
+Read `GET /api/v1/fhir/.well-known/smart-configuration` for endpoint URLs. For a standalone launch use `launch/patient patient/Patient.rs`. Request an authorization code with the registered callback, the FHIR base as `aud`, random `state` of at least 16 characters and PKCE S256. Verify the returned state. Exchange the code and verifier at the token endpoint within 60 seconds of approval. Use the returned patient context and bearer token for the checks below. Keep the authorization response and tokens out of logs.
+
+For a practice-initiated launch, send a session-authenticated `POST /api/v1/smart/launch` with `client_id` and the synthetic record ID in `patient`. Open the returned `url`. Use the single-use launch value within 90 seconds and request `launch patient/Patient.rs`. Confirm that the record stays fixed during approval.
+
+1. Launch the test app. Check its target, requested scopes, duration and selected record on **App-Zugriff prüfen**. Decline once and confirm that no resource is returned.
+2. Repeat and select the first synthetic record. Approve only the required scope. Read that record, then request the second one with the same grant. No data from the second record should be exposed.
+3. Try a write with the read-only grant. It should fail. Request explicit write access for a supported resource in a separate exercise. A user-level grant and a patient-level grant have different boundaries.
+4. Repeat after access expires. Require a fresh authorization before proceeding.
+
+## Check a transaction
+
+Send a POST with `Content-Type: application/fhir+json` and a request body of at most 256 KiB. Start with a one-entry read transaction at the FHIR base. Replace `RECORD-ID` with the FHIR ID returned for the permitted synthetic record.
+
+```json
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    { "request": { "method": "GET", "url": "Patient/RECORD-ID" } }
+  ]
+}
+```
+
+The local transaction parser accepts one to fifty entries. Inspect the result of each entry. Register an appropriate writable scope for a separate client and request a new grant. Then repeat using the project's transaction fixture. Include a conflicting update and verify that no partial change survives. Compare the returned version with a fresh read before retrying.
+
+Capture only synthetic identifiers, response status and the tested resource profile. Passing local checks does not establish interoperability with a partner system. For a separate imaging workflow see [Orthanc and OHIF](/start/imaging/).

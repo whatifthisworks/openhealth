@@ -11,7 +11,21 @@ die erwarteten Unterschiede ihrer regionalen Belege.
 
 ## Änderungen
 
-### Noch nicht veröffentlicht · Schema 18
+### Noch nicht veröffentlicht · Entwicklungszweig mit Schema 25
+
+**20. Dezember 2026** · Die veröffentlichte Basis 10.0.0-alpha.1 bleibt bei Schema 17. Alle folgenden Änderungen sind für synthetische Testfälle vorgesehen. Standortabnahme, fachliche Prüfungen und Freigabe für echte Daten stehen aus.
+
+- [Patientenaufnahme](docs/patientenaufnahme.md) mit eigenen Vorlagen, Anfragen, Nachrücken und Terminangeboten. Die [Patienten-App](docs/psychotherapie-praxis.md#5-patienten-app) ergänzt Umbuchungen, Kalenderabo, einzeln freigegebene Materialien, Rechnungen und getrennte Zugänge für Bezugspersonen.
+- [Psychotherapeutische Privatpraxis](docs/roadmap-privatpraxis.md) mit Kontingenten, mehreren Kostenzusagen, Leistungen, Raten und Mahnsperren. Die [Pakete 21 bis 23](docs/privatpraxis-21-23.md) ergänzen Tagesabschluss, datierte Gebührenregeln und Kostenpläne vor der Zusage. Der [Monatsabschluss](docs/monatsabschluss-privatpraxis.md) und die [Betriebsprobe](docs/betriebsprobe-privatpraxis.md) verbinden Abrechnung, Rollenwechsel, Modulupdate, Wiederherstellung und Archivprüfung.
+- [Praxiswechsel](https://docs.openhealth.whatifthis.works/start/migration/) mit Spaltenzuordnung, Verlustbericht und Nachimport zum Stichtag. Die [Praxissteuerung](docs/psychotherapie-praxis.md#3-zwölf-wochen-ausblick) vergleicht Kapazität und Erlöse über zwölf Wochen.
+- [Testdiagnostik](docs/testdiagnostik-privatpraxis.md) mit getrennten Verläufen für GAD-7 und SNAP-IV. Der [lokale Assistent](docs/psychotherapie-modellvergleich.md) belegt Berichtsentwürfe mit ausgewählten Quellen.
+- [Quartalsprobe](docs/roadmap-stand.md#111-bis-116--kv-quartalsprobe) mit interner Testdatei, Korrekturlauf und simulierter Quittung. Das [KIM-Labor](docs/kim.md) prüft den Briefwechsel zwischen zwei Testbeständen ohne TI-Anschluss.
+- [Video in der Privatakte](docs/video.md#privatpraxis-mit-terminserie) mit neutralen Hinweisen, dokumentiertem Ersatzweg und getrennter Leistungsprüfung. Schema 25 speichert Videoaufgaben verschlüsselt. Nach Wiederherstellung verfallen Einladungen und der Videodienst bleibt deaktiviert.
+- [Radiologie](docs/radiologie.md) mit MRT-Arbeitsliste, optionalem Orthanc-Archiv, OHIF und versionierten Befunden. Die Bilddaten liegen außerhalb der Praxisdatenbank.
+- [FHIR und SMART](docs/fhir.md), [sieben eigenständige Schnittstellenpakete](developer-docs/content/docs/interfaces.mdx) sowie [paperlesspaper](https://docs.openhealth.whatifthis.works/start/integrations/#paperlesspaper) für Türschilder, Wegweiser und Öffnungszeiten.
+- Die Webseite ergänzt den [Psychotherapie-Rundgang](website/content/tour.ts), einen [Katalog mit 23 Modulen](website/app/module/modules.ts) und den Laborstand der Ziele 11.0 bis 15.0. Die [Entwickleranleitungen](developer-docs/content/docs/start/practice.mdx) führen durch Einrichtung und Gegenproben.
+
+#### Frühere Änderungen im Entwicklungszweig · Schema 18
 
 - [Heilmittel verordnen](docs/heilmittelverordnung-praxis.md) für Muster 13 in der lokalen Testpraxis mit [Prüfung der 39 Pflichtfunktionen](docs/heilmittelverordnung-abnahme.md) und [automatischen KBV- und GKV-Aktualisierungen](docs/heilmittelverordnung-updates.md). Der [Docker-Test](docs/heilmittelverordnung-docker.md) umfasst Ausfälle, Preiswechsel und Quartalsgrenzen. Die fachliche Abnahme und Zulassung stehen aus.
 - [KIM-Labor](docs/kim.md) mit Testpostfächern, Briefprüfung, verschlüsseltem Dateiaustausch, Quittungen, Antworten und Aktenbezug.
@@ -31,8 +45,13 @@ die erwarteten Unterschiede ihrer regionalen Belege.
 
 ## Migration
 
-Der unveröffentlichte Entwicklungsstand migriert beim Start von Schema 17
-auf Schema 18. Die folgenden Hinweise gelten für die Basisversion 10.0.0-alpha.1.
+Der Entwicklungszweig verwendet Schema 25. Die frühere Umstellung auf
+Schema 18 war ein Zwischenschritt. Vor jedem Wechsel eine Sicherung des
+Ausgangsstands erstellen und den [Wiederanlauf](docs/betriebsprobe-privatpraxis.md)
+in einer getrennten Testumgebung prüfen. Das Bildarchiv der Radiologie
+braucht eine eigene Sicherung.
+
+### Wechsel auf die Basisversion 10.0.0-alpha.1
 
 Ausgangspunkt ist 9.0.0-alpha.1 mit Schema 17 und REST-API v1.
 Es ist keine Schemaänderung erforderlich. Den [Wechsel auf 10.0](docs/wartung.md#wechsel-auf-100-alpha)

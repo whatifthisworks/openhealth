@@ -1,0 +1,61 @@
+---
+title: Run the local writing assistant
+description: Compare draft reports against their sources, measure latency and reproduce the local model comparison.
+---
+
+> **Development preview.** This exercise requires the schema 25 development build and the `scripts/therapy-report-comparison.mjs` script. The public 10.0 Alpha release and the online demo cover a smaller set of features. Use synthetic data only.
+
+Use synthetic notes in a [local development instance](/start/development/). Keep the model service on a trusted local machine. This exercise uses selected text. The video workflow does not send audio to the assistant.
+
+## Prepare the models
+
+For a native server and Ollama on the same host, start Ollama and fetch the models explicitly. Allow storage for both downloads and memory for inference, context and the application. In the recorded run Ollama reported 7.6 GB for the 9B model. Measure peak memory and latency on your target machine before choosing a model.
+
+```sh
+ollama pull qwen3.5:9b
+ollama pull qwen3:4b-instruct
+ollama list
+```
+
+Set these entries in the private development environment and restart the API.
+
+```dotenv
+OLLAMA_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3:4b-instruct
+OLLAMA_THERAPY_REPORT_MODEL=qwen3.5:9b
+```
+
+The report override applies to **Gutachterberichte**. `OLLAMA_VISION_MODEL` selects a separate optional model for images. When using the project's Compose setup, use its internal service address. Loopback inside a container points to that container. Run `scripts/ai-prepare.sh` with the intended models, recreate the app after changing its environment and use `scripts/ai-check.sh` to check availability. A report request never downloads missing weights.
+
+## Review a draft
+
+Choose up to twelve approved sessions from one synthetic case. Enter these two notes on different dates.
+
+> Kim befürchtet, den nächsten Termin zu verpassen.
+
+> Kim hat den Termin wahrgenommen. Rückruf am Freitag vereinbart.
+
+Generate a comparison, search for the exact phrase **Rückruf am Freitag** and review the open tasks. Check the speaker, date, number and negation for every passage. Reject any draft that turns the first concern into a missed visit. Inspect masked identifiers manually before using a supervision draft. If no passage supports a statement, leave it out. Repeat with the model unavailable and finish the session protocol manually.
+
+## Reproduce the comparison
+
+The twelve previously seen validation cases yielded the following observations in the repository's December 2026 run. The two models received the same 120 selected excerpts.
+
+| Measurement | Qwen 3 4B | Qwen 3.5 9B |
+| --- | ---: | ---: |
+| Retained report sentences | 67 | 79 |
+| Median seconds per case, including retries | 13.0 | 14.6 |
+| Cases with a split retry | 0 | 1 |
+
+A retained sentence can still misrepresent its source. These measurements do not establish clinical accuracy or time savings. The planned review with two practitioners and twenty paired cases includes editing time.
+
+Use Node.js 24 and the installed project dependencies. Follow the pinned synthetic dataset download steps in `docs/psychotherapie-ki-deutsch.md` under **Reproduktion**. Place `train.jsonl` and `val.jsonl` in the directory named by `THERAPY_PUBLIC_DIR`. The script checks the inputs. From the repository root with Ollama running, execute the comparison separately from the practice database.
+
+```sh
+export OLLAMA_URL=http://127.0.0.1:11434
+node --import tsx --test server/therapy-language.test.ts server/therapy-model.test.ts
+THERAPY_SPLIT=val node --import tsx scripts/therapy-report-comparison.mjs
+THERAPY_SPLIT=extra node --import tsx scripts/therapy-report-comparison.mjs
+```
+
+Record the model tags, hardware, context size, rejected passages, retries and manual correction time. Review the three additional cases separately from the twelve known cases. The full comparison and its limitations are in `docs/psychotherapie-modellvergleich.md`.

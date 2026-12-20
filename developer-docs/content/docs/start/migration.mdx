@@ -1,0 +1,43 @@
+---
+title: Rehearse a practice migration
+description: Map a synthetic spreadsheet, inspect losses and rehearse a dated cutover with a second export.
+---
+
+> **Development preview.** This exercise requires the schema 25 development build and the migration fixtures in `docs/examples/`. The public 10.0 Alpha release and the online demo cover a smaller set of features. Use synthetic data only.
+
+Start in a disposable [development instance](/start/development/) with private therapy and planning enabled. Keep the original synthetic export read-only. Distinguish a practice import from a [patient's selected document handover](/start/offline/#document-handover).
+
+## Map a spreadsheet
+
+Save the following UTF-8 sample as `robin.csv`. These are invented identifiers. Keep the explicit synthetic marker for every row.
+
+```csv
+synthetic;external;firstName;lastName;birthDate;payer;provider;reference;method;date;approved;used
+true;TEST-001;Robin;Migrationstest;1978-07-12;PKV;Testkasse;TEST-V1;Verhaltenstherapie;2026-01-05;12;2
+```
+
+1. As practice lead open **Praxisübersicht → Praxissteuerung** and the batch import. Select the source and file. Under **Spalten zuordnen und Profil speichern**, verify the external ID, date of birth, payer, reference and counters. Save the mapping separately from case data.
+2. Run the preview and download the loss report. Expect one case, twelve approved units, two used and ten remaining before reservations. Check that the original ID and funding reference still belong together.
+3. Duplicate the row in a second file. Confirm that the conflict prevents a partial import. Return to the single-row file, reorder two columns together with their values and repeat using the saved mapping.
+4. Only confirm a reviewed batch in a disposable instance. The dry run rolls back its writes. A confirmed batch has no bulk undo.
+
+A preview accepts up to 100 synthetic cases within the request limit. The spreadsheet profiles for Elefant, psyprax, EPIKUR and RED medical expect open tables. They cannot read proprietary backups. For XLSX, put plain values on the first sheet and use ISO dates as text. CSV, TSV, XML and the project's JSON format are separate input paths.
+
+## Cutover
+
+Use a fresh test instance for the separate cutover exercise. The repository includes `docs/examples/wechselprobe-bestand.csv`, `wechselprobe-nachtrag.csv`, `wechselprobe-ausstieg.csv` and `wechselprobe-protokoll.json` in the same directory.
+
+| Pass | Inspect | Stop when |
+| --- | --- | --- |
+| Initial export | Case count, grants, past sessions, open appointments, original files and old balances | A document is missing or a case has two possible matches |
+| Second rehearsal | Repeat the reconciliation against the same source revision | The count or file checksums drift |
+| Dated delta | Record the cutover time and reconcile additions against the reviewed revision | A change refers to an unknown case or superseded revision |
+| Exit | Read the exported records independently and verify the source is still available | A balance, appointment or remaining unit cannot be explained |
+
+Record every exception in the loss report. A historical session must not consume another unit. Keep historical debt separate from new invoices to prevent a duplicate reminder. Rehearse abandoning the migration before confirming the final revision. For the exact fixture sequence see `docs/wechselprobe-privatpraxis.md`.
+
+## Lemniscus
+
+Run `npm run test:lemniscus` from the repository root with the development dependencies and Python 3 installed. The project separates mapping, appointment import, synchronization and therapy checks. Use `npm run lemniscus -- --help` and `npm run lemniscus:termine -- --help` to inspect the local input options. Compare unsupported fields and conflicts before testing a second export. The fixtures do not establish compatibility with a vendor account.
+
+Complete the [restore and exit checks](/start/operations/) before treating a rehearsal as finished.

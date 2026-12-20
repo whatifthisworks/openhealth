@@ -1,12 +1,12 @@
 # OpenHealth · Roadmap bis Version 20.0
 
-**Diskussionsentwurf vom 16. Dezember 2026** · [Gesamtplan](../ROADMAP.md) · [Entwicklungsstand 10.0 Alpha](roadmap-stand.md) · [Ausgangspunkt 9.0](../ROADMAP.md#zielbild-90)
+**Diskussionsentwurf vom 20. Dezember 2026** · [Gesamtplan](../ROADMAP.md) · [Entwicklungsstand 10.0 Alpha](roadmap-stand.md) · [Ausgangspunkt 9.0](../ROADMAP.md#zielbild-90)
 
 **Welche Lücken behindern eine Psychotherapiepraxis im Alltag?** Im [Produktvergleich](../website/content/comparison.ts) stehen OpenHealth, Elefant, EPIKUR e-therapie, psyprax und RED medical nebeneinander. Die [Quellen der Anbieter](../website/app/vergleich/page.tsx) beschreiben unterschiedliche Tarife. Eine fehlende Angabe bleibt eine offene Frage. Die Reihenfolge richtet sich nach den Folgen für den Praxisbetrieb und den fachlichen Abhängigkeiten.
 
 Die Schritte **9.1 bis 9.6** lassen sich in der [Landesprobe für 10.0 Alpha](landesmodule.md) mit erfundenen Daten testen. Das [Prüfprotokoll](roadmap-stand.md#prüfprotokoll-für-100-alpha) dokumentiert die Ergebnisse und die noch ausstehende unabhängige Prüfung.
 
-**Die 60 Schritte ab 10.1 sind Vorschläge.** Die ersten 30 konzentrieren sich auf die Lücken im Vergleich. Ohne korrekt zugeordnete Leistungen kann die Praxis keine verlässliche Rechnung prüfen. Deshalb bauen Privat- und KV-Abrechnung auf derselben bestätigten Sitzung auf. KIM folgt mit einem zweiten Testsystem. Video und KI bleiben optionale Ergänzungen. Eine Erprobung mit synthetischen Daten belegt keine Einsatzfreigabe. Liefertermine sind offen.
+**Die 60 Schritte ab 10.1 beschreiben die weitere Planung.** Die ersten 30 konzentrieren sich auf die Lücken im Vergleich. Die Schritte 10.1 bis 10.6 sind mit [zwei synthetischen Fällen](roadmap-stand.md#103-bis-106--kontingent-brief-und-privatrechnung) erprobt. Für 11.1 bis 11.6 liegt eine [lokale Quartalsprobe](roadmap-stand.md#111-bis-116--kv-quartalsprobe) vor. Für 12.1 bis 12.6 gibt es eine [Postfachprobe mit zwei OpenHealth-Prozessen](roadmap-stand.md#121-bis-126--kim-postfachprobe). Für 13.1 bis 13.6 liegt eine [Videoprobe mit zwei Browsern](roadmap-stand.md#131-bis-136--videoprobe) vor. Video und KI bleiben optional. Eine Erprobung mit synthetischen Daten belegt keine Einsatzfreigabe. Liefertermine sind offen.
 
 **Parallel ab 10.1.** Für die KV-Abrechnung, KIM und Video frühzeitig Teststellen gewinnen und die Prüfwege festhalten. Solange Zugänge fehlen, kann das Team lokal Fehlerfälle nachstellen. Die jeweilige Partnerprüfung bleibt dabei offen. Der [erste Physiotherapie-Pilot](abschlusspruefung.md) behält seine eigenen Kriterien. [Umzug, Heilmittelabrechnung und drei weitere Prüffälle](roadmap-weitere-prueffaelle.md) bleiben separat erhalten.
 
@@ -47,7 +47,7 @@ Eine Praxis in Deutschland und ein zweites Team mit einem fiktiven Landesprofil 
 
 ## 11.0 · Vom Termin zur Privatrechnung
 
-In der [Psychotherapie](psychotherapie.md) erfasst das Team Bewilligungen von Hand. Die [Privatabrechnung](privatabrechnung.md) kennt Zahlungen und Stornos. Als Nächstes sollen Empfang, Behandlung und Abrechnung ohne erneute Eingabe zusammenarbeiten. Die Testpraxis begleitet zwei getrennte Fälle. Sam braucht einen Therapieantrag, Kim eine Privatrechnung.
+In der [Psychotherapie](psychotherapie.md) erfasst das Team Bewilligungen von Hand. Der [Kalenderfall 10.1](roadmap-stand.md#101--vom-kalender-zur-privatsitzung) verbindet Kims Termin mit der Leistungsvormerkung. Der [Labortest 10.2](roadmap-stand.md#102--sams-therapieantrag) vergleicht Sams PTV-2-Entwurf mit der internen Testvorlage. Die [Proben 10.3 bis 10.6](roadmap-stand.md#103-bis-106--kontingent-brief-und-privatrechnung) prüfen das Restkontingent, getrennte Texte für Behandlung und Brief sowie die [Privatabrechnung](privatabrechnung.md) bis zur letzten Zahlung. Die fachliche Freigabe steht aus.
 
 | Stufe | Vorhaben | Prüffall |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ In der [Psychotherapie](psychotherapie.md) erfasst das Team Bewilligungen von Ha
 
 ## 12.0 · KV-Abrechnung für Psychotherapie
 
-Das [Quartalslabor](partnerlabor.md) arbeitet mit erfundenen Gebührenpositionen. Für die Abrechnung mit der Kassenärztlichen Vereinigung (KV) soll die Praxis einen vollständigen Testfall mit einer unabhängigen Prüfstelle abgleichen. Bereits ab 10.1 klärt das Abrechnungsteam die benötigten Vorgaben, Prüfmodule und Zugänge für ein konkretes Quartal.
+Das [Partnerlabor](partnerlabor.md) arbeitet mit erfundenen Gebührenpositionen. Die [Quartalsprobe in der App](roadmap-stand.md#111-bis-116--kv-quartalsprobe) verwendet bestätigte Testsitzungen, lokale Prüfregeln und ein KVDT-Teilprofil. Im ersten Durchlauf bestehen acht von zehn Fällen. Nach zwei Feldkorrekturen bestätigt ein separates Leseskript alle zehn Fälle und Leistungen. Der Abgleich mit einer unabhängigen Prüfstelle der Kassenärztlichen Vereinigung (KV) steht aus.
 
 | Stufe | Vorhaben | Prüffall |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ Das [Quartalslabor](partnerlabor.md) arbeitet mit erfundenen Gebührenpositionen
 
 ## 13.0 · KIM und eArztbrief
 
-Im [KIM-Labor](kim.md) prüfen zwei Testsysteme verschlüsselte Briefdateien, Quittungen und Antworten. Der Aktenverlauf verweist auf die zugeordnete Nachricht im geschützten Postfach. Der nächste Nachweis ist der Austausch mit einer unabhängigen Gegenstelle über Kommunikation im Medizinwesen (KIM) in der Testumgebung der Telematikinfrastruktur (TI).
+Im [KIM-Labor](kim.md) tauschen zwei getrennte OpenHealth-Prozesse verschlüsselte Testdateien aus. Die Probe prüft doppelte Eingänge, gleichnamige Akten und eine verspätete Quittung. Nach dem Neustart stimmen beide Antworten mit dem Ausgang und der jeweiligen Akte überein. Der Austausch mit einer unabhängigen Gegenstelle über Kommunikation im Medizinwesen (KIM) in der Testumgebung der Telematikinfrastruktur (TI) steht aus.
 
 | Stufe | Vorhaben | Prüffall |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ Im [KIM-Labor](kim.md) prüfen zwei Testsysteme verschlüsselte Briefdateien, Qu
 
 ## 14.0 · Videosprechstunde aus dem Kalender
 
-Die [lokale Videosprechstunde](video.md) verbindet zwei Browser per WebRTC. Der Kalender widerruft veraltete Einladungen. Die Fachkraft prüft den Zutritt und bestätigt nach dem Gespräch die Dauer und den Akteneintrag. Die Probe bucht keine Leistung. Die Anbindung eines zertifizierten Anbieters bleibt offen.
+Die [Videosprechstunde](video.md) verbindet zwei Browser lokal per WebRTC. Für den optionalen MeetOne-Testzugang ist die Schnittstelle mit einer simulierten Gegenstelle erprobt. Nach einer Umbuchung sperrt der Kalender den alten Link. Offene Raumsperren bleiben als Aufgabe sichtbar. Die Praxis prüft Gesprächsform, Dauer und Abrechnungsweg getrennt von der Dokumentation. Der unabhängige Anbietertest bleibt offen.
 
 | Stufe | Vorhaben | Prüffall |
 | --- | --- | --- |

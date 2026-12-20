@@ -1,0 +1,68 @@
+---
+title: A day in private practice
+description: Rehearse intake, session limits, patient access and billing with separate roles and synthetic records.
+---
+
+> **Development preview.** This exercise requires the schema 25 development build and the Patientenaufnahme and Privatpraxis modules. The public 10.0 Alpha release and the online demo cover a smaller set of features. Use synthetic data only.
+
+Use a [local development instance](/start/development/) with demo data and schema 25. The public demo is read-only. Sign in with separate test accounts for reception, treatment and billing. Under **Module**, enable Patientenaufnahme, Psychotherapie, Therapieplanung, Privatpraxis and Privatabrechnung. Use the practice lead account to assign permissions. The labels below match the German interface.
+
+## Intake
+
+1. Under **Patientenaufnahme**, review the psychotherapy template. Add a question for the confidential intake. Enable online requests or issue an individual invitation.
+2. Submit a synthetic request for Kim, available on Mondays. Keep the public request administrative. Under **Patienten → Aufnahmeanfragen**, review the request and issue the confidential questionnaire separately. Match returned answers to the intended record before accepting them. Include a second record with the same name to test the identity check.
+3. In **Privatpraxis → Praxis und Behandlung**, choose **Fall mit Antrag und Behandlungsplan eröffnen**. Review the payer, method, proposed goal and requested units. Record the decision separately.
+4. Cancel a Monday appointment. Use **Nachrücken freigeben** for a single slot. Check that the selected request still has current interest and permission to send an offer. Wait for acceptance before counting a booking. Try a request without permission as a control.
+
+For external channels and their failure modes see [delivery tests](/start/integrations/#messages).
+
+## Patient app
+
+Issue a personal appointment contact for the private case. Set the cancellation and booking deadlines, then open the link in a separate test browser. Choose an offered alternative. Check both the practice calendar and the personal subscription. The subscription carries busy times. Reissue it and verify that the previous URL stops working.
+
+Release a questionnaire and a sample invoice individually. Withdraw one release and reload the patient view. The other item should remain available. Treat a calendar URL as a credential. Keep it out of tickets and screenshots. Test [video invitations and neutral reminders](/start/integrations/#video) separately.
+
+## Family access
+
+Use a separate synthetic child record. Under **Kinder und Jugendliche**, record who may represent the child and which information each person may receive. Document the purpose, evidence and expiry of each consent before issuing a separate contact. Release one exercise to a caregiver. Confirm that the personal diary and appointment series remain hidden. Revoke the contact, record new consent and confirm the old link stays invalid.
+
+## Assessment
+
+Enable **Testdiagnostik** and open **Testdiagnostik · Fassungen und Verlauf** on a confirmed private series. Record evidence of usage rights for the exact version and period. The application does not supply the original questions or a licence.
+
+- For the German GAD-7 fixture, transfer synthetic responses from the matching external form. Check the age band at the assessment date.
+- For the English SNAP-IV fixture, keep parent and teacher observations separate. Review each person's consent and the selected US reference group. An unmatched reference must stop the report.
+- Use **Im Verlauf speichern** twice on different dates. Review source, version and group before **Als Zwischenbericht freigeben**. The report should contain the selected result and omit individual responses. Verify that a second confirmation cannot duplicate it.
+
+## Session and invoice
+
+Give the case six approved units and confirm five visits. Reserve the sixth. The counters should read five used, one planned and zero available. Cancel the reservation and check that one unit becomes available. Book and confirm a replacement. Review the prompt for a follow-up application.
+
+Keep the narrative in the restricted record. In **Protokolle und Briefe**, select only the agreed plan for a letter. Reception should see the processing state. Billing should see the proposed service without the session text. Try the [local assistant](/start/local-ai/) with the same evidence.
+
+In **Privatabrechnung → Leistungen**, check the fee version, factor and justification. Try selecting the same service twice. Under **Rechnungen → Monatslauf**, review each draft before issuing it. Release to a personal mailbox separately. For a second synthetic invoice of €120, record €80 and let the due date pass. The reminder draft should show €40. Record another payment and verify that the old draft can no longer be issued. Repeat with a disputed balance and a reminder hold.
+
+## Daily review
+
+Open **Heute in der Praxis → Tagesabschluss · Privatpraxis**. Filter by practitioner and review the open items. For **Leistung fehlt**, check the documented session before adding a service. For a cancelled visit review the agreement separately. An absent patient alone does not create a charge.
+
+In **Sitzung und Privatleistung**, review the selected service chain against the rules for the service date. Compare the synthetic PP-1 and PP-2 rules on either side of 1 October 2025. The change is specific to the synthetic test profile. In a separate first application, save an estimate with separate private-insurance and Beihilfe shares. Try twelve sessions at €100 with Beihilfe covering twelve at €70 and private insurance covering eight at €30. The estimate leaves €120 unresolved. Change one decision and verify that the previous estimate remains available. Review the cover letter and confidential report separately.
+
+## Capacity
+
+Open **Praxisübersicht → Praxissteuerung**. Compare twelve weeks with and without a planned absence. Keep the assumed session length and revenue constant, then vary them separately. Free minutes can span several gaps. Check that a proposed recurring slot actually fits in the calendar before booking.
+
+## Quarterly test
+
+In a separate seeded test instance enable **Kassenfall und TI** alongside Psychotherapie and Therapieplanung. Open **Kontingente → Psychotherapie → KV-Abrechnung · Quartalslabor**. The local profile uses synthetic billing rules and the internal `OH-KVDT-TEST/1` format.
+
+Run the fixture with a dedicated disposable PostgreSQL test database in `TEST_DATABASE_URL` and the project test browser installed. Run from the repository root.
+
+```sh
+npm run build
+node --import tsx --test server/modules/kv-quarter.test.ts
+node --import tsx --test scripts/kv-quarter-browser.mjs
+node scripts/kv-countercheck.mjs output/playwright/TEST-KVDT-2026-Q1-1.txt output/playwright/TEST-KVDT-2026-Q1-2.txt
+```
+
+Cases 09 and 10 have incorrect site and practitioner identifiers respectively. Compare both exports. Expect two corrections, eight unchanged cases and ten services. A simulated receipt closes the exercise. The files are unencrypted. No claim is submitted. See [KVDT requirements](/germany/kvdt/) for the outstanding external checks and [the recovery exercise](/start/operations/) for the private ledger.

@@ -1,0 +1,43 @@
+---
+title: Test external services
+description: Rehearse messaging, a video interruption, KIM file exchange and a paperlesspaper display with synthetic data.
+---
+
+> **Development preview.** This exercise requires the schema 25 development build and the intake, KIM, video and display integrations. The public 10.0 Alpha release and the online demo cover a smaller set of features. Use synthetic data only.
+
+Use an isolated [development instance](/start/development/) with `SEED_DEMO=true`. Start with external delivery disabled. Use only a controlled test destination when exercising a provider. Record the difference between an attempted delivery, provider acceptance and confirmation at the receiving device.
+
+## Messages
+
+Set `APP_ORIGIN` to the reachable test application. For mail, set `OPENHEALTH_INTAKE_SMTP_HOST` and `OPENHEALTH_INTAKE_SMTP_FROM`. Set `OPENHEALTH_INTAKE_SMTP_USER` and `OPENHEALTH_INTAKE_SMTP_PASSWORD` together if required. For SMS, configure `OPENHEALTH_INTAKE_SMS_URL` and `OPENHEALTH_INTAKE_SMS_TOKEN`. Restart the API and send only to controlled test recipients.
+
+1. Under **Patientenaufnahme**, enable online requests or use personal invitations. Configure a test portal address and a dedicated SMTP sink or SMS test gateway on the server. Verify that the channel is available before enabling automatic messages.
+2. Use an accepted intake with a confirmed delivery channel. Record the contact's permission and reminder interval. Move the appointment, then cancel it. Check the queue for obsolete reminders. A zero-hour interval stops future reminders.
+3. For optional Web Push set `OPENHEALTH_PUSH_JWK` to the server's private P-256 JWK and `OPENHEALTH_PUSH_CONTACT` to the contact address. Keep the key out of client code. Enable the individual contact and grant browser permission separately.
+4. Trigger an eligible reminder for today or tomorrow. Expect a payload-free push and a neutral notification. Check **Testbatterien und Patientenkontakt → Eingänge prüfen**. Provider acceptance alone does not establish receipt.
+
+For a transient failure, check the permissions again before each retry. The minimum delays are one, five and twenty-five minutes. A provider can require a longer wait. After a terminal failure, document a fallback and renew the subscription separately.
+
+## Video
+
+Under **Kalender → Videosprechstunde**, enable the local test service and choose an open individual appointment. Use two browsers with camera and microphone access. Open the guest invitation separately, test both devices, enter the waiting room and verify identity through a separate agreed channel before admitting the guest.
+
+- Reschedule the appointment. The previous invitation must stop working. Issue a new one.
+- Interrupt the connection. For a retry, repeat the device check and admission with a new code. For a callback or replacement appointment, check that no session or service was created.
+- Complete one private series appointment. Confirm the restricted protocol, check the unit count and review the service separately. Repeating the approval must not create another service.
+
+The local mode uses WebRTC without recording. The external adapter was exercised against a simulated service. A separate MeetOne test tenant, issued access, two physical devices and independent review remain outstanding. Follow `docs/video.md` for the external test. Keep the shared provider credentials out of exports.
+
+## KIM
+
+Use two separate seeded test installations and the synthetic mailbox setup in `docs/kim.md`. Set `OPENHEALTH_KIM_LAB_MAILBOX` to `nord` on one and `sued` on the other. Generate 32 random bytes with `openssl rand -hex 32` and set the same test-only hex value in `OPENHEALTH_KIM_LAB_KEY` on both servers. Optionally add `OPENHEALTH_KIM_LAB_SECONDARY=west` on the second server to test a second import path. For a local single-server rehearsal leave all three fields empty. Never enter production credentials.
+
+Approve a test letter, transfer the encrypted file, import it twice and compare the inbox count. Return a receipt and a reply. Restart and confirm that the reply still belongs to the original thread. With two records of the same name, leave the match unresolved until the correct record is confirmed. A changed attachment must stop acceptance. The mailbox holds the content separately from the clinical record.
+
+The exercise does not connect to the TI or verify a qualified signature. Review the [TI service checklist](/germany/ti-services/) for the independent evidence still required.
+
+## Paperlesspaper
+
+In **paperlesspaper**, choose **Cloud verbinden** with a dedicated test key and **Rahmen einrichten**. Select a door sign, directions or opening hours. Use neutral synthetic text. Inspect the local preview before sending. Sending transfers the rendered image to the provider.
+
+Send the preview once, check the physical frame and then enable automatic updates if required. The upload timestamp reports a cloud transfer. Confirm the displayed image independently. Pause updates before editing and remove the test association when finished. Do not assume that disconnecting clears an image already on a frame.

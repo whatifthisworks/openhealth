@@ -51,6 +51,10 @@ export function Home() {
         <h2>Go deeper</h2>
         <Link href="/requirements/"><ClipboardList />Review product requirements<ArrowRight /></Link>
         <Link href="/tech-stack/"><Layers />Explore the tech stack<ArrowRight /></Link>
+        <Link href="/start/practice/"><MonitorPlay />Rehearse a private practice day<ArrowRight /></Link>
+        <Link href="/start/local-ai/"><Terminal />Compare local writing models<ArrowRight /></Link>
+        <Link href="/start/migration/"><Blocks />Rehearse a data migration<ArrowRight /></Link>
+        <Link href="/start/operations/"><Network />Restore a billing month<ArrowRight /></Link>
         <Link href="/interfaces/"><Blocks />Download medical interface packages<ArrowRight /></Link>
         <Link href="/germany/" lang="de"><FlaskConical />Zertifizierung in Deutschland<ArrowRight /></Link>
         <Link href="/modules/country-profiles/"><Globe />Compare two country profiles<ArrowRight /></Link>

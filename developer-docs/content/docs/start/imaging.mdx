@@ -1,0 +1,40 @@
+---
+title: View a synthetic MRI study
+description: Connect a local Orthanc archive, inspect twelve synthetic slices in OHIF and check report revisions.
+---
+
+> **Development preview.** This exercise requires the schema 25 development build and the `compose.radiology.yaml` file. The public 10.0 Alpha release and the online demo cover a smaller set of features. Use synthetic data only.
+
+Use an isolated [local test installation](/start/demo/) with invented records. The Radiologie module can record referrals and reports without an archive. The optional viewer is for exercises only. The module does not operate a scanner, perform a medical assessment or send a report.
+
+## Start the archive
+
+Complete the regular Compose setup first. Generate a separate test password with `openssl rand -hex 32`. Set it privately as `OPENHEALTH_ORTHANC_PASSWORD` for Compose. Apply both files every time you start this environment.
+
+```sh
+docker compose -f compose.yaml -f compose.radiology.yaml up -d --build
+```
+
+The overlay connects the app and Orthanc on an internal network. OpenHealth serves the OHIF viewer from its own origin. With a separately managed test archive, configure the server with `OPENHEALTH_ORTHANC_URL` and the password for the `openhealth` account. Keep the credentials server-side. The separate `radiology-archive` volume stores unencrypted DICOM files and is outside the practice database backup.
+
+## Match the order
+
+1. As practice lead install and activate **Radiologie** under **Module**. Assign read access to the order and separate permissions for scheduling, preparation, viewing and release.
+2. Create the synthetic record from `docs/examples/radiology.json`. Enter a right-knee referral. Schedule the examination in **MRT 1**. Copy **Akten-ID für Orthanc** from the order and the actual booked date.
+3. Open the worklist. Leave one preparation item unresolved and confirm that **Klärung offen** prevents completion. Document the resolution before continuing.
+
+Replace both placeholders below. Use the fixed example study UID only once per disposable archive.
+
+```sh
+docker compose -f compose.yaml -f compose.radiology.yaml exec -T app \
+  node --input-type=module - --upload RECORD-UUID YYYY-MM-DD 2.25.123456789012345678901234567890123456 \
+  < scripts/radiology-phantom.mjs
+```
+
+The script uploads twelve synthetic slices of a geometric phantom. In **Durchführung dokumentieren**, enter the matching study UID. Manually compare the order, region and side. The viewer checks the record ID, issuer, birth date and study date. Use a separate fixture with a different date as a negative control. A mismatch must block viewing.
+
+## Review and correct
+
+Open the images next to the report. A record change, restart or expired viewing session requires opening the viewer again. Save a draft and approve the reviewed version under **Freigabe prüfen**. Add a correction with a reason. Check that the previous approved report stays visible until the correction receives a separate release.
+
+The test supports classic single-frame MR images. Mixed studies and Enhanced MR are outside this exercise. To test the archive adapter independently, run `node --import tsx --test server/modules/orthanc.test.ts`. The optional end-to-end setup is described in `docs/radiologie.md`. The [DICOM JSON package](/interfaces/) exercises metadata independently of Orthanc and pixel data.

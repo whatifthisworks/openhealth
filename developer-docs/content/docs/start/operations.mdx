@@ -1,0 +1,36 @@
+---
+title: Restore a private practice
+description: Reconcile a synthetic billing month after a module update, revoked access, backup and recovery.
+---
+
+> **Development preview.** This exercise requires the schema 25 development build and the `test:private-recovery` script. The public 10.0 Alpha release and the online demo cover a smaller set of features. Use synthetic data only.
+
+Run this exercise on a local test machine as an unprivileged user. Use Node.js 24, the installed project dependencies, Python 3 and the PostgreSQL utilities `initdb`, `pg_ctl`, `pg_dump` and `pg_restore` on your path. The script creates two temporary instances. Run from the repository root.
+
+```sh
+npm run test:private-recovery
+```
+
+Follow the printed path to `pruefprotokoll.json` under `output/privatpraxis-20-…/`. Keep each run separate. A passing run requires exit code zero, a complete sequence, status **Laborprobe bestanden** and an empty discrepancy list.
+
+## Compare the ledgers
+
+The fixture uses the previous calendar month. Invoices and payments use the test date. The December 2026 run used schema 25 and updated Privatpraxis from 1.1.0 to 1.2.0. These figures are controls for an invented tariff.
+
+| Synthetic payer | Visits | Invoiced | Received | Open |
+| --- | ---: | ---: | ---: | ---: |
+| Private insurance | 4 | €402.20 | €402.20 | €0.00 |
+| Beihilfe | 3 | €301.65 | €100.00 | €201.65 |
+| Self-pay | 2 | €201.10 | €0.00 | €201.10 |
+| Total | 9 | €904.95 | €502.20 | €402.75 |
+
+Compare the pre-backup and restored ledgers by case. Expect three invoices, two payments, six remaining units and one open reception task out of three. Reconcile amounts in cents. A matching overall balance can hide a swapped payment.
+
+## Check access after restore
+
+- Reauthenticate as the substitute and try all three records. Revoked access must stay revoked.
+- Confirm that billing can view balances but cannot post a payment once that permission is removed. The IT account must not open the clinical record.
+- Check expired sessions, personal app links and calendar subscriptions. Old video invitations expire and the test service stays off. Review pending video tasks before reactivation.
+- Compare three record copies and the exit archive with the independent Python check in the run. Capture any discrepancy with the failing step and repeat in a fresh environment.
+
+The [optional Orthanc volume](/start/imaging/) has its own recovery requirements. A passing database rehearsal does not cover that volume, hardware loss, identity provider recovery or a complete installation upgrade. Record owners for key handover, support and on-site sign-off before the next exercise.
