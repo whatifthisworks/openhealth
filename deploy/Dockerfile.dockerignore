@@ -24,11 +24,10 @@
 !packages/*/CHANGELOG.md
 !packages/*/example.json
 !packages/*/test.mjs
-!website/
-!website/**
 !developer-docs/
 !developer-docs/**
 !deploy/Caddyfile
+!deploy/website.caddy
 **/.env*
 **/node_modules*
 **/.next

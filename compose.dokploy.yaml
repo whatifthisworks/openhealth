@@ -1,9 +1,8 @@
-# Only the Next.js website can access the survey data.
+# Compatibility stack. Use compose.gateway.yaml after the survey volume cutover.
 services:
   website:
     build:
-      context: .
-      dockerfile: deploy/Dockerfile
+      context: https://github.com/whatifthisworks/openhealth-website.git#7f7d98947c4f4cd41c52a64df231e50e119fb9aa
       target: website
     restart: unless-stopped
     networks: [site]
@@ -19,37 +18,20 @@ services:
       timeout: 5s
       retries: 3
   gateway:
+    extends:
+      file: compose.gateway.yaml
+      service: gateway
     build:
       context: .
       dockerfile: deploy/Dockerfile
-      target: gateway
+      target: combined
     depends_on:
       website:
         condition: service_started
-    restart: unless-stopped
-    networks: [dokploy-network, site]
+    networks: [site]
     labels:
-      - traefik.enable=true
-      - traefik.docker.network=dokploy-network
-      - traefik.http.services.openhealth-web.loadbalancer.server.port=8080
       - traefik.http.routers.openhealth-web.rule=Host(`openhealth.whatifthis.works`) || Host(`docs.openhealth.whatifthis.works`) || Host(`demo.openhealth.whatifthis.works`)
-      - traefik.http.routers.openhealth-web.entrypoints=websecure
-      - traefik.http.routers.openhealth-web.tls.certresolver=letsencrypt
-      - traefik.http.routers.openhealth-web.service=openhealth-web
       - traefik.http.routers.openhealth-http.rule=Host(`openhealth.whatifthis.works`) || Host(`docs.openhealth.whatifthis.works`) || Host(`demo.openhealth.whatifthis.works`)
-      - traefik.http.routers.openhealth-http.entrypoints=web
-      - traefik.http.routers.openhealth-http.middlewares=openhealth-redirect
-      - traefik.http.routers.openhealth-http.service=openhealth-web
-      - traefik.http.routers.openhealth-design.rule=Host(`designsystem.openhealth.whatifthis.works`)
-      - traefik.http.routers.openhealth-design.entrypoints=websecure
-      - traefik.http.routers.openhealth-design.tls.certresolver=letsencrypt
-      - traefik.http.routers.openhealth-design.service=openhealth-web
-      - traefik.http.routers.openhealth-design-http.rule=Host(`designsystem.openhealth.whatifthis.works`)
-      - traefik.http.routers.openhealth-design-http.entrypoints=web
-      - traefik.http.routers.openhealth-design-http.middlewares=openhealth-redirect
-      - traefik.http.routers.openhealth-design-http.service=openhealth-web
-      - traefik.http.middlewares.openhealth-redirect.redirectscheme.scheme=https
-      - traefik.http.middlewares.openhealth-redirect.redirectscheme.permanent=true
 
 volumes:
   survey-data:

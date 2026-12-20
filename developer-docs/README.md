@@ -69,7 +69,7 @@ node -e "const c=require('../server/openapi-modules.json'); console.log(require(
 ```
 
 - `scripts/prepare.mjs` resolves local references, skips path aliases and generates pages through Fumadocs OpenAPI. Keep the inventory counts in the script and [reference overview](content/docs/api/reference/index.mdx) in sync. The module preview belongs to the pilot contract. Keep the three entry variants and the five mapped quota slugs stable. Reservation feedback uses the generic entry variant. `lib/source.ts` combines operation pages with MDX for the sidebar, page routes, search and sitemap.
-- The [SDK builder](../scripts/sdk-kit.mjs) generates a fresh kit from the application sources. Only its inventory and checksums enter the ZIP. Review the application and schema version assertions on upgrades, remove obsolete generated archives from `public/downloads/` and check the new tutorial output. For the current release compare the generated archive byte for byte with the SDK download in `../website/public/`.
+- The [SDK builder](../scripts/sdk-kit.mjs) generates a fresh kit from the application sources. Only its inventory and checksums enter the ZIP. Review the application and schema version assertions on upgrades, remove obsolete generated archives from `public/downloads/` and check the new tutorial output. For the current release compare the generated archive byte for byte with the SDK download in [the website repository](https://github.com/whatifthisworks/openhealth-website/tree/main/public).
 
 ## Publication
 

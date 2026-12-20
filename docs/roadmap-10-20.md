@@ -2,7 +2,7 @@
 
 **Diskussionsentwurf vom 20. Dezember 2026** · [Gesamtplan](../ROADMAP.md) · [Entwicklungsstand 10.0 Alpha](roadmap-stand.md) · [Ausgangspunkt 9.0](../ROADMAP.md#zielbild-90)
 
-**Welche Lücken behindern eine Psychotherapiepraxis im Alltag?** Im [Produktvergleich](../website/content/comparison.ts) stehen OpenHealth, Elefant, EPIKUR e-therapie, psyprax und RED medical nebeneinander. Die [Quellen der Anbieter](../website/app/vergleich/page.tsx) beschreiben unterschiedliche Tarife. Eine fehlende Angabe bleibt eine offene Frage. Die Reihenfolge richtet sich nach den Folgen für den Praxisbetrieb und den fachlichen Abhängigkeiten.
+**Welche Lücken behindern eine Psychotherapiepraxis im Alltag?** Im [Produktvergleich](https://github.com/whatifthisworks/openhealth-website/blob/main/content/comparison.ts) stehen OpenHealth, Elefant, EPIKUR e-therapie, psyprax und RED medical nebeneinander. Die [Quellen der Anbieter](https://github.com/whatifthisworks/openhealth-website/blob/main/app/vergleich/page.tsx) beschreiben unterschiedliche Tarife. Eine fehlende Angabe bleibt eine offene Frage. Die Reihenfolge richtet sich nach den Folgen für den Praxisbetrieb und den fachlichen Abhängigkeiten.
 
 Die Schritte **9.1 bis 9.6** lassen sich in der [Landesprobe für 10.0 Alpha](landesmodule.md) mit erfundenen Daten testen. Das [Prüfprotokoll](roadmap-stand.md#prüfprotokoll-für-100-alpha) dokumentiert die Ergebnisse und die noch ausstehende unabhängige Prüfung.
 

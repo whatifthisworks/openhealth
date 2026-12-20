@@ -23,7 +23,7 @@ die erwarteten Unterschiede ihrer regionalen Belege.
 - [Video in der Privatakte](docs/video.md#privatpraxis-mit-terminserie) mit neutralen Hinweisen, dokumentiertem Ersatzweg und getrennter Leistungsprüfung. Schema 25 speichert Videoaufgaben verschlüsselt. Nach Wiederherstellung verfallen Einladungen und der Videodienst bleibt deaktiviert.
 - [Radiologie](docs/radiologie.md) mit MRT-Arbeitsliste, optionalem Orthanc-Archiv, OHIF und versionierten Befunden. Die Bilddaten liegen außerhalb der Praxisdatenbank.
 - [FHIR und SMART](docs/fhir.md), [sieben eigenständige Schnittstellenpakete](developer-docs/content/docs/interfaces.mdx) sowie [paperlesspaper](https://docs.openhealth.whatifthis.works/start/integrations/#paperlesspaper) für Türschilder, Wegweiser und Öffnungszeiten.
-- Die Webseite ergänzt den [Psychotherapie-Rundgang](website/content/tour.ts), einen [Katalog mit 23 Modulen](website/app/module/modules.ts) und den Laborstand der Ziele 11.0 bis 15.0. Die [Entwickleranleitungen](developer-docs/content/docs/start/practice.mdx) führen durch Einrichtung und Gegenproben.
+- Die Webseite ergänzt den [Psychotherapie-Rundgang](https://github.com/whatifthisworks/openhealth-website/blob/main/content/tour.ts), einen [Katalog mit 23 Modulen](https://github.com/whatifthisworks/openhealth-website/blob/main/app/module/modules.ts) und den Laborstand der Ziele 11.0 bis 15.0. Die [Entwickleranleitungen](developer-docs/content/docs/start/practice.mdx) führen durch Einrichtung und Gegenproben.
 
 #### Frühere Änderungen im Entwicklungszweig · Schema 18
 

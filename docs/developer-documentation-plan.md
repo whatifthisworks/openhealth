@@ -68,7 +68,7 @@ The repository currently has ten OpenAPI 3.1 files with different release versio
 
 ## Fumadocs and hosting
 
-Create a sibling project named `developer-docs/` with its own npm lockfile. This keeps the [German website](../website/README.md) independently buildable and leaves `docs/` available to the existing SDK and release scripts.
+Create a sibling project named `developer-docs/` with its own npm lockfile. This keeps the [German website](https://github.com/whatifthisworks/openhealth-website/blob/main/README.md) independently buildable and leaves `docs/` available to the existing SDK and release scripts.
 
 | Proposed location | Responsibility |
 | --- | --- |
@@ -93,4 +93,4 @@ Publish only `developer-docs/out/` to a separate static host with HTTPS and dire
 
 Run a separate documentation CI job on changes to the site or its source inputs. Build from a clean checkout, type-check, execute the SDK tutorial in a temporary directory and inspect the static output for unintended files. Use invented examples only. Exclude local configuration, credentials, backups, logs and real records from pages, downloads and search.
 
-**Version policy.** Start with one current English edition. At planning time the [application](../package.json) is `4.0.0-alpha.1` with [schema 17](roadmap-stand.md), REST v1 and manifest API 1. The [website download](../website/app/entwickler/page.tsx) is SDK `1.4.0-alpha.1`. The [SDK builder](../scripts/sdk-kit.mjs) takes its version from the application. Test the exact artifact linked on the tutorial and display its version independently. Use the example bundled in that kit because the builder adds `explicitAccess: true`. Recheck guides, examples and affected translations in the same change as any contract update.
+**Version policy.** Start with one current English edition. At planning time the [application](../package.json) is `4.0.0-alpha.1` with [schema 17](roadmap-stand.md), REST v1 and manifest API 1. The [website download](https://github.com/whatifthisworks/openhealth-website/blob/main/app/entwickler/page.tsx) is SDK `1.4.0-alpha.1`. The [SDK builder](../scripts/sdk-kit.mjs) takes its version from the application. Test the exact artifact linked on the tutorial and display its version independently. Use the example bundled in that kit because the builder adds `explicitAccess: true`. Recheck guides, examples and affected translations in the same change as any contract update.

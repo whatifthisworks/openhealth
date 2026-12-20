@@ -18,7 +18,7 @@ Die [Pakete 21 bis 23](docs/privatpraxis-21-23.md) ergänzen den Tagesabschluss,
 
 Im **Quellstand mit Schema 25** sind die lokalen Teile der Ziele 11.0 bis 14.0 mit Testdaten durchgespielt. Beim Ziel 15.0 liegen getrennte Proben für die Schreibassistenz vor. Das [KIM-Labor](docs/kim.md), die [Videosprechstunde](docs/video.md) und das [Sitzungsprotokoll](docs/session-protocol.md) arbeiten mit synthetischen Fällen. Die Nummern bezeichnen Ziele der Roadmap, keine veröffentlichten Versionen. Die [Basisversion 10.0](docs/landesmodule.md) bleibt separat nachvollziehbar.
 
-Der [Funktionsvergleich](website/content/comparison.ts) vom 16. Dezember 2026 zeigt, wo zwischen dem Laborstand und dem Angebot von Elefant, EPIKUR e-therapie, psyprax und RED medical noch Arbeit liegt. Die nächsten fünf Ziele konzentrieren sich auf die Psychotherapie. Die **erste Praxisfreigabe für Physiotherapie** behält ihren eigenen Prüfweg.
+Der [Funktionsvergleich](https://github.com/whatifthisworks/openhealth-website/blob/main/content/comparison.ts) vom 16. Dezember 2026 zeigt, wo zwischen dem Laborstand und dem Angebot von Elefant, EPIKUR e-therapie, psyprax und RED medical noch Arbeit liegt. Die nächsten fünf Ziele konzentrieren sich auf die Psychotherapie. Die **erste Praxisfreigabe für Physiotherapie** behält ihren eigenen Prüfweg.
 
 | Priorität | Beispiele aus dem Vergleich | Was OpenHealth noch fehlt | Nächster Nachweis |
 | --- | --- | --- | --- |

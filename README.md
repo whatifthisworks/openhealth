@@ -1,6 +1,6 @@
 # ![OpenHealth](docs/images/openhealth.webp)
 
-[Demo ausprobieren](#demo-ausprobieren) · [Praxishandbuch](docs/workspace.md) · [Entwicklung](#entwicklung) · [Roadmap](ROADMAP.md) · [Versionshinweise](CHANGELOG.md)
+[Website](https://github.com/whatifthisworks/openhealth-website) · [Demo ausprobieren](#demo-ausprobieren) · [Praxishandbuch](docs/workspace.md) · [Entwicklung](#entwicklung) · [Roadmap](ROADMAP.md) · [Versionshinweise](CHANGELOG.md)
 
 **OpenHealth ist eine quelloffene Praxissoftware zum Selbsthosten.** Im Browser
 plant das Team Termine, führt Patientenakten und dokumentiert Behandlungen.
@@ -71,7 +71,7 @@ Physiotherapiesitzungen. Ein Termin fällt aus und wird nachgeholt.
 Die ersten drei Leistungen behalten beim Regelwechsel ihren bisherigen
 Code. Am Ende stimmen in beiden Praxen die 180 Minuten überein.
 
-1. Das [Übungspaket für 10.0 Alpha](website/public/openhealth-landesmodule-10.0.0-alpha.1.zip)
+1. Das [Übungspaket für 10.0 Alpha](https://openhealth.whatifthis.works/openhealth-landesmodule-10.0.0-alpha.1.zip)
    entpacken und **landesmodule.html** lokal öffnen. **Deutschland** oder
    **Insel Auen** wählen und **Serie planen** anklicken.
 2. Nach dem Beleg unter **Vergleich** das Ergebnis der anderen Praxis laden.
@@ -92,7 +92,7 @@ informiert sie über den korrigierten Befund? Die [Entlassungsprobe](docs/entlas
 verbindet sechs getrennte lokale Übungsbestände. Die Klinik sieht jederzeit,
 wie viele der drei Aufgaben noch offen sind.
 
-1. [Übungspaket für 9.0 Alpha](website/public/openhealth-entlassung-9.0.0-alpha.1.zip)
+1. [Übungspaket für 9.0 Alpha](https://openhealth.whatifthis.works/openhealth-entlassung-9.0.0-alpha.1.zip)
    entpacken und **entlassung.html** öffnen. **Probe beginnen** wählen.
 2. Für Leas Sicht **uebersicht.html** öffnen und **Lea.ohsicht** mit dem
    öffentlichen Beispielkennwort `Lea-Testuebersicht-9` laden. Die
@@ -108,7 +108,7 @@ ausschließlich der Übung. Für die Teilnahme ist kein Praxiszugang nötig.
 ## OpenHealth Home
 
 Mit [OpenHealth Home](docs/home.md) verwaltet Maja ihre Unterlagen offline.
-Im [Übungspaket für 7.0 Alpha](website/public/openhealth-home-7.0.0-alpha.1.zip)
+Im [Übungspaket für 7.0 Alpha](https://openhealth.whatifthis.works/openhealth-home-7.0.0-alpha.1.zip)
 kannst du [ihr Tagebuch öffnen und eine Frage für die Praxis vorbereiten](docs/home.md#in-fünf-minuten-ausprobieren).
 
 **Tagesplan ab 8.0 Alpha**
