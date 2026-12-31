@@ -1,0 +1,71 @@
+diff --git a/web/src/IntakePublic.tsx b/web/src/IntakePublic.tsx
+--- a/web/src/IntakePublic.tsx
++++ b/web/src/IntakePublic.tsx
+@@ -7,3 +7,3 @@
+ import { ActionGroup } from '@/components/ui/toolbar'
+-import {useEffect,useState} from 'react'
++import {useEffect,useEffectEvent,useState} from 'react'
+ import {useFieldArray,useForm} from 'react-hook-form'
+@@ -88,6 +88,11 @@
+   function clear(){display(undefined);show(false);reveal('');setCode('');reset({code:''});action.clear()}
+-  useEffect(()=>{void action.run(async()=>set(await request<Options>('')))},[])
++  const loadOptions=useEffectEvent(()=>action.run(async()=>set(await request<Options>(''))))
++  useEffect(()=>{void loadOptions()},[])
++  const closeExpired=useEffectEvent(()=>{
++    clear()
++    tell('Ansicht geschlossen. Bitte bei Bedarf erneut öffnen.')
++  })
+   useEffect(()=>{
+     if(!view&&!secret&&!start)return
+-    const leave=()=>{clear();tell('Ansicht geschlossen. Bitte bei Bedarf erneut öffnen.')}
++    const leave=()=>closeExpired()
+     const timeout=setTimeout(leave,view?.kind==='form'?Math.max(0,Math.min(1800000,view.expires-Date.now())):1800000)
+diff --git a/web/src/ReceptionVoice.tsx b/web/src/ReceptionVoice.tsx
+--- a/web/src/ReceptionVoice.tsx
++++ b/web/src/ReceptionVoice.tsx
+@@ -1,2 +1,2 @@
+-import {useEffect,useRef,useState} from 'react'
++import {useCallback,useEffect,useRef,useState} from 'react'
+ import {Mic,Square,Volume2,X} from 'lucide-react'
+@@ -67,3 +67,3 @@
+
+-  function finish(job:Job,note='') {
++  const finish=useCallback((job:Job,note='')=>{
+     if(active.current!==job) return
+@@ -74,6 +74,6 @@
+     setMessage(note)
+-  }
+-  function cancel() {
++  },[])
++  const cancel=useCallback(()=>{
+     if(active.current) finish(active.current)
+-  }
++  },[finish])
+   useEffect(()=>{
+@@ -89,3 +89,3 @@
+     }
+-  },[disabled,canRecord,language,text])
++  },[disabled,canRecord,language,text,cancel])
+
+diff --git a/web/src/RoadmapLab.tsx b/web/src/RoadmapLab.tsx
+--- a/web/src/RoadmapLab.tsx
++++ b/web/src/RoadmapLab.tsx
+@@ -4,3 +4,3 @@
+ import {Navigation} from './components/ui/navigation'
+-import {useEffect,useRef,useState} from 'react'
++import {useEffect,useEffectEvent,useRef,useState} from 'react'
+ import {branchExample,branchPlan,canOpen,capture,change,replay,type Branch,type BranchAction} from '../../shared/branch-trial'
+@@ -49,2 +49,3 @@
+   const reliable=!view.clockFault
++  const lockOnClockFault=useEffectEvent(()=>apply({action:'lock'}))
+   useEffect(()=>{
+@@ -54,3 +55,3 @@
+       const drift=wall-clock.current.wall-(mono-clock.current.mono)
+-      if(wall<clock.current.wall||Math.abs(drift)>5000) apply({action:'lock'})
++      if(wall<clock.current.wall||Math.abs(drift)>5000) lockOnClockFault()
+       tick(wall)
+@@ -60,3 +61,3 @@
+     return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',update)}
+-  },[plan])
++  },[reliable,view.connected])
+   const cover=g.staff.find(s=>s.role==='cover')!
