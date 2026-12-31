@@ -1,0 +1,115 @@
+diff --git a/server/modules/private-portal.ts b/server/modules/private-portal.ts
+--- a/server/modules/private-portal.ts
++++ b/server/modules/private-portal.ts
+@@ -31,3 +31,2 @@
+ import {validateCareEntry} from './psychotherapy.js'
+-import {readEntries} from './series.js'
+
+diff --git a/server/modules/therapy-v10.test.ts b/server/modules/therapy-v10.test.ts
+--- a/server/modules/therapy-v10.test.ts
++++ b/server/modules/therapy-v10.test.ts
+@@ -2,3 +2,3 @@
+ import assert from 'node:assert/strict'
+-import {calendarDate,plusDays} from '../../shared/dates.js'
++import {plusDays} from '../../shared/dates.js'
+ import {calculateFee,catalogVersion} from '../../shared/fees.js'
+diff --git a/shared/paperlesspaper.ts b/shared/paperlesspaper.ts
+--- a/shared/paperlesspaper.ts
++++ b/shared/paperlesspaper.ts
+@@ -14,3 +14,3 @@
+ const label = (max:number) => z.string().trim().min(1,'Bitte einen Anzeigetext eingeben.').max(max)
+-  .regex(/^[\p{L}\p{M}\p{N} &'().,·+\-\/]+$/u, 'Nur Buchstaben, Ziffern und einfache Satzzeichen verwenden.')
++  .regex(/^[\p{L}\p{M}\p{N} &'().,·+\-/]+$/u, 'Nur Buchstaben, Ziffern und einfache Satzzeichen verwenden.')
+ export const displayInput = z.strictObject({
+diff --git a/shared/therapy-work.ts b/shared/therapy-work.ts
+--- a/shared/therapy-work.ts
++++ b/shared/therapy-work.ts
+@@ -109,3 +109,3 @@
+     const [date,number,raw,id,extra]=line.split(';').map(x=>x.trim().replace(/^"|"$/g,''))
+-    if(!id || extra!==undefined || !number || !/^[\w.\/-]{1,80}$/.test(id) || seen.has(id) ||
++    if(!id || extra!==undefined || !number || !/^[\w./-]{1,80}$/.test(id) || seen.has(id) ||
+       !z.iso.date().safeParse(date).success || date>calendarDate() || !/^\d{1,7}([.,]\d{1,2})?$/.test(raw))return
+diff --git a/web/src/GroupSeries.tsx b/web/src/GroupSeries.tsx
+--- a/web/src/GroupSeries.tsx
++++ b/web/src/GroupSeries.tsx
+@@ -1 +1,2 @@
++import { scrollFocus } from '@/components/scroll-focus'
+ import { Table, TableRow, TableHead, TableCell } from '@/components/ui/table'
+@@ -141,3 +142,3 @@
+     <p>{data.members.length} Personen · {data.slots.length} Termine · {data.slots[0].slice(11)} Uhr</p>
+-    {!data.members.length?<p>Noch keine Anmeldungen.</p>:<div className="group-attendance" tabIndex={0}>
++    {!data.members.length?<p>Noch keine Anmeldungen.</p>:<div className="group-attendance" ref={scrollFocus} role="region" aria-label="Anwesenheit je Termin">
+       <Table aria-label="Anwesenheit je Termin">
+diff --git a/web/src/Patients.tsx b/web/src/Patients.tsx
+--- a/web/src/Patients.tsx
++++ b/web/src/Patients.tsx
+@@ -56,2 +56,5 @@
+   const {data,error}=useDirectory(q,offset,size,true,revision)
++  useEffect(()=>{
++    if (focus==='search') focusListResult(search.current)
++  },[focus])
+   const changePage=(offset:number)=>setFilter({q,offset,focus:'first'})
+@@ -69,3 +72,3 @@
+     <FilterBar className="directory-filter" aria-label="Patienten filtern">
+-      <SearchInput ref={search} autoFocus={focus==='search'} aria-label="Patienten durchsuchen" maxLength={120} value={q}
++      <SearchInput ref={search} aria-label="Patienten durchsuchen" maxLength={120} value={q}
+         onValueChange={q=>setFilter({q,offset:0})} placeholder="Name, Geburtsdatum, E-Mail, Tel."/>
+diff --git a/web/src/ReceptionChat.tsx b/web/src/ReceptionChat.tsx
+--- a/web/src/ReceptionChat.tsx
++++ b/web/src/ReceptionChat.tsx
+@@ -1 +1,2 @@
++import { scrollFocus } from '@/components/scroll-focus'
+ import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react'
+@@ -60,2 +61,3 @@
+   const log=useRef<HTMLDivElement>(null)
++  useEffect(()=>scrollFocus(log.current),[])
+   const action=useAction()
+@@ -132,3 +134,3 @@
+     </ActionGroup>
+-    <div className="reception-transcript" role="log" aria-live="polite" aria-label={english?'Messages':'Nachrichten'} ref={log} tabIndex={0}>
++    <div className="reception-transcript" role="log" aria-live="polite" aria-label={english?'Messages':'Nachrichten'} ref={log}>
+       {!turn&&<div className="reception-start">
+diff --git a/web/src/Reservations.tsx b/web/src/Reservations.tsx
+--- a/web/src/Reservations.tsx
++++ b/web/src/Reservations.tsx
+@@ -12,3 +12,4 @@
+ import { Textarea } from '@/components/ui/textarea'
+-import {useState} from 'react'
++import {useEffect,useRef,useState} from 'react'
++import {focusListResult} from '@/components/ui/item'
+ import {SeriesActions} from './GroupSeries'
+@@ -34,2 +35,8 @@
+   const {data,error}=useQuery<{slots:Slot[]}>(path,revision)
++  const picker=useRef<HTMLSelectElement>(null)
++  const focused=focusEntry ? data?.slots.find(s=>s.own?.id===focusEntry) : undefined
++  const focusedSlot=focused?.slot
++  useEffect(()=>{
++    if(focusedSlot) focusListResult(picker.current)
++  },[focusedSlot])
+   const [picked,pick]=useState<string>()
+@@ -49,3 +56,2 @@
+   const slots=data.slots
+-  const focused=focusEntry && slots.find(s=>s.own?.id===focusEntry)
+   const selected=picked ?? (focused?focused.slot:slots.find(s=>s.own)?.slot ?? slots[0]?.slot ?? '')
+@@ -87,3 +93,3 @@
+       {slots.length>0 && <Label className="grow">Gruppentermin auswählen
+-        <NativeSelect autoFocus={!!focused} value={selected} disabled={action.busy} onChange={e=>{pick(e.target.value);edit('');reset()}}>
++        <NativeSelect ref={picker} value={selected} disabled={action.busy} onChange={e=>{pick(e.target.value);edit('');reset()}}>
+           {slots.map(s=><option key={s.slot} value={s.slot}>{display(s.slot)} · {summary(s)}{s.own?' · '+s.own.status:''}</option>)}
+diff --git a/web/src/rehearsal/Measurements.tsx b/web/src/rehearsal/Measurements.tsx
+--- a/web/src/rehearsal/Measurements.tsx
++++ b/web/src/rehearsal/Measurements.tsx
+@@ -64,3 +64,3 @@
+   useUnsaved(isDirty)
+-  useEffect(()=>{if(locked)heading.current?.focus()},[step,locked])
++  useEffect(()=>{if(locked || halt)heading.current?.focus()},[step,locked,halt])
+   async function load(file:File){
+@@ -94,6 +94,6 @@
+   if(halt)return <main className="wrap blind">
+-    <FormMessage as="div" tone="error"><h1>Messreihe gestoppt</h1></FormMessage>
++    <FormMessage as="div" tone="error"><h1 tabIndex={-1} ref={heading}>Messreihe gestoppt</h1></FormMessage>
+     <p>Fall {tasks[index].id} · {arm==='manual'?'Manuell':'Mit Assistenz'}. Die Versuchsleitung informieren und das Ergebnis vor einer neuen Probe nachprüfen.
+       Die Stoppmeldung enthält keine Entwurfstexte. Ungespeicherte Messwerte werden beim Schließen verworfen.</p>
+-    <Button variant="plain" autoFocus onPress={()=>exportJson('messung-stopp.json',halt)}>Stoppmeldung speichern</Button>
++    <Button variant="plain" onPress={()=>exportJson('messung-stopp.json',halt)}>Stoppmeldung speichern</Button>
+   </main>
