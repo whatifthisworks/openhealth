@@ -1,0 +1,137 @@
+.example-page {
+  background: var(--subtle);
+  container-type: inline-size;
+}
+.example-wrap {
+  display: grid;
+  gap: 18px;
+  max-width: 1080px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.example-wrap > *, .example-columns > *, .example-tools > * { min-width: 0 }
+.example-wrap h2 { font-size: 21px; margin: 0 0 4px }
+.example-wrap h3, .example-note strong, .example-link, .example-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.example-wrap h3 { font-size: 16px }
+.example-wrap h3 svg, .example-wrap .example-link svg { flex: none }
+.example-wrap p { line-height: 1.55; margin: 0; color: var(--charcoal) }
+.example-wrap summary { font-weight: 580; cursor: pointer; color: var(--dark-blue) }
+.example-tools, .example-patient, .example-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.example-tools > .field-search { flex: 1 1 270px }
+.example-tools > select, .example-patient select { max-width: 100%; width: auto; font-size: 14px }
+.example-patient select { flex: 1 1 210px; min-width: 0; max-width: min(460px,100%) }
+.example-patient > :last-child { margin-left: auto }
+.example-tools span, .example-meta, .example-curve figcaption { font-size: 13px; color: var(--charcoal) }
+.example-options { gap: 6px }
+.example-options button {
+  min-height: 36px;
+  padding: 7px 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--button-text);
+  font-weight: 540;
+  font-size: 13px;
+}
+.example-options button[aria-pressed=true] {
+  background: var(--primary);
+  border-color: var(--primary-border);
+  color: white;
+}
+.example-options button:hover, .example-tile:hover { border-color: var(--primary) }
+.example-columns, .example-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit,minmax(min(345px,100%),1fr));
+}
+.example-grid { grid-template-columns: repeat(auto-fill,minmax(min(300px,100%),1fr)) }
+.example-panel, .example-tile, .example-forms {
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+.example-panel .btn { justify-self: start }
+.example-grid .example-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.example-tile strong { font-size: 16px }
+.example-link { color: var(--dark-blue); font-weight: 570; margin-top: auto; width: fit-content }
+a.example-link:hover { text-decoration: underline }
+.example-forms { gap: 10px }
+.example-forms details { border-top: 1px solid var(--line); padding-top: 10px }
+.example-forms summary small { margin-left: 6px; font-weight: 400 }
+.example-forms ul { margin: 8px 0 0; list-style: disc; padding-left: 20px; line-height: 1.65 }
+.example-forms a { margin-top: 6px }
+.example-facts { margin: 0 }
+.example-facts > div {
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(112px, 30%) 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.example-facts dt { color: var(--charcoal); font-weight: 550 }
+.example-facts dd { margin: 0 }
+.example-note, .example-bubble {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  border-radius: 10px;
+  background: var(--tint);
+}
+.example-bubble { background: var(--subtle); margin-right: 10%; border-bottom-left-radius: 0 }
+.example-bubble.reply { background: var(--tint); margin: 0 0 0 10%; border-radius: 10px 10px 0 10px }
+.example-note.warning { background: #fff0ca; color: #763905 }
+.example-curve { margin: 0; max-width: 740px }
+.example-curve .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.example-teeth { margin: 0; max-width: 680px }
+.example-teeth > div { display: flex; margin-block: 4px; gap: clamp(1px,0.5vw,4px) }
+.example-teeth span {
+  flex: 1;
+  background: var(--subtle);
+  text-align: center;
+  font-size: clamp(10px,2.7vw,15px);
+  padding-block: 10px;
+  border-radius: 6px;
+}
+.example-teeth span[aria-current] { background: var(--primary); color: white; font-weight: 650 }
+.example-teeth figcaption { margin-top: 10px; font-size: 13px; color: var(--charcoal) }
+.example-curve svg { width: 100%; fill: var(--charcoal); font-size: 16px }
+@container (max-width: 540px) {
+  .example-wrap { gap: 14px }
+  .example-panel, .example-forms, .example-grid .example-tile { padding: 14px }
+  .example-tools select, .example-patient select { width: 100% }
+  .example-options button { flex-grow: 1; padding-inline: 8px }
+  .example-facts > div { grid-template-columns: 1fr; gap: 4px }
+  .example-patient > svg { display: none }
+  .example-patient > :last-child { margin-left: 0 }
+  .example-curve svg { font-size: 19px }
+}
+@media (max-width: 380px) {
+  .demo-bar { font-size: 11px }
+  .demo-bar select { min-width: 0; max-width: 45% }
+}

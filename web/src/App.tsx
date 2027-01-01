@@ -108,15 +108,17 @@ export function Workspace({
   session,
   exampleId,
   previews,
+  startPreview,
 }: {
   user: User
   session?: WorkspaceSession
   exampleId?: string
   previews?: readonly DemoPage[]
+  startPreview?: DemoPage['id']
 }) {
   const readOnly = !session
   const catalogRevision = session?.catalogRevision
-  const [requested, setPage] = useState<Page>('home')
+  const [requested, setPage] = useState<Page>(session ? 'home' : startPreview ?? 'home')
   const [hideNames, setHideNames] = useState(false)
   const [pilotRefresh, refreshPilot] = useState(0)
   const [patientId, setPatientId] = useState<string>()

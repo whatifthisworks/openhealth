@@ -26,6 +26,8 @@ const patientInfo = ({ id, firstName, lastName, birthDate }: Patient) => ({ id, 
 
 export function catalog(specialty: Specialty): ModuleInfo[] {
   const installed = {
+    klinik: [],
+    zahnarztpraxis: [],
     physiotherapie: [physio, remedies],
     psychotherapie: [psycho, conversation],
     hausarztpraxis: [general, family],
@@ -67,7 +69,7 @@ export function demoAccess(users: User[]): AccessOverview {
 }
 
 function invoices(data: PracticeData, specialty: Specialty): LedgerRow[] {
-  const price = {physiotherapie: 3850, psychotherapie: 10500, hausarztpraxis: 4620}[specialty]
+  const price = {physiotherapie: 3850, psychotherapie: 10500, hausarztpraxis: 4620, zahnarztpraxis: 6800, klinik: 7500}[specialty]
   return data.patients.slice(0,10).filter(p => p.insurance === 'Privat').map((patient,i) => {
     const visits = data.entries.filter(e => e.patientId === patient.id)
     const date = calendarDate(new Date(visits[i === 0 ? 1 : 0].createdAt))

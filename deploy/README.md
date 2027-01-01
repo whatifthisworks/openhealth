@@ -69,6 +69,19 @@ Zum lokalen Testen im Hauptverzeichnis `npm run demo:public` starten und
 [Port 5175](http://127.0.0.1:5175/) aufrufen. `npm run build:demo` erzeugt
 den statischen Export unter `dist/public-demo/`.
 
+Mit `?fachbereich=klinik` startet die Stationsübersicht. Über `?modul=patientenkurve`,
+`?modul=ki-praxisempfang` oder einen anderen Modul-Slug öffnet sich die zugehörige
+Leseansicht. Die Fallbeispiele und die KI-Vorschläge sind vorgegeben.
+Unter „Erweiterungen“ zeigt die Demo die Formularfelder des veröffentlichten
+Website-Katalogs. `web/src/demo-modules.json` enthält dafür die Felder
+`name`, `slug`, `area`, `keywords`, `version`, `description` und `forms` je Modul aus
+`content/modules.json` des Website-Repositorys. Ein Beispiel aktiviert keine
+Erweiterung auf dem Server.
+
+Nach dem Build prüft `node --test web/demo-examples.browser.mjs scripts/dmp-demo-browser.mjs`
+die Ansichten mit Playwright. Mit `DEMO_URL=https://demo.openhealth.whatifthis.works/`
+laufen dieselben Lesetests gegen die veröffentlichte Demo.
+
 Beim Wechsel vom bisherigen Dokploy-Stack die alten Datenbank- und
 Schlüsselvolumes geschützt aufbewahren und ihre Aufbewahrungsfristen prüfen.
 Die statische Demo bindet sie nicht ein. Die bisherigen Dienste für Praxis,

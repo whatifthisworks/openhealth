@@ -4,6 +4,7 @@ import type { SearchResult } from '../../shared/search'
 import type { Appointment, Patient, PatientPage, PatientSummary } from '../../shared/types'
 import { practices, specialtyFrom, type Specialty } from './demo-cases'
 import { catalog, demoAdmin } from './demo-admin'
+import { target } from './demo-examples'
 import { documentPreview, practiceData, previewLines, type DemoDocument } from './demo-data'
 
 function summary({ id, firstName, lastName, birthDate }: Patient): PatientSummary {
@@ -160,6 +161,6 @@ export function createDemo(specialty: Specialty) {
   return { guest, readDemo, exampleId: patients[0].id }
 }
 
-export const specialty = specialtyFrom(globalThis.location?.search ?? '')
+export const specialty = target.specialty ?? specialtyFrom(globalThis.location?.search ?? '')
 export const options = Object.entries(practices).map(([id, profile]) => ({ id, label: profile.label }))
 export const { guest, readDemo, exampleId } = createDemo(specialty)

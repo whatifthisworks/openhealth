@@ -31,6 +31,8 @@ export function previewLines(doc: DemoDocument) {
 }
 
 const plans = {
+  klinik: { starts: [480, 540, 610, 700], minutes: 30, weeks: [-2, -1, 0] },
+  zahnarztpraxis: { starts: [480, 530, 580, 650, 760, 870, 540, 600, 780, 900], minutes: 40, weeks: [-4, -1, 0] },
   physiotherapie: { starts: [480, 520, 600, 670, 790, 890, 540, 620, 760, 870], minutes: 30, weeks: [-2, -1, 0, 1, 2, 3] },
   psychotherapie: { starts: [480, 540, 630, 780, 840, 960, 540, 600, 780, 900], minutes: 50, weeks: [-2, -1, 0, 1] },
   hausarztpraxis: { starts: [480, 500, 530, 580, 610, 700, 840, 890, 560, 660], minutes: 20, weeks: [-4, -1, 0] },
@@ -95,7 +97,9 @@ export function practiceData(specialty: Specialty, today = calendarDate()) {
       }
     })
     appointments.push(...visits)
-    const titles = specialty === 'physiotherapie' ? ['Erstbefund', 'Therapieverlauf']
+    const titles = specialty === 'klinik' ? ['Aufnahme', 'Stationsverlauf']
+      : specialty === 'physiotherapie' ? ['Erstbefund', 'Therapieverlauf']
+      : specialty === 'zahnarztpraxis' ? ['Zahnbefund', 'Behandlungsverlauf']
       : specialty === 'psychotherapie' ? ['Erstgespräch', 'Einzelsitzung'] : ['Anamnese', 'Verlaufskontrolle']
     for (const n of [1, 0]) {
       const visit = visits[n]

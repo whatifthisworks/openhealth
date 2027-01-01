@@ -3,6 +3,33 @@ import type { Specialty } from './demo-cases'
 // New registrations have a completed intake form but no fabricated treatment history.
 type Intake = [name: string, birthDate: string, concern: string, request: string]
 export const intakes: Record<Specialty, Intake[]> = {
+  klinik: [
+    ['Mia Feld', '1993-02-08', 'Geplante Aufnahme', 'Ich bringe den Vorbefund zur Aufnahme mit.'],
+    ['Emil Stern', '1978-07-26', 'Vorgespräch', 'Wo ist die Anmeldung für den Termin?'],
+    ['Nora Eich', '1959-04-15', 'Übernahme aus der Ambulanz', 'Die Unterlagen liegen in der Ambulanz.'],
+  ],
+  zahnarztpraxis: [
+    ['Emil Winter', '1983-05-04', 'Kontrolle nach Praxiswechsel', 'Ich bringe die Unterlagen der bisherigen Praxis mit.'],
+    ['Lena Wolf', '2001-08-17', 'Zahnreinigung', 'Ich möchte den Ablauf und die Kosten vorab besprechen.'],
+    ['Rita Weber', '1952-12-13', 'Sitz der Prothese', 'Beim Essen bewegt sich die Prothese.'],
+    ['Max Sommer', '1989-02-28', 'Aufbissschiene', 'Meine Schiene hat einen Riss. Ich bringe sie mit.'],
+    ['Anne Berg', '1975-06-22', 'Füllung', 'Ich spüre eine raue Stelle beim Kauen.'],
+    ['Lina Beck', '2000-09-10', 'Vorsorge', 'Ich möchte einen regelmäßigen Kontrolltermin vereinbaren.'],
+    ['Lisa Hart', '1957-04-15', 'Zahnersatz', 'Welche Unterlagen soll ich zur Beratung mitbringen?'],
+    ['Anton Peters', '1963-09-27', 'Zahnfleisch', 'Beim Putzen blutet das Zahnfleisch.'],
+    ['Paula Koch', '1983-05-16', 'Kiefergelenk', 'Beim Gähnen knackt es links.'],
+    ['Hannes Frisch', '1990-11-07', 'Sportschutz', 'Ich möchte einen Mundschutz für das Hockeytraining besprechen.'],
+    ['Ute Klein', '1978-03-19', 'Krone', 'Am Rand der Krone bleibt die Zahnseide hängen.'],
+    ['Leon Weber', '1995-08-23', 'Weisheitszähne', 'Die frühere Praxis hat mir eine Aufnahme mitgegeben.'],
+    ['Mara Kern', '1960-05-14', 'Brücke', 'Ich möchte die Reinigung unter der Brücke besprechen.'],
+    ['Oskar Berger', '1949-02-17', 'Reparatur', 'An meiner Prothese ist eine kleine Ecke abgebrochen.'],
+    ['Martha Weiss', '1971-07-26', 'Beratung zur Zahnpflege', 'Ich habe Fragen zu den Zwischenraumbürsten.'],
+    ['Jakob Roth', '1989-10-12', 'Kontrolle der Frontzähne', 'Ich möchte zwei Verfärbungen zeigen.'],
+    ['Doris Metz', '1968-01-21', 'Zweitmeinung', 'Ich bringe einen Kostenvoranschlag zur Besprechung mit.'],
+    ['Jan Martens', '1997-03-13', 'Empfindlicher Zahn', 'Kalte Getränke sind im Oberkiefer unangenehm.'],
+    ['Jule Ebert', '1986-05-03', 'Vorsorge', 'Können wir bei der Untersuchung Pausen vereinbaren?'],
+    ['Theo Hahn', '1955-09-01', 'Implantatkontrolle', 'Den Implantatpass bringe ich zum Termin mit.'],
+  ],
   physiotherapie: [
     ['Elias Reuter', '1981-05-04', 'Verspannungen im Schultergürtel', 'Ich möchte wieder längere Zeit Geige spielen.'],
     ['Nina Sander', '1993-08-17', 'Sprunggelenk nach Sportunfall', 'Richtungswechsel beim Tennis machen mir noch Sorgen.'],

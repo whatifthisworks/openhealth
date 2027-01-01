@@ -1,4 +1,6 @@
 import type { AppointmentType } from '../../shared/types'
+import { dentalCases } from './demo-dentistry'
+import { clinicCases, stays } from './demo-clinic'
 
 export type DemoForm = {
   title: string
@@ -6,7 +8,7 @@ export type DemoForm = {
   fields: [string, string][]
 }
 
-type Case = {
+export type Case = {
   name: string
   birthDate: string
   topic: string
@@ -52,6 +54,12 @@ function family(name: string, birthDate: string, topic: string, history: string,
 }
 
 export const practices = {
+  klinik: {
+    label: 'Klinik', name: 'Testklinik am See',
+    team: ['Dr. Sonja Adam', 'Levin Berg', 'Dr. Juri Sommer'],
+    rooms: ['Station Süd', 'OP-Vorbereitung', 'Entlassmanagement'],
+    tasks: stays.map(stay => stay.task), cases: clinicCases,
+  },
   physiotherapie: {
     label: 'Physiotherapie', name: 'Physiotherapie am Park',
     team: ['Mira Baumann', 'Jonas Weber', 'Leonie Seidel'],
@@ -194,6 +202,14 @@ export const practices = {
         'Nach dem ersten Gespräch die hilfreichen Formulierungen festhalten.'),
     ],
   },
+  zahnarztpraxis: {
+    label: 'Zahnarztpraxis', name: 'Zahnarztpraxis am Wasserturm',
+    team: ['Dr. Nora Lorenz', 'Dr. Karim Brandt', 'Dr. Ida Krüger'],
+    rooms: ['Behandlung 1', 'Behandlung 2', 'Behandlung 3'],
+    tasks: ['Laborschein zur Anprobe bereitlegen', 'Termin für die Füllung bestätigen',
+      'Rückfrage aus dem Dentallabor klären', 'Rückruf zur Prophylaxe'],
+    cases: dentalCases,
+  },
   hausarztpraxis: {
     label: 'Hausarztpraxis', name: 'Hausarztpraxis Lindenhof',
     team: ['Dr. Anna Keller', 'Dr. Farid Yilmaz', 'Dr. Lea Hoffmann'],
@@ -302,5 +318,5 @@ export type Specialty = keyof typeof practices
 
 export function specialtyFrom(search: string): Specialty {
   const id = new URLSearchParams(search).get('fachbereich')
-  return id === 'psychotherapie' || id === 'hausarztpraxis' ? id : 'physiotherapie'
+  return id && Object.hasOwn(practices, id) ? id as Specialty : 'physiotherapie'
 }

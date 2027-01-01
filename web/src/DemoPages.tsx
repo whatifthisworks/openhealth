@@ -10,7 +10,11 @@ import type { ModuleInfo } from '../../shared/modules'
 import type { DemoPage, PreviewProps as Props } from './workspace-navigation'
 import { euro, type LedgerRow } from '../../shared/billing'
 import { asDate, calendarDate, plusDays } from '../../shared/dates'
-import { Audit, Modules } from './Management'
+import { Audit } from './Management'
+import { DemoCatalog } from './DemoCatalog'
+import { DemoClinic } from './DemoClinic'
+import { DemoDental, DemoGroup } from './DemoSpecialty'
+import { DemoAssistant, DemoMedication, DemoReception } from './DemoPractice'
 import { OverviewReport } from './PracticeOverview'
 import { Ledger } from './Ledger'
 import { QuotaBoard } from './QuotaBoard'
@@ -219,6 +223,8 @@ function CaseList({ list, openDocument, openPatient }: Props & { list: List }) {
 }
 
 const specialtyPages = {
+  klinik: { id: 'demoClinic', view: DemoClinic },
+  zahnarztpraxis: { id: 'treatmentPlans', view: DemoDental },
   physiotherapie: {
     id: 'series',
     view: ({ modules, openPatient }: Props) => (
@@ -291,6 +297,10 @@ function DemoLedger({ me, modules, openPatient }: Props) {
 
 export const demoPages = [
   specialtyPages[specialty],
+  ...(specialty === 'psychotherapie' ? [{ id: 'demoGroup', view: DemoGroup } as const] : []),
+  { id: 'demoReception', view: DemoReception },
+  { id: 'demoAssistant', view: DemoAssistant },
+  { id: 'demoMedication', view: DemoMedication },
   { id: 'dmp', view: DemoDmp },
   { id: 'billing', view: DemoLedger },
   { id: 'documents', view: (props: Props) => <CaseList {...props} list="documents" /> },
@@ -298,9 +308,6 @@ export const demoPages = [
   { id: 'portal', view: (props: Props) => <CaseList {...props} list="portal" /> },
   { id: 'kim', view: (props: Props) => <CaseList {...props} list="mail" /> },
   { id: 'settings', view: DemoSettings },
-  {
-    id: 'extensions',
-    view: ({ modules }: Props) => <Modules modules={modules} isAdmin={false} owner={false} done={() => {}} />,
-  },
+  { id: 'extensions', view: DemoCatalog },
   { id: 'audit', view: () => <Audit directory demo /> },
 ] as const satisfies readonly DemoPage[]
