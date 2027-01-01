@@ -1,0 +1,47 @@
+---
+title: TI-Pauschale prüfen
+description: Die zwölf Feldpaare aus P2-67 mit synthetischen Testdaten prüfen und das separate historische Prüfpaket einordnen.
+---
+
+**Zwei verschiedene Zeitstände.** Der [KVDT-Katalog 6.11, S. 18–21](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=18) beschreibt den aktuellen Nachweis. Das [Prüfpaket TI-Pauschale 1.5, S. 4–9](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT_TI-Pauschale.pdf#page=4) legt für die gesonderte Testdatenvalidierung ausdrücklich IV/2023 fest. Ergebnisse getrennt führen. Die automatische Validierung ersetzt die Prüfung von P2-67 im KVDT-Verfahren nicht.
+
+## Aktueller Fall für I/2027
+
+[Errechnetes Beispiel mit Eingaben, Feldfolge und Fehlerprobe herunterladen](/downloads/kvdt-ti-labor.md)
+
+1. Pro Standort im Satz besa unter der Betriebsstättennummer (0201) beziehungsweise dem Krankenhaus-IK (0213) die zugehörigen Merkmale führen. Jeder der zwölf Werte von FK 0225 kommt je Standort einmal vor. Direkt darunter steht je ein FK 0226 mit dem Status 0 oder 1. Siehe [Datensatzbeschreibung 6.10, S. 22–26](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Datensatzbeschreibung_KVDT.pdf#page=22) und [Wertemengen und Regeln ab S. 30](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Datensatzbeschreibung_KVDT.pdf#page=30).
+2. Den Tagesstand automatisch ermitteln. Bei aktueller Unterstützung 1 vorbelegen. Andernfalls ein im direkten Vorquartal übermitteltes Ja desselben Standorts übernehmen. Bei vorherigem Nein oder fehlendem Vorwert 0 setzen. Fehlende Tagesdaten als Erfassungsproblem behandeln.
+3. Das System legt die Merkmalskennungen fest. Die Person am Arbeitsplatz kann die Statuswerte vor der Speicherung einsehen und ändern. Für ePA gilt aktuell die Kennung 11 mit 0 für keine Unterstützung oder 1 für Stufe 3.
+4. Vor der Übertragung Änderungen gegenüber dem übermittelten Vorquartal anzeigen, wenn sie noch nicht aktiv zur Kenntnis genommen wurden. Ohne Vorwert den fehlenden Vergleich dokumentieren. Eine Bestätigung eines anderen Standorts darf keine Hinweise unterdrücken.
+
+## Technische Gegenprobe
+
+Im Ordner `zulassung` mit Node.js 24 ausführen. Das Labor nimmt ausschließlich selbst erzeugte Tages- und Quartalsstände entgegen. Es liest keine Praxisdaten ein und überträgt keine Abrechnung.
+
+```sh
+node --test scripts/kvdt-ti.test.mjs
+node --input-type=module -e "import('./lib/kvdt-ti.mjs').then(m => console.log(m.demonstration()))"
+```
+
+| Probe | Erwartung im Labor |
+| --- | --- |
+| Drei Beispiele aus dem aktuellen Katalog | Je Beispiel 24 Felder, 244 Byte inklusive CRLF. Alle Werte bleiben beim Zurücklesen erhalten. |
+| Andere Betriebsstätte oder älteres Quartal | Keine Vorbelegung aus dem fremden Bestand. |
+| Korrektur eines Status | Feste Kennung bleibt erhalten. Der Vergleich berücksichtigt den korrigierten Wert. |
+| Doppelte Kennung, nicht erlaubter Code 2, falsche Länge oder unvollständiges Paar | Der lokale Leser verwirft den Ausschnitt. |
+
+Die Testfunktionen `evaluateTi`, `encodeTi` und `parseTi` decken nur die Vorbelegung und den Ausschnitt eines Standorts ab. Offen bleiben die tatsächliche Abfrage der Komponenten, Bedienung und Protokollierung im PVS, Speicherung im vollständigen Satz, der [ADT-Export](/kvdt-katalog/), die Modulprüfung und der externe Nachweis.
+
+## Gesonderte Testdatenvalidierung für IV/2023
+
+Vor einem Lauf schriftlich klären, welche historischen Dateien, Module und Portalvorgaben die Prüfstelle heute akzeptiert. Die damaligen ePA-Stufen lassen sich nicht unverändert in das aktuelle Profil übertragen. Weder eVDGA noch TIM aus den heutigen Beispielen für den historischen Fall ergänzen, ohne die Zuordnung zu klären.
+
+| Fall laut Prüfpaket | Vorbereitung |
+| --- | --- |
+| 1 · XML_45 | Stufe 2 der ePA und übrige damalige Merkmale nach der ersten Tabelle auf S. 8. |
+| 2 · XML_46 | Keine ePA-Unterstützung. Gemischte Belegung aus der zweiten Tabelle auf S. 8. |
+| 3 · XML_47 | Hauptsitz mit ePA-Stufe 1, Nebenbetriebsstätte mit Stufe 3. Beide unterschiedlichen Ausstattungen in derselben Datei nach S. 9 prüfen. |
+
+Je Fall eine eigene Abrechnungsdatei mit einem Patientendatensatz anlegen. Fall-ID aus dem Original in FK 3000, IV/2023 in FK 9204 und 4101, über alle Fälle einheitliche Satzart, Scheinuntergruppe und Abrechnungsgebiet verwenden. [Versichertentestdaten](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/) und reguläre Stammdateien unterscheiden. Die [Vorgaben ab S. 6](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT_TI-Pauschale.pdf#page=6) verlangen die fehlerfreie Prüfung mit XPM IV/2023 und anschließend XKM mit Testschlüssel. Für den Portalvorgang KVDT-TI-Pauschale das vorgegebene Archiv `test_TI_<SystemID>.zip` und das automatische Protokoll dem historischen Prüfstand zuordnen.
+
+**Stopppunkt** · Ohne bestätigte Fassung, Nutzungsrechte, zugeteilte Identität und ausdrückliche Freigabe keine Lieferung erstellen oder hochladen. Für die aktuellen Fälle stattdessen die [Voranfrage](/kvdt-antrag/) und die [Generalprobe](/kvdt-sichtpruefung/) nutzen.

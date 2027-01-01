@@ -1,0 +1,79 @@
+---
+title: KVDT-ADT beantragen
+description: Arbeitsstand zur ersten KV-Abrechnung mit OpenHealth. Antragsumfang, Nachweise, Kosten und Fristen für die Neuzertifizierung.
+---
+
+**Entscheidung am 1. Januar 2027 · Antrag zurückstellen.** Das ADT-Formular fragt ausdrücklich nach der vollständigen Umsetzung. Im [geprüften 0101-Ausschnitt](/kvdt-katalog/) fehlen bereits 14 unbedingte Mussfelder. Für die geplante Variante sind auch die [externen Nachweise zu VSDM und eTerminservice](/kvdt-zugaenge/) offen. Keine Erklärung unterschreiben, die über den belegten Stand hinausgeht.
+
+**Arbeitsannahme** für das erste Quartal 2027 ist ein Praxisverwaltungssystem mit Arzt-Patienten-Kontakt (APK) für die ambulante Versorgung einschließlich Psychotherapie. Wir beginnen die technische Prüfung mit Satzart 0101. Fachgruppen, KV-Bereich, Druckumfang, unterstützte Satzarten und Produktversion für den späteren Antrag sind noch zu beschließen. Der Prüfstand vom 17.12.2026 unter [A1 bis A4](/germany/#a1) bleibt als zeitlich getrennter Befund erhalten.
+
+## Was zuerst zu tun ist
+
+| Reihenfolge | Aufgabe und Verantwortung | Ergebnis vor dem nächsten Schritt |
+| --- | --- | --- |
+| 1 · Produktleitung | Antragsteller, Systempflege, Fachgruppen, Betrieb, Module und Clientplattformen abgrenzen. Die [15 KBV-Themen](/germany/kbv/) zuordnen. | Abgezeichnete Funktionsliste und installierbarer Teststand. KADT für kurärztliche Leistungen und SADT für Schwangerschaftsabbrüche je Umsetzung gesondert klären. |
+| 2 · Abrechnungsteam | [Funktions- und Feldregister](/kvdt-katalog/) für die Lieferung prüfen. Je Bedingung festhalten, ob sie erfüllt ist. | Bei jeder relevanten Anforderung sind Zuständigkeit, Sollwert, Umsetzungsort, Test und unabhängige Kontrolle benannt. |
+| 3 · Integration, parallel zu 2 | [VSDM und 116117](/kvdt-zugaenge/) vorbereiten. Formulardruck und aktuelle TSS-Version klären. [1ClickAbrechnung über KIM](/germany/kvdt/) mit eigener Bestätigung planen. | Bestätigungen der richtigen Variante zugeordnet oder verbindlicher Zeitplan mit der Prüfstelle geklärt. |
+| 4 · Entwicklung | Alle benötigten Sätze, Felder, Regeln, Stammdateien und Quartalswechsel umsetzen. Fehler provozieren, korrigieren und nachprüfen. | Abrechnungsdatei mit Kontrollsummen, fehlerfreie Prüfung mit dem passenden XPM und Übung der Testverschlüsselung mit XKM. |
+| 5 · Testleitung | [Sichtprüfung proben](/kvdt-sichtpruefung/). Belege, Handbuch und Antragsangaben durch eine zweite Person gegen die installierte Version prüfen. | Abweichungen behoben, Prüfinstallation wieder im Ausgangszustand, Terminfenster gesichert. |
+| 6 · Vertretungsberechtigte Person | Kosten, Lizenzen und Erklärungen prüfen. Den gültigen [Originalantrag ADT](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_FMEX_AAZ_KVDT_ADT.pdf) verwenden. | Unterschriebene Fassung, Portalquittung und Fristkontrolle in der geschützten Verfahrensakte. |
+
+Die Reihenfolge ist ein interner Plan. Die KBV fordert die beiden Nachweise bei einer Neuzertifizierung mit APK. Den spätesten Zeitpunkt für die Vorlage mit der Prüfstelle klären.
+
+[Arbeitsprotokoll für die Generalprobe herunterladen](/downloads/kvdt-generalprobe.md)
+
+## Das Formular vorbereiten
+
+[Ausfüllhilfe mit offenen Angaben herunterladen](/downloads/kvdt-antrag.csv) · [Fünf Originalquellen mit SHA-256 herunterladen](/downloads/kvdt-quellen.csv)
+
+Die Abschnitte beziehen sich auf das [Formular 4.4 vom 15.05.2024](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_FMEX_AAZ_KVDT_ADT.pdf#page=2). Für jedes weitere Betriebssystem und jede Produktvariante kontrollieren, welche Belege tatsächlich übertragbar sind. Vor dem Ausfüllen die Fassung im Portal abgleichen.
+
+| Abschnitt | Seite | Interne Aufgabe | Noch zu klären oder zu belegen |
+| --- | --- | --- | --- |
+| 1.1 | 2 | Antragsteller und Systempflege | Verantwortliche natürliche oder juristische Person, Anschrift, Rolle, Erreichbarkeit und abweichende Pflegeorganisation. Der Repository-Name genügt nicht. |
+| 1.2 | 3 | Kostenbescheid | Abweichenden Rechnungsempfänger und Anschrift bei Bedarf festlegen. |
+| 1.3 | 3 | Produkt und Kartenlesung | Bezeichnung, gegebenenfalls vorhandene Identnummer und Kartenfunktion. APK ist hier Planungsannahme. Keine Prüfnummer erfinden. |
+| 1.4 | 3 | Clientbetriebssysteme | Für jede unterstützte Plattform Installations- und Funktionsprobe mit Versionsstand ablegen. |
+| 2.1 | 4 | Satzarten und Scheinuntergruppen | 0101 ambulant, 0102 Überweisung, 0103 belegärztlich und 0104 Notfall oder Vertretung jeweils mit den angebotenen Untergruppen prüfen. |
+| 2.2 | 4 | Personalienfeld | Mit den betroffenen Mustern drucken, Ausdruck kontrollieren und Auswirkungen auf KP2-505 klären. |
+| 2.3 | 5 | Abrechnungsgebiete | FK 4122 für jede beanspruchte Ausprägung prüfen. 00 als Ausgangsfall reicht für die Erklärung aller Gebiete nicht aus. |
+| 2.4 | 5 | Vollständigkeit | Alle Felder, erlaubten Inhalte und Regeln der angebotenen ADT-Sätze sowie die Pflichtfunktionen kontrollieren. Diese Erklärung ist für OpenHealth derzeit nicht belegt. |
+| 2.5 | 6 | Digitales Muster 6 | K26-01 bis K26-08 mit den angebotenen Sende- und Empfangswegen abgleichen. |
+| 2.6 | 6 | VSDM | KP2-185 anhand Onlineprüfung, Wiederholung, Ausfall und korrekter Zuordnung zum Fall belegen. |
+| 2.7 | 6 | Optionale Funktionen | Für die Einzelliste Originalkennung und Bezeichnung aus der gültigen Fassung übernehmen. K2-512 und KP2-512 getrennt führen. |
+| 2.8 | 7 | Vorbelegungen | Für jede Satzart Kennung, Feldname, Vorgabewert oder Ersatzwert und Auslöser erfassen. Gegen P2-40 und fachliche Sonderregeln prüfen. |
+| 3 | 8 | Kontakte | Personen für Zertifizierungsthema und Geschäftsführung mit den geforderten Kontaktdaten bestimmen. Produktmanagement ergänzen, falls vorgesehen. |
+| 4 | 9 | Betrieb und Änderungen | Kosten, Laufzeit, Handbuch, Fehlerkorrektur, Änderungsanzeige und Mitteilungspflichten organisatorisch absichern. |
+| 4 fortgesetzt | 10 | Verpflichtungen | Quartalsupdates, Lizenzbedingungen, Verwendung von Stellungnahmen, Veröffentlichung, Widerruf sowie Richtigkeit und Vollständigkeit prüfen. |
+| Unterschrift | 11 | Zeichnungsbefugnis | Finale Fassung, Ort, Datum, Name und Unterschrift durch die befugte Person prüfen. |
+
+## Zugang, Fristen und Kosten
+
+1. **Mit Portalzugang** den Vorgang KVDT-ADT im [Zertifizierungsportal](https://zertifizierungsportal2.kbv.de/) eröffnen. Vorbelegte Angaben prüfen, ergänzen und den unterschriebenen Scan als PDF hochladen. Es gibt einen Zugang je System beziehungsweise System-ID.
+2. **Ohne Zugang** laut [Prüfpaket 3.7, S. 4–5](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=4) zunächst den unterschriebenen ADT-Antrag als Scan an die [KBV-Prüfstelle](https://www.kbv.de/infothek/ita/zertifizierung) geben. Nach Erhalt der Zugangsdaten den Vorgang eröffnen und dieselbe Fassung hochladen. Für eine unverbindliche Voranfrage keine Antragsunterlagen mitsenden.
+3. **Nach Eingangsbestätigung** den Termin über das Portal vereinbaren. Die Prüfunterlagen müssen binnen **vier Wochen** nach bestätigtem Eingang und bestätigter Korrektheit des Antrags vorliegen. Beim Fehlerbrief den Eingang beim Antragsteller als neuen Fristanlass dokumentieren. Tatsächliche Termine anhand der Aufgabe prüfen. Bei Überschreitung kann das Verfahren eingestellt werden.
+4. **Budget** laut [ADT-Antrag, S. 9–10](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_FMEX_AAZ_KVDT_ADT.pdf#page=9) für Neu- oder Rezertifizierung 1.238,58 Euro je Sichtprüfungstermin, für die dort beschriebene Erweiterung 344,05 Euro je Satzart. Genannte Zulassungsdauer 36 Monate. Aktuelle Konditionen vorab bestätigen. Externe Audits, weitere Verfahren, Testumgebung und Wiederholungen getrennt kalkulieren.
+5. **Nach dem Bescheid** Prüfnummer, Laufzeit, Auflagen und Veröffentlichung kontrollieren. Handbuch innerhalb von zwei Wochen auf Anforderung bereitstellen können. Änderungen am Gegenstand vor Auslieferung anzeigen, die Ausnahme für turnusmäßige KBV-Vorgaben einzelfallbezogen dokumentieren. Aktualisierungen zum Gültigkeitsbeginn bereitstellen und die nächste Prüfung einplanen.
+
+## Voranfrage an die Prüfstelle
+
+[Entwurf als Markdown herunterladen](/downloads/kvdt-voranfrage.md)
+
+Diese Fragen betreffen die Planung. Sie lösen hier weder eine Anmeldung noch eine Beauftragung aus. Vor einem Versand Produktumfang und Ansprechpartner intern freigeben.
+
+**Betreff · Voranfrage zur KVDT-ADT-Neuzertifizierung von OpenHealth**
+
+Guten Tag,
+
+wir bereiten die erste ADT-Zertifizierung von OpenHealth vor. Unsere Arbeitsannahme ist ein PVS mit Arzt-Patienten-Kontakt für die ambulante Versorgung einschließlich Psychotherapie. Die technische Prüfung beginnt mit Satzart 0101. Vor dem formellen Antrag möchten wir folgende Punkte abstimmen.
+
+1. Welche Satzarten, Scheinuntergruppen und weiteren Verfahren sind für diesen Umfang mindestens erforderlich? Welche Vorgaben gelten für die Prüfinstallation und das Systemkennzeichen vor Vergabe einer Prüfnummer?
+2. Welche VSDM-Bestätigung wird im Übergang zu VSDM 2.0 akzeptiert? Welches eTerminservice-Audit ist bei vorgesehenem Personalienfelddruck maßgeblich und wann müssen beide Belege vorliegen?
+3. Welcher Stand des TSS-Katalogs und welche Nachweise zur 1ClickAbrechnung sind für die Erstprüfung zu verwenden?
+4. Ist die gesonderte TI-Testdatenvalidierung nach Paket 1.5 für IV/2023 weiterhin vorgesehen? Falls ja, wie erhalten wir die zulässigen historischen Prüfmittel und wie sind die geänderten ePA-Stufen zu behandeln?
+5. Wie können wir XPM und XKM im Vorfeld der Erstzertifizierung lizenzkonform für die interne Vorbereitung einsetzen? Welche Bedingungen gelten für die Bereitstellung neben einer quelloffenen Praxissoftware?
+6. Können Sie uns den aktuell geltenden Antragsweg, die Kosten und die Fristplanung für die Sichtprüfung bestätigen?
+
+Vielen Dank und freundliche Grüße
+
+[Name und Organisation ergänzen]

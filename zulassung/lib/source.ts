@@ -40,6 +40,16 @@ export const navigation = [
     ],
   },
   {
+    title: 'KBV · KV-Abrechnung',
+    links: [
+      chapter('kvdt-antrag', 'ADT-Antrag'),
+      chapter('kvdt-katalog', 'Funktionen und Felder'),
+      chapter('kvdt-zugaenge'),
+      chapter('kvdt-ti', 'TI-Pauschale'),
+      chapter('kvdt-sichtpruefung', 'Sichtprüfung'),
+    ],
+  },
+  {
     title: 'Qualitätsmanagement',
     links: [
       chapter('qms', 'QMS-Pflicht'),

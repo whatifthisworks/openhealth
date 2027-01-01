@@ -39,6 +39,11 @@ import review from '@/generated/review.json'
 const icons: Record<string, LucideIcon> = {
   '/': LayoutGrid,
   '/produktgrenze/': Route,
+  '/kvdt-antrag/': FilePenLine,
+  '/kvdt-katalog/': FileStack,
+  '/kvdt-zugaenge/': Network,
+  '/kvdt-ti/': FileChartColumn,
+  '/kvdt-sichtpruefung/': ClipboardCheck,
   '/zulassungsakte/': FileStack,
   '/qms/': ClipboardCheck,
   '/qualitaetsprozesse/': Network,

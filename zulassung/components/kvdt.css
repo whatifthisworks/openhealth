@@ -1,0 +1,109 @@
+.kvdt {
+  margin-block: 1.5rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.kvdt-tools {
+  background: var(--nav);
+  padding: 1rem;
+  border: var(--line);
+  border-radius: 12px;
+}
+.kvdt button,
+.kvdt input,
+.kvdt select {
+  color: inherit;
+  background: white;
+  padding: 0.55rem 0.8rem;
+  border: var(--line);
+  border-radius: 8px;
+  min-height: 42px;
+  font-size: 0.9rem;
+}
+.kvdt button {
+  font-weight: 580;
+  margin: 0.25rem 0.4rem 0.25rem 0;
+  cursor: pointer;
+}
+.kvdt button:hover {
+  border-color: var(--accent);
+}
+.kvdt button[aria-pressed='true'] {
+  color: white;
+  background: var(--accent);
+}
+.kvdt-search {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr);
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.kvdt-search label {
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.86rem;
+  font-weight: 580;
+}
+.kvdt input,
+.kvdt select {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+.kvdt-count,
+.kvdt-label,
+.kvdt a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.kvdt-count,
+.kvdt-label span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.kvdt-count {
+  justify-content: space-between;
+}
+.kvdt a {
+  color: var(--accent);
+  font-weight: 580;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.kvdt-label strong {
+  background: var(--soft);
+  border-radius: 6px;
+  color: var(--accent);
+  padding: 0.15rem 0.5rem;
+}
+.kvdt-label a {
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+.kvdt li {
+  padding-block: 1rem;
+  border-bottom: var(--line);
+  break-inside: avoid;
+}
+.kvdt p {
+  margin-block: 0.45rem 0.1rem;
+}
+.kvdt > button {
+  margin-top: 1rem;
+}
+@media (max-width: 620px) {
+  .kvdt-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kvdt .kvdt-note {
+  padding: 0.5rem 0.75rem;
+  background: var(--nav);
+  border-left: 3px solid var(--accent);
+}
+.kvdt-note a {
+  display: inline;
+}

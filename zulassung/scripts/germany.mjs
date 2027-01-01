@@ -472,6 +472,11 @@ export function germanyFiles(version, onReview) {
   const guides = [
     'produktgrenze',
     'zulassungsakte',
+    'kvdt-antrag',
+    'kvdt-katalog',
+    'kvdt-zugaenge',
+    'kvdt-ti',
+    'kvdt-sichtpruefung',
     'regelwerke',
     'qms',
     'qualitaetsprozesse',
@@ -509,6 +514,7 @@ export function germanyFiles(version, onReview) {
         '<SystemPaths />',
         'Praxisgerät → HTTPS → Caddy → HTTP intern → OpenHealth oder Keycloak. Die Dienste greifen jeweils über ein eigenes Netz auf ihre PostgreSQL-Datenbank zu.',
       )
+      .replace('<KvdtRegister />', 'Die beiden verlinkten CSV-Dateien enthalten das vollständige Register mit Seitenlinks und Spalten für eigene Befunde.')
       .replace('<Inventory />', '[Alle Pakete und Lizenzen als CSV](/downloads/abhaengigkeiten.csv)')
       .replace(/^## /gm, '### ')
       .trim()

@@ -1,0 +1,37 @@
+{
+  "katalog": {
+    "title": "Anforderungskatalog",
+    "version": "6.11",
+    "date": "2026-11-13",
+    "url": "https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf",
+    "sha256": "94aa793765f0406884a0154d7296de26e7f03c09a925b6257a9ea5ee83641f1c"
+  },
+  "antrag": {
+    "title": "Antrag ADT",
+    "version": "4.4",
+    "date": "2024-05-15",
+    "url": "https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_FMEX_AAZ_KVDT_ADT.pdf",
+    "sha256": "175b8d9531fd5cb13e61e2684e01b786895e65c79ad8c2401bc838a16bc6e833"
+  },
+  "pruefung": {
+    "title": "Prüfpaket KVDT",
+    "version": "3.7",
+    "date": "2025-03-05",
+    "url": "https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf",
+    "sha256": "91c9d24eb7d7e7dc38ede868a9e0930eec573ee1bd72cc984a547d61316c3e93"
+  },
+  "ti": {
+    "title": "Prüfpaket TI-Pauschale",
+    "version": "1.5",
+    "date": "2024-11-21",
+    "url": "https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT_TI-Pauschale.pdf",
+    "sha256": "0a70ac997c5ae7a1e115b4fe5941cbd60c9aac9d19a28117499e0a6a4b452096"
+  },
+  "satz": {
+    "title": "Datensatzbeschreibung",
+    "version": "6.10",
+    "date": "2026-11-27",
+    "url": "https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Datensatzbeschreibung_KVDT.pdf",
+    "sha256": "4fd5245f4d7541755b19313110aa2f7562cc549ce5183d98f1d056dafde9f0a5"
+  }
+}

@@ -6,6 +6,8 @@ icon: Files
 
 Zuerst die Fachgruppe, Betriebsstätten und die zuständige Kassenärztliche Vereinigung (KV) festlegen. Die Datenübermittlung nach [§ 295 SGB V](https://www.gesetze-im-internet.de/sgb_5/__295.html) und die [Abrechnung der Heilmittelerbringer](/germany/billing/) haben unterschiedliche Empfänger und Formate. Für OpenHealth ist keine KVDT-Zulassung belegt.
 
+Für die erste Neuzertifizierung mit Arzt-Patienten-Kontakt die [ADT-Ausfüllhilfe](/kvdt-antrag/), das [Funktions- und Feldregister](/kvdt-katalog/), die [externen Nachweise](/kvdt-zugaenge/) und die [Generalprobe](/kvdt-sichtpruefung/) gemeinsam bearbeiten.
+
 ## Antrag und Vorbedingungen
 
 Die [KBV-Unterlagen zur Abrechnung](https://update.kbv.de/ita-update/Abrechnung/) enthalten eigene Anträge für ADT, KADT und SADT. Mit der Prüfstelle die benötigten Teilbereiche klären. Der folgende Ablauf bezieht sich auf das [KVDT-Prüfpaket 3.7, Abschnitt 1.2](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=4).
@@ -24,15 +26,17 @@ Die [KBV-Unterlagen zur Abrechnung](https://update.kbv.de/ita-update/Abrechnung/
 | Diagnosen und Gebühren | [ICD-10](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_ICD-10.pdf), [Kodierunterstützung](https://update.kbv.de/ita-update/Abrechnung/Kodierunterstuetzung/) und EBM-Stamm mit gültigem Stand prüfen. Zusatzkennzeichen, Begründungen und Mengen kontrollieren. |
 | Datei bilden | In der [Datensatzbeschreibung](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Datensatzbeschreibung_KVDT.pdf) Satzfolge, Feldkennungen, Wiederholungen, Längen und Zeichensatz nachschlagen. Eine Datei unabhängig einlesen und mit Fall und Summen abgleichen. |
 | Fehler beheben | Das zum Abrechnungsquartal passende KBV-Prüfmodul ausführen. Für einen absichtlich fehlerhaften Fall die Meldung bis zum Eingabefeld verfolgen, korrigieren, Datei neu erzeugen und beide Protokolle archivieren. |
-| Abgeben | Verschlüsselung, Versandweg, Empfangsquittung und Berichtigung mit der KV abstimmen. [1-Click-Abrechnung](https://update.kbv.de/ita-update/Abrechnung/1-Click-Abrechnung/), TI-Pauschale im [Prüfverfahren](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/), [eEB](https://update.kbv.de/ita-update/Abrechnung/eEB/) und [Hybrid-DRG](https://update.kbv.de/ita-update/Abrechnung/Hybrid-DRG/) je Angebot gesondert bewerten. |
+| Abgeben | Verschlüsselung, Versandweg, Empfangsquittung und Berichtigung mit der KV abstimmen. [1-Click-Abrechnung](https://update.kbv.de/ita-update/Abrechnung/1-Click-Abrechnung/) und TI-Pauschale im [Prüfverfahren](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/) einplanen. [eEB](https://update.kbv.de/ita-update/Abrechnung/eEB/) und [Hybrid-DRG](https://update.kbv.de/ita-update/Abrechnung/Hybrid-DRG/) je Angebot gesondert bewerten. |
 
 ## Zwei konkrete Querverweise prüfen
 
 Beim Kostenträgerwechsel die Punkte P2-220, P2-230 und P2-260 im [KVDT-Katalog ab Seite 45](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=45) bis zur Verordnung und zum Ausdruck verfolgen. Fusion, Auflösung und abgelaufene Kennung getrennt testen. Die gespeicherte Kennung und der aufgedruckte Kassenname können bei einer Fusion unterschiedliche Bezugsstände haben.
 
-Für P2-67 den Nachweis der TI-Anwendungen und Komponenten über das Thema [KVDT-TI-Pauschale](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT_TI-Pauschale.pdf) erproben. Die verschlüsselte Abrechnungsdatei im vorgegebenen ZIP einreichen und das automatische Prüfprotokoll sichern. Das Paket 1.5 beschreibt dafür eine Testdatenvalidierung ohne manuelle Abnahme. P2-67 bleibt Gegenstand der KVDT-Prüfung.
+Für P2-67 den Nachweis der TI-Anwendungen und Komponenten über das Thema [KVDT-TI-Pauschale](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT_TI-Pauschale.pdf) erproben. Das verlinkte Paket schreibt IV/2023 vor. Vor einer Lieferung das [aktuelle Feldlabor und den historischen Portaltest](/kvdt-ti/) getrennt vorbereiten und die gültigen Prüfmittel klären. Das Paket 1.5 beschreibt dafür eine Testdatenvalidierung ohne manuelle Abnahme. P2-67 bleibt Gegenstand der KVDT-Prüfung.
 
 ## 1ClickAbrechnung über KIM
+
+[P2-97 auf S. 24 des KVDT-Katalogs](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=24) führt 1ClickAbrechnung über KIM als ADT-Pflichtfunktion. Die gesonderte gematik-Bestätigung für KIM dem 1Click-Verfahren zuordnen. Die VSDM-Bestätigung deckt diesen Funktionsumfang nicht ab.
 
 Nach dem [Prüfpaket 2.6](https://update.kbv.de/ita-update/Abrechnung/1-Click-Abrechnung/KIM/KBV_ITA_AHEX_Pruefpaket_1ClickAbrechnung.pdf) den Zugang zur TI-Referenzumgebung, Testkarten für SMC-B und eHBA, Kartenterminal und KIM-Adresse einplanen. Den Transport mit den im Paket zugewiesenen KVen testen. Vorher eine fehlerfreie Testabrechnung, gegebenenfalls die Sammelerklärung und die XKM-Testverschlüsselung sicherstellen. Technische und fachliche Rückmeldungen der korrekten Sendung zuordnen und als Beleg sichern. Inhaltliche KVDT-Prüfung und Übermittlungsnachweis getrennt abnehmen.
 

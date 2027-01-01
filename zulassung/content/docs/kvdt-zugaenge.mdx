@@ -1,0 +1,54 @@
+---
+title: VSDM und eTerminservice
+description: Die beiden externen Nachweise zur KVDT-ADT-Neuzertifizierung vorbereiten und der geprüften OpenHealth-Version zuordnen.
+---
+
+**Für OpenHealth sind beide Nachweise offen.** Wir planen hier ein ärztliches Praxisverwaltungssystem mit Arzt-Patienten-Kontakt (APK). Das [KVDT-Prüfpaket 3.7, Abschnitt 1.2 Nr. 7](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=4) verlangt dafür eine VSDM-Bestätigung und ein erfolgreiches eTerminservice-Audit. Die Ausnahme betrifft Zertifizierungsgegenstände ohne APK. Ein Testlauf ohne Patientenkontakt begründet sie nicht.
+
+Beide Verfahren vor dem [ADT-Antrag](/kvdt-antrag/) parallel vorbereiten. Die KBV nennt für die Prüfunterlagen vier Wochen ab Bestätigung von Eingang und Korrektheit des Antrags. Für die Planung deshalb zuerst die externen Nachweise sichern oder den Liefertermin mit der Prüfstelle klären.
+
+## VSDM bei der gematik vorbereiten
+
+Für das Versichertenstammdatenmanagement (VSDM) muss das **Primärsystem** die Konnektorschnittstelle beherrschen. Die gematik bietet die Bestätigung freiwillig an. Für den hier geplanten ADT-Umfang fordert die KBV sie ausdrücklich in [KP2-185, Kriterium 7](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=40).
+
+1. **Testumgebung festlegen.** Den Zugriff auf die Referenzumgebung (RU) über einen eigenen RU-Konnektor oder einen Enabler planen. Für VSDM 1.0 die RU-SMC-B und die spezielle RU-eGK des Fachdienstbetreibers gemäß [gematik-Fachportal](https://fachportal.gematik.de/zielgruppen/primaersystemhersteller/best-konf-ps-konnektor) vorsehen. Testkarten, Kartenterminal, Arbeitsplatz, Mandant und OpenHealth-Build zusammen dokumentieren.
+2. **Leseweg erproben.** Bei der Onlineprüfung den Prüfungsnachweis mit `ReadVSD` und `ReadOnlineReceipt=true` anfordern. Die [gematik-Beispiele in Abschnitt 4.3.4.5](https://gemspec.gematik.de/docs/gemILF/gemILF_PS/latest/) mit den folgenden eigenen Gegenproben ergänzen. Für jeden Lauf die Antwort und den zugehörigen ADT-Auszug mit synthetischen Daten sichern.
+3. **Auftrag vorbereiten.** Für den Funktionsumfang VSDM den unterschriebenen Bestätigungsauftrag im [Antragsportal der gematik](https://accreditation-request.pip.gematik.de/home) vorsehen. Vor der Beauftragung Konditionen und Befugnis prüfen. Das Fachportal nennt 1.800 Euro zuzüglich Mehrwertsteuer je Fachanwendung. Auftragsbestätigung und Verfahrensschlüssel geschützt ablegen.
+4. **Audit planen.** Innerhalb von sechs Monaten die Testfälle mit dem gematik-Testlabor in einer Videokonferenz von höchstens zwei Stunden durchführen. Nach einem negativen Bericht kann innerhalb von vier Wochen einmal ein weiteres Audit ohne zusätzliches Entgelt beauftragt werden. Das Testlabor übermittelt seinen Bericht der Zulassungsstelle. Die **schriftliche Bestätigung für VSDM** mit Produktbezeichnung und geprüftem Stand der ADT-Akte zuordnen. Maßgeblich sind [Leitfaden 2.4.0, Kapitel 4–6](https://fachportal.gematik.de/fileadmin/Fachportal/Hersteller___Anbieter/Primaersystemanbieter/gemLeit_Best_Konf_PS_V2.4.0.pdf#page=9) und die aktuellen Auftragsbedingungen.
+
+| Interne Probe nach KP2-185 | Erwartung im ADT-Export |
+| --- | --- |
+| Einlesen mit Onlineprüfung | Zeitstempel, Ergebnis, gegebenenfalls Fehlercode und Prüfziffer aus dem Nachweis in FK 3010 bis 3013 abbilden. Die Base64-Prüfziffer ohne Zeilenumbruch übernehmen. Manuelle Eingabe sperren. |
+| Erst Ergebnis 3, danach 1 im selben Quartal | Den ersten Nachweis durch den erfolgreichen ersetzen. Bei Falltrennung für dieselbe Person in allen 010x-Sätzen des Quartals denselben Nachweis verwenden. |
+| Erst Ergebnis 2, danach erneutes Einlesen | Erneut online prüfen. Den bereits erfolgreichen Nachweis in der Abrechnung erhalten. |
+| Daten aus mobilem Kartenterminal | Aus dieser Übernahme keinen Prüfungsnachweis übertragen. |
+
+**Übergang klären.** Seit Juli 2025 gilt das Auditverfahren. Seit Oktober 2025 akzeptiert die gematik keine KoPS-Testberichte mehr. Für den [Übergang zu VSDM 2.0](https://fachportal.gematik.de/anwendungen/versichertenstammdaten-management) Pilotstatus, Zielquartal und Rollout abgleichen. [KP2-186 und KP2-187](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=41) unterscheiden Pilotierung und allgemeinen Rollout. Für Letzteren ist bei APK ein gematik-Bestätigungsschreiben zur Clientsystem-Schnittstelle vorgesehen. Vor dem Auftrag klären, welche Bestätigung die KBV für den vorgesehenen Liefertermin akzeptiert.
+
+**Gegenprobe für den VSDM-2.0-Piloten** · Bei wiederholten erfolgreichen Abrufen für dieselbe Person, denselben Vertragsarzt und denselben Kostenträger im Quartal den aktuellen Zeitstempel und die aktuelle Prüfziffer übernehmen. Bei einem Kassenwechsel nur die Fälle des neuen Kostenträgers aktualisieren. Die alten Fälle müssen unverändert bleiben. Die Regeln für den Kartenweg nach KP2-185 und den Pilotweg nach KP2-186 separat testen.
+
+## Das passende Audit bei kv.digital wählen
+
+Das KVDT-Prüfpaket nennt das eTerminservice-Audit allgemein. Welche Schnittstelle für OpenHealth maßgeblich ist, hängt auch vom Formulardruck ab. Die [ADT-Anforderungen 6.11, Seiten 69–70](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=69) unterscheiden drei Aufgaben.
+
+| Funktion | Konsequenz für OpenHealth |
+| --- | --- |
+| Vermittlungscode · KP2-505 | Bei APK und Unterstützung der Bedruckung des Personalienfeldes verpflichtend. Audit für den Vermittlungscode und eigenen KBV-Vorgang einplanen. Den Umfang der Bedruckung am konkreten Build dokumentieren. |
+| Elektronischer Abruf von Abrechnungsinformationen · K2-512 | Optional. Bei Umsetzung eigenes Audit und KBV-Zertifizierung für diese Schnittstelle nachweisen. |
+| Manuelle Abrechnung · KP2-512 | Bei APK die Felder für Vermittlungs- oder Kontaktart (4103), Vermittlungscode (4114) und Vermittlungstag (4115) auch ohne elektronischen Abruf manuell befüllbar machen. |
+
+**Offene Frage an die KBV.** Welche schnittstellenspezifische Auditbescheinigung ist im ADT-Vorgang für die geplante Version vorzulegen? Falls kein Personalienfeld gedruckt wird, die Konfiguration beschreiben und den geforderten Nachweis ausdrücklich klären. Die Bedingung von KP2-505 allein begründet keine APK-Ausnahme.
+
+## Testzugang und Prüflieferung vorbereiten
+
+1. **Authentisierung planen.** Für die lokale Praxisinstallation TI-Zugang, gültigen Praxisausweis, Zuordnung der Telematik-ID und Betriebsstättennummer im Verzeichnisdienst sowie Zugriff über Konnektor oder TI-Gateway prüfen. Bei einem Onlinedienst den gesonderten Ablauf wählen. Für die Tests nur die vorgesehenen Testidentitäten einsetzen. Siehe [Authentisierung 1.0, Seiten 6–7](https://update.kbv.de/ita-update/TSS/3_0_0/Spezifikation%20116117%20Terminservice%20Authentisierung_V1.0.pdf#page=6).
+2. **Testzugang vorbereiten.** Das [Partnerportal der kv.digital](https://partnerportal.kv-telematik.de/spaces/TSSSPEC/pages/208575409/116117+Terminservice+-+Schnittstellen) verlinkt das Formular für die Test- und Auditumgebung und die Anleitung. Für die Anmeldung an `audit@kv.digital` im Betreff „Anmeldung Audit“ und die konkrete 116117-Schnittstelle vorsehen. Anmeldebestätigung und späteres Auditergebnis getrennt erfassen. Keine Lasttests auf der gemeinsamen Umgebung durchführen.
+3. **Probelauf je Schnittstelle durchführen.** Testdatum, Systemversion, Datenpaket und erwartete Ausgabe festhalten. Die [KBV-Unterlagen](https://update.kbv.de/ita-update/TSS/3_0_0/) führen je Schnittstelle Spezifikation 1.0.2 und technische Anlage 1.0.1. Der KVDT-Katalog verweist noch auf den Terminservice-Katalog 3.0.0. Die KBV veröffentlicht dort bereits [Version 3.0.1 vom 13.11.2026](https://update.kbv.de/ita-update/TSS/3_0_0/KBV_ITA_VGEX_Anforderungskatalog_TSS.pdf). Änderungen und gültige Prüffälle vor der Aufnahme mit der Prüfstelle abgleichen.
+4. **Ergebnisse trennen.** Die PDF-Bescheinigung des bestandenen Audits ist jeweils Prüffall 01 im zugehörigen KBV-Verfahren. Für die Abgabe zusätzlich die jeweiligen Ergebnisse unten vorbereiten. Die System-ID und die Schreibweise der Dateinamen mit dem konkreten Auftrag abgleichen.
+
+| KBV-Verfahren | Probe und weitere Belege |
+| --- | --- |
+| [Vermittlungscode 1.01, Seiten 6–11](https://update.kbv.de/ita-update/TSS/3_0_0/KBV_ITA_AHEX_Pruefpaket_116117_Vermittlungscode.pdf#page=6) | Mit `Testpatient_XML.zip` den Code abrufen. Auf Muster 6 im Auftragsfeld und auf PTV 11 unter „Ihr nächster Termin“ jeweils Code, URL und 116117 prüfen. Ausdrucke als `02.pdf` und `03.pdf` mit `01.pdf` für `Zert_171_<SystemID>.zip` vorsehen. Intern zusätzlich den Abruffehler prüfen. Nur die Rufnummer bleibt von den drei Angaben stehen. |
+| [Abrechnungsinformation 1.04, ab Seite 7](https://update.kbv.de/ita-update/TSS/3_0_0/KBV_ITA_AHEX_Pruefpaket_116117_Terminservice_Abr.pdf#page=7) | Im Testsystem Termine aus Praxissicht anbieten und aus Patientensicht buchen. Mit den vorgegebenen Tagesdaten Abruf, Zuordnung und Übernahme nach Bestätigung prüfen. Pro gefordertem Fall ein eigenes Video mit Prüffallnummer und die Auditbescheinigung für `Zert_172_<SystemID>.zip` zusammenstellen. |
+
+[Terminsynchronisation und Buchung durch Dritte](https://www.kv.digital/patientenservices/116117-terminservice-schnittstellen.html) haben eigene Rollen nach § 370a Abs. 5 bzw. Abs. 2 SGB V. Den Umfang mit den [TI-Diensten](/germany/ti-services/) abgleichen. Erst nach Zuordnung der externen Nachweise zu Hersteller, Produkt, Version und Funktionsumfang den Stand für [KVDT und Systemwechsel](/germany/kvdt/) neu bewerten.

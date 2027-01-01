@@ -11,7 +11,7 @@
     "dev": "npm run prepare:docs && next dev --webpack --hostname 127.0.0.1 --port 3102",
     "build": "npm run prepare:docs && next build --webpack",
     "typecheck": "tsc --noEmit",
-    "check": "node --test scripts/inventory.test.mjs && node scripts/check.mjs",
+    "check": "node --test scripts/inventory.test.mjs scripts/kvdt*.test.mjs && node scripts/check.mjs",
     "check:browser": "node --test scripts/browser.mjs"
   },
   "dependencies": {

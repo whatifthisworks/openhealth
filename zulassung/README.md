@@ -43,6 +43,22 @@ Die einzige Tabelle in [zulassungsakte.mdx](content/docs/zulassungsakte.mdx) lie
 
 [akte.mjs](scripts/akte.mjs) liest außerdem die KBV-Themen, den QMS-Abgleich und die Arbeitsblätter aus den Fachkapiteln. Bei Änderungen der Tabellenköpfe, Spalten, Anzahlen oder Profile die Verarbeitung und die Prüfungen in `scripts/check.mjs` und `scripts/browser.mjs` anpassen. Nur leere Formulare oder synthetische Beispiele einchecken. Keine personenbezogenen oder internen Nachweise in den Export aufnehmen.
 
+## KVDT-Nachweise aktualisieren
+
+Das Register verwendet zehn Satztabellen und die Funktionskennungen der Katalogkapitel 2 bis 7. Die [Quellenliste](lib/data/kvdt-quellen.json) enthält die fünf geprüften PDF-Fassungen. Die Portal-Builds arbeiten offline mit dem [Index](lib/data/kvdt-index.json). Weder die PDFs noch lizenzierte Stammdateien ins Repository legen.
+
+Zur Gegenprüfung die fünf PDF-Dateien der verzeichneten Fassung unter ihren Originalnamen lokal in einem eigenen Ordner bereithalten. Getestet mit Python 3.12, pypdf 6.21.4 und pdfplumber 0.11.9. Im Verzeichnis `zulassung` ausführen.
+
+```sh
+python3 scripts/kvdt-index.py /pfad/zum/pdf-ordner > generated/kvdt-vergleich.json
+diff -u lib/data/kvdt-index.json generated/kvdt-vergleich.json
+node --test scripts/kvdt*.test.mjs
+```
+
+Der Import stoppt bei geänderter Prüfsumme. Die Extraktion hängt von Seiten, Spaltenpositionen und Überschriften ab. Bei einem neuen Quartalsstand alle drei gegen die aktuelle Fassung prüfen. Feldpositionen bestehen aus vierstelliger FK, Feldart, Vorkommen und Hierarchiestufe. Mehrfach vorkommende FK müssen ihren Pfad behalten. Die in [kvdt.mjs](lib/kvdt.mjs) hinterlegte erste Kennung eines Arbeitsbereichs bestimmt die Zuordnung bis zum nächsten Bereich. IDs in Dokumentreihenfolge erhalten. Änderungen an Antragsfeldern, Prüfpaketen, Versions- und Zeitbezügen, Feldlabor, Belegen und Tests zusammen nachziehen.
+
+Zusätzlich aus dem Projektstamm mit installierten Anwendungsabhängigkeiten `npm run test:interfaces -- kvdt` und `node --import tsx zulassung/scripts/kvdt-abgleich.mjs` ausführen. Die zweite Probe vergleicht den synthetischen 0101-Ausschnitt des tatsächlichen Encoders mit dem Feldindex. Bei Änderung der Lücke Befund und Erwartung nach fachlicher Gegenprüfung aktualisieren.
+
 ## Veröffentlichen
 
 Nur den Inhalt von `out/` am Stamm eines eigenen HTTPS-Hosts veröffentlichen. Die [Gateway-Anleitung](../deploy/README.md#zulassungsportal) beschreibt DNS, Weiterleitungen und Gegenproben. Bei einem Hostwechsel [lib/site.mjs](lib/site.mjs), Gateway, CI und `OPENHEALTH_ZULASSUNG_URL` für die [Entwicklerdokumentation](../developer-docs/README.md) gemeinsam aktualisieren. Die [CI](../.github/workflows/developer-docs.yml) baut beide Websites getrennt.

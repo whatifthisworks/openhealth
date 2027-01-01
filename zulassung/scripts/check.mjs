@@ -1,3 +1,5 @@
+import { functions as kvdtFunctions } from '../lib/kvdt.mjs'
+import { kvdtFiles } from './kvdt.mjs'
 import { dossier, workingFiles } from './akte.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -117,6 +119,11 @@ assert.match(checklist, /## Internes Nachweisregister/)
 for (const slug of [
   'produktgrenze',
   'zulassungsakte',
+  'kvdt-antrag',
+  'kvdt-katalog',
+  'kvdt-zugaenge',
+  'kvdt-ti',
+  'kvdt-sichtpruefung',
   'regelwerke',
   'qms',
   'qualitaetsprozesse',
@@ -137,7 +144,7 @@ for (const slug of [
 }
 assert.doesNotMatch(
   checklist,
-  /<Inventory|<SystemPaths|docs\.openhealth\.whatifthis\.works\/(?:germany|downloads\/germany)/,
+  /<Inventory|<KvdtRegister|<SystemPaths|docs\.openhealth\.whatifthis\.works\/(?:germany|downloads\/germany)/,
 )
 for (const term of ['KVDT', 'eArztbrief', 'eHKS', 'HÄVG', 'Prüffall 06', 'eAU', 'Konformitätsbewertung']) {
   assert.ok(checklist.includes(term) && search.includes(term), term)
@@ -230,7 +237,10 @@ for (const [path, html] of pages) {
   }
 }
 
-const filesQM = workingFiles()
+for (const record of kvdtFunctions) {
+  if (record.note) assert.ok(pages.has(record.guide), record.id)
+}
+const filesQM = { ...workingFiles(), ...kvdtFiles() }
 const records = dossier()
 assert.deepEqual(JSON.parse(read('generated/akte.json')), records)
 assert.ok(records.length >= 37 && records.some(record => record.profile === 'Basis'))

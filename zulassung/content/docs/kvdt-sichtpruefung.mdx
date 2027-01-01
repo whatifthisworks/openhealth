@@ -1,0 +1,96 @@
+---
+title: KVDT-Sichtprüfung proben
+description: Die Prüfinstallation für KVDT-ADT mit Arzt-Patienten-Kontakt vorbereiten, eine interne Generalprobe durchführen und Abweichungen bis zur Nachprüfung verfolgen.
+---
+
+**Arbeitsprotokoll für eine interne Probe mit ausschließlich synthetischen Daten.** Die KBV stellt die eigentlichen Prüfaufgaben erst während der Sichtprüfung. Mit diesem Protokoll kann das Team die Prüfinstallation einrichten und die Arbeitsabläufe erproben. Für OpenHealth ist damit kein erfolgreicher Durchlauf belegt.
+
+Grundlage ist das [KBV-Prüfpaket KVDT 3.7 vom 5. März 2025, Abschnitt 1.2, S. 4](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=4). Vor jedem Lauf den Stand mit der Einladung und den aktuellen [KBV-Unterlagen](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/) abgleichen. [Antrag und Voraussetzungen](/kvdt-antrag/), [Anforderungskatalog](/kvdt-katalog/) und [KVDT-Verfahren](/germany/kvdt/) derselben Produktvariante zuordnen.
+
+## Lauf eröffnen
+
+Eine geschützte Kopie dieses Protokolls anlegen. Für jede Zeile das tatsächliche Ergebnis, den Belegpfad, Prüfer und Zeitpunkt eintragen. Zulässige interne Ergebnisse sind **offen**, **bestanden**, **abweichend** und **entfällt mit Begründung**. Ein fehlender Zugriff bleibt offen.
+
+| Feld | Eintrag im Laufprotokoll |
+| --- | --- |
+| Identität | Laufkennung, Produkt, Build, Module, Client, Betriebssystem und Prüfgerät |
+| Umfang | ADT-Satzarten, Scheinuntergruppen, Arzt-Patienten-Kontakt (APK), einschlägige Katalogkennungen und gesonderte Verfahren |
+| Zeitbezug | Datum der geplanten Sichtprüfung, zugehöriges Abrechnungsquartal, tatsächlicher Probentag und Zeit der Testinstallation |
+| Grundlagen | Fassungen und Prüfsummen von Prüfpaket, Katalog, Datensatzbeschreibung, Stammdateien, Prüfmodul und Kryptomodul |
+| Entscheidung | Bedienung, unabhängige Gegenprüfung, offene Befunde, Folgetermin und Freigabe zur Vorführung |
+
+Die folgende Anleitung gilt für ein ärztliches PVS **mit APK**. Bei einer Neuzertifizierung die Nachweise zu VSDM und eTerminservice im [Antragsvorgang](/kvdt-antrag/) prüfen. Für Systeme **ohne APK** die Ausnahmen in den Abschnitten 1.2, 2.1, 2.2 und 2.4 bis 2.7 einzeln abgleichen. Auch dort die Eingabe der verlangten EBM-Ziffern und ICD-10-GM-Kodes sowie die Anzeige der Verschlüsselungsanleitung erproben.
+
+## Installation und Geräte vorbereiten
+
+1. **Gespräch und Zugriff.** Gemäß [Abschnitt 2.1, S. 6](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=6) Zoom, Ton, Mikrofon und stabile Verbindung am Prüfplatz ausprobieren. Für den Konnektorsimulator KoPS 3.1 feste IP-Adresse und erforderliche Freischaltung klären. Der Prüfstelle die Adresse zu Beginn mitteilen. Zugang und Aufrufkontext ausschließlich nach Einladung und Prüfpaket einrichten. Keine Zugangsdaten in Aufnahmen übernehmen.
+2. **Prüfpraxis.** Die [regulären KBV-Stammdateien](https://update.kbv.de/ita-update/Stammdateien/) für das Prüfquartal und die KV-Spezifika für Westfalen-Lippe laden. Testpraxis, Standardeinsender und Ringversuchsdaten (RVSA) aus [Abschnitt 2.2, S. 6–7](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=6) eingeben. KV 20, Bezirksstelle 19 und die Identifikatoren mit dem Original abgleichen. Die gesonderten Versichertentestdaten nur für die vorgesehenen Fälle verwenden.
+3. **Kartenzugriff.** Für die eGK den Simulator und für die von der KBV postalisch bereitgestellten Test-KVK ein anschließbares mobiles Lesegerät vorbereiten. Gemäß [Abschnitten 2.4–2.5, S. 11](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=11) beide Wege getrennt erproben. Ist bisher nur eine lokale Simulation möglich, den fehlenden Gerätetest oder KoPS-Zugang als Lücke dokumentieren.
+4. **Ausgabe.** Bildschirmaufnahmen und PDF-Ausdruck des Personalienfelds einrichten. Das passende XPM-Prüfmodul vorab einbinden. Für die XDT-Datei das [KBV-Kryptomodul und den Testschlüssel](https://update.kbv.de/ita-update/KBV-Software/Kryptomodul/) vorsehen. Nach [Abschnitten 2.6–2.7, S. 11](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=11) müssen das Systemdatum änderbar und Vorquartalsfälle abrechenbar sein. Datum ausschließlich über das Betriebssystem einer isolierten Testinstallation steuern. [P2-20, S. 14](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=14) verbietet dafür eine Funktion in der Anwendungssoftware. Den Versand an produktive Empfänger sperren.
+
+## Kodierregeln und Bildschirmbelege
+
+Die Prüfzeitpunkte nach [Abschnitt 2.2.1, S. 7–8](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=7) einstellen. Danach die Konfiguration erneut öffnen und mit der Tabelle vergleichen.
+
+| Regel | Einstellung für die Vorführung | Beleg |
+| --- | --- | --- |
+| 01-01-017 | Bei Kodierung und zur Abrechnung prüfen | Detailansicht sichern |
+| 01-02-010 | Deaktivieren | Inaktiven Zustand kontrollieren |
+| 03-02-038 | Wählbaren Zeitpunkt und Prüfung zur Abrechnung vorsehen | Detailansicht sichern |
+| 03-02-173 und 03-02-044 | Zur Abrechnung prüfen | Beide Einträge kontrollieren |
+
+Soweit die jeweilige Funktion vorhanden ist, jede der folgenden Ansichten **einzeln** erzeugen und vollständig sichern. Vor jedem Wechsel die vorherige Einschränkung aufheben.
+
+- Übersicht einmal nach Kurzbeschreibung und einmal nach Prüfzeitpunkt sortieren.
+- Behandlungsfallbezogene Regeln nach der auf [S. 8, Punkt 3a](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=8) genannten Kurzbeschreibung zur Diabeteskodierung filtern.
+- Quartalsübergreifende Regeln auf den Prüfzeitpunkt „wählbar“ einschränken.
+
+Bei langen Listen weitere Aufnahmen anfertigen. Alle Zeilen und vollständigen Beschreibungen müssen lesbar sein. Die beiden Detailansichten und die zutreffenden Übersichten für die Übergabe am Ende der Sichtprüfung bereithalten.
+
+## Vorquartale aus dem Termin ableiten
+
+**Synthetisches Rechenbeispiel** für eine angenommene Sichtprüfung am **18.02.2027**. Das Prüfquartal ist 2027-Q1. Bei einer Verschiebung die gesamte Vorbereitung neu datieren. Bei unklaren Monatsgrenzen die Berechnung mit der Prüfstelle abstimmen.
+
+Für die Kodierunterstützung den vorgegebenen Testdatensatz im Ersatzverfahren erfassen. Die Behandlungsdiagnosen je Quartal mit Diagnosensicherheit übernehmen und als Dauerdiagnosen kennzeichnen. Anamnestische Diagnosen getrennt führen. Die genauen Codes stehen in [Abschnitt 2.2.1, S. 8–9](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=8).
+
+| Abstand zum Prüfquartal | Beispiel | Gegenprüfung |
+| --- | --- | --- |
+| Vier Quartale zurück | 2026-Q1 | Erste Spalte der Dauerdiagnosen mit der Akte vergleichen |
+| Drei Quartale zurück | 2026-Q2 | Zweite Spalte und Diagnosekennzeichen überprüfen |
+| Zwei Quartale zurück | 2026-Q3 | Zusätzliche Einträge der dritten Spalte kontrollieren |
+| Ein Quartal zurück | 2026-Q4 | Letzte Spalte abgleichen und die drei anamnestischen Einträge gesondert prüfen |
+
+Für die Psychotherapie den **separaten Testdatensatz XML_44** aus den [Versichertentestdaten der KBV](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/) verwenden. Gemäß [Abschnitt 2.2.2, S. 9–10](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=9) müssen Erfassung und letzte Abrechnung mindestens drei Quartale zurückliegen. Im Beispiel liegen beide in 2026-Q2.
+
+| Feldkennung | Berechnung oder Abgleich | Beispiel |
+| --- | --- | --- |
+| 5000 | Sichtprüfungsdatum um drei Quartale zurückversetzen | 18.05.2026 |
+| 4235 | Bescheid einen Tag vor dem Leistungstag | 17.05.2026 |
+| 4247 | Antrag zwei Tage vor dem Leistungstag | 16.05.2026 |
+| 4234, 4250–4254 | Anerkennung, Kombination, Durchführung, Bewilligung, GOP und bisherige Abrechnung mit S. 10 abgleichen | 20 bewilligte und 15 abgerechnete Einheiten ergeben fünf verbleibende Einheiten |
+| 5001, 6001, 6003 | Gebührennummer, Diagnose und Sicherheit auf den Testfall beziehen | Zuordnung im Fall und in der Abrechnung vergleichen |
+
+Die Behandlung ohne Rezidivprophylaxe hinterlegen. Die Ausgangslage für KP2-966 und KP2-967 dokumentieren. Den weiteren Ablauf gibt die Prüfstelle im Termin vor.
+
+## Generalprobe durchführen
+
+Nach [Abschnitt 2.2.3, S. 11](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=11) darf das Prüf-PVS außer den vorgesehenen Vorbereitungen keine Patienten- oder Abrechnungsdaten enthalten. Diesen Ausgangsstand sichern. **Alle zusätzlichen Übungsfälle in einer getrennten Kopie** anlegen. Die folgenden Aufgaben sind interne Funktionstests.
+
+| Schritt | Aufgabe in der Kopie | Erwarteter Beleg |
+| --- | --- | --- |
+| 1 | Bestand der vorbereiteten Akten kontrollieren, dann Testkarte einlesen | Vorher-Nachher-Vergleich mit korrekter Zuordnung von Person, Versicherung und Fall |
+| 2 | Einen synthetischen Fall des Prüfquartals und einen Vorquartalsfall erfassen. Diagnose und Leistung dem jeweiligen Behandlungstag zuordnen | Fallansichten mit passendem Quartal, Stammversion und nachvollziehbarer Regelentscheidung |
+| 3 | Personalienfeld als PDF ausgeben und mit der gewählten Testakte vergleichen | Lesbares PDF und Aufnahme aus derselben Sitzung ohne fremde Daten |
+| 4 | Abrechnungsdatei erzeugen, Fallzahl und Satzarten kontrollieren, XPM ausführen, den Kommunikationssatz vor der Verschlüsselung anhängen (P5-20) und die geprüfte Fassung mit dem XKM-Testschlüssel verschlüsseln | Originaldatei, Modulversion, Prüfbericht, Verschlüsselungsergebnis und Prüfsummen desselben Laufs |
+| 5 | Einen kontrollierten Eingabefehler in einer weiteren Kopie provozieren, Meldung dem betroffenen Feld zuordnen und korrigieren | Fehlerbeleg, dokumentierte Änderung und vollständiger Wiederholungslauf einschließlich neuer Ausgabe |
+| 6 | Ausgangsstand wieder öffnen, Systemdatum, Prüfquartal und vorbereitete Historien überprüfen | Gegenzeichnung, dass weder Übungsfälle noch geänderte Uhrzeit zurückgeblieben sind |
+
+**Probe abbrechen**, wenn Echtdaten auftauchen, ein produktiver Versand möglich ist, die Fallzuordnung unklar wird oder die Ergebnisse verschiedenen Versionen entstammen. Bei fehlenden Pflichtbelegen die Vorführung intern zurückstellen. Abweichung, Auswirkung, verantwortliche Person und Nachtest dokumentieren. Bei einem Fehler im offiziellen Termin die Prüfstelle informieren und deren Anweisung festhalten.
+
+## Fehlerbrief und Korrekturlieferung
+
+1. Fehlerbrief und Frist im [Antragsvorgang](/kvdt-antrag/) erfassen. Jede Beanstandung mit Ausgangsbeleg, Anforderungskennung und korrigiertem Build verknüpfen. Betroffene Abläufe erneut testen.
+2. Gemäß [Abschnitt 1.4, S. 5](https://update.kbv.de/ita-update/Abrechnung/Pruefverfahren/KBV_ITA_AHEX_Pruefpaket_KVDT.pdf#page=5) die unverschlüsselte Abrechnung (`.CON`) und ihre verschlüsselte Fassung (`.XKM`) zusammenstellen. PDFs der zu druckenden Muster und Bild- oder Videobelege beifügen. Bei Bedarf die Korrekturen in einem Begleitschreiben erläutern.
+3. Inhalt des ZIP-Archivs gegen den Fehlerbrief prüfen. Nur die autorisierte Lieferung über das [KBV-Zertifizierungsportal](https://zertifizierungsportal2.kbv.de/) abgeben. Kopie, Prüfsumme, Quittung und Rückmeldung geschützt aufbewahren. Bei schwerwiegenden Befunden eine erneute Sichtprüfung einplanen.
+
+Die Entscheidung der KBV einschließlich manueller Prüfung getrennt vom internen Probenergebnis führen. Den Projektstand unter [A1](/germany/#a1) und [A2](/germany/#a2) nur für tatsächlich belegte Schritte aktualisieren.

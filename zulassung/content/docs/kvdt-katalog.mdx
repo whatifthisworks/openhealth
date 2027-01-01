@@ -1,0 +1,69 @@
+---
+title: KVDT-Anforderungen und Felder
+description: Im Original nachschlagen, welche Funktionen, Feldpositionen und Bedingungen für den geplanten ADT-Antrag zu prüfen sind.
+---
+
+Für den [ADT-Antrag](/kvdt-antrag/) zwei Fragen getrennt beantworten. **Welche Funktionen muss OpenHealth beherrschen?** Und **welche Felder muss das System in welchem Zusammenhang ausgeben können?** Der folgende Index führt zur jeweiligen Startseite im KBV-Original. Stand der Auswertung ist der 1. Januar 2027 für I/2027.
+
+[Funktionsregister als CSV](/downloads/kvdt-funktionen.csv) · [Feldregister als CSV](/downloads/kvdt-felder.csv) · [Originalfassungen und Prüfsummen](/downloads/kvdt-quellen.csv)
+
+## Im Register suchen
+
+Bei Funktionen zeigen die Treffer eine interne Prüfidee für den jeweiligen Arbeitsbereich. Bei Feldpositionen führt der Pfad von der übergeordneten Feldkennung bis zum Treffer. Zum Beispiel kommt 0226 im Satz besa unter 0201 und unter 0213 vor. Über die Seitenzahl direkt zum PDF wechseln.
+
+<KvdtRegister />
+
+## Die Treffer auswerten
+
+Der [Anforderungskatalog 6.11, S. 12–13](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=12) unterscheidet drei Funktionsarten. Der Index zählt die hervorgehobenen Funktionskennungen im gesamten Katalog einschließlich gesonderter Verfahren wie KADT, SADT und Hybrid-DRG. Mehrfachverweise zählen einmal.
+
+| Präfix | Zahl | Arbeitsschritt |
+| --- | --- | --- |
+| P | 118 | Pflicht für den jeweiligen Geltungsbereich prüfen und Umsetzung nachweisen. |
+| KP | 85 | Alle Bedingungen einzeln prüfen. Bei erfüllten Voraussetzungen wie eine Pflichtfunktion behandeln. |
+| K | 37 | Für die Variante angebotene Funktionen und Bedingungen dokumentieren und ihre Umsetzung nachweisen. |
+
+**Sonderfall K8-06** · Der [Katalog auf S. 146](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=146) verwendet eine uneinheitliche Überschrift. Im Index nach dem Präfix K gezählt. Bei Hybrid-DRG die Verbindlichkeit mit der Prüfstelle klären. Der Zähler sagt nichts über die Zahl der für OpenHealth geltenden Pflichten oder den Erfüllungsgrad aus.
+
+Für jede Kennung die Akzeptanzkriterien bis zur nächsten Anforderung lesen, Unterpunkte als Einzelzeilen erfassen und Querverweise nachverfolgen. Hierzu gehören die separaten Vorgaben für ICD-10-GM und Formulardruck unter P2-05 und P2-06. Auch die Hinweise ohne eigene Kennung, Kapitel 8 und das Quellenverzeichnis ab S. 168 bearbeiten. Für die [externen Nachweise](/kvdt-zugaenge/) insbesondere KP2-185, KP2-505, K2-512 und KP2-512 auseinanderhalten.
+
+Die [Datensatzbeschreibung 6.10, S. 12–17](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Datensatzbeschreibung_KVDT.pdf#page=12) definiert die Feldarten. Großes **M** steht für ein unbedingtes Mussfeld, kleines **m** für ein bedingtes Mussfeld. **K** und **k** bezeichnen entsprechende Kannfelder. Die Spalten 1 bis 5 beschreiben die Hierarchie. Das Vorkommen 1 oder n bezieht sich auf den jeweiligen Kontext. Die CSV enthält eine Zeile je Tabellenposition. Kennungen können mehrfach auftreten. Tabellenkalkulationen beim Import auf Text stellen, damit führende Nullen erhalten bleiben.
+
+## Vom Fragment zur Datei
+
+In der [Containerstruktur ab S. 21](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Datensatzbeschreibung_KVDT.pdf#page=21) und den [ADT-Tabellen ab S. 36](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Datensatzbeschreibung_KVDT.pdf#page=36) wurden die folgenden Positionen erfasst.
+
+| Satz | Positionen | Bedeutung für den Arbeitsstand |
+| --- | --- | --- |
+| con0, besa, rvsa, con9 | 4, 52, 8, 1 | Dateikopf, Betriebsstätten, Ringversuche nach Bedingung, Dateiende. Die [Probe zu P2-67](/kvdt-ti/) betrifft nur zwei Feldkennungen in besa. |
+| adt0 und adt9 | 25, 1 | Paketkopf und Abschluss. Unter anderem Prüfnummer, Softwarestand, Empfänger und Quartal klären. |
+| 0101 | 125 | Ambulante Behandlung. Erster technischer Schwerpunkt. |
+| 0102 | 143 | Überweisungen. Auftrag, Untergruppe und Bezug zum Aussteller prüfen. |
+| 0103 | 113 | Belegärztliche Behandlung. Leistungsort, behandelnde Person und Diagnosesicherheit satzspezifisch prüfen. |
+| 0104 | 110 | Notfall und Vertretung. Weiterbehandelnden Arzt in FK 4243 berücksichtigen. |
+
+Für eine reine ADT-Datei die Reihenfolge con0, besa, gegebenenfalls rvsa, adt0, Behandlungsfälle, adt9, con9 prüfen. KV-Spezifika zur Paketkombination beachten. Das Register enthält keine vollständige Auswertung der Wertemengen, Datentypen, Zeichensätze, Regeln oder Feldbedingungen. Für jeden Zweig die zugehörigen Feld- und Regeltabellen sowie Kapitel 7 zuordnen. Eine korrekt sortierte Datei allein reicht für Abschnitt 2.4 des Antrags nicht aus.
+
+## Was der OpenHealth-Export heute liefert
+
+Der [öffentliche Encoder](https://github.com/whatifthisworks/openhealth/blob/0a706dc07589c10b7f180a95cd466aa4f80bf708/shared/interfaces/kvdt.ts) unterstützt einen begrenzten Ausschnitt der Satzart 0101. Im Repository mit installierten Projektabhängigkeiten und Node.js 24 ausführen.
+
+```sh
+npm run test:interfaces -- kvdt
+node --import tsx zulassung/scripts/kvdt-abgleich.mjs
+```
+
+Der zweite Lauf erzeugt einen synthetischen Fall mit zwei Leistungstagen und vier fiktiven Gebührennummern einschließlich einer Wiederholung. Er prüft die Feldfolge gegen eine unabhängige Erwartung, liest den Ausschnitt zurück und verlangt Fehler bei vertauschten Tagen und einem fehlenden ersten Leistungstag. Damit lässt sich ein Teil von [P2-600, S. 85](https://update.kbv.de/ita-update/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf#page=85) für 0101 erproben.
+
+| Befund | Feldkennungen |
+| --- | --- |
+| Vorhandene unbedingte Mussfelder | 8000 und 5000 |
+| Ebenfalls im Ausschnitt | 3000 und 5001 |
+| Fehlende unbedingte Mussfelder für die Person | 3101, 3102, 3103, 3108, 3110 |
+| Fehlende unbedingte Mussfelder für Quartal, Träger und Fall | 4101, 4104, 4106, 4111, 4131, 4132, 4121, 4122, 4239 |
+
+Prüfsumme des erzeugten Ausschnitts (SHA-256) für den oben verlinkten Stand und die unveränderten Testeingaben
+
+`f787b6d1d58f0e0b31aa7a48561b72a8ed73a8af203af72bcabc05dbad28d8d1`
+
+**Folgerung** · Im geprüften Fragment fehlen 14 von 16 unbedingten Mussfeldern. Diese Lücke betrifft den Ausschnitt und ist kein Prozentsatz für das gesamte PVS. Ein erfolgreicher Programmlauf bestätigt die reproduzierte Lücke. Als Nächstes Patienten-, Träger- und Fallangaben zusammenführen, bedingte Felder auslösen, Diagnosen und Leistungserbringer zuordnen und das Paket im Container nachprüfen. Die [Sichtprüfung](/kvdt-sichtpruefung/) und der XPM-Lauf stehen aus.
