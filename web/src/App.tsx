@@ -11,48 +11,31 @@ import type { SearchTarget } from '../../shared/search'
 import { PilotBanner } from './PilotBanner'
 import { calendarDate } from '../../shared/dates'
 import { useDirectory } from './directory'
-import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, type ReactNode, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
-  House,
-  Wrench,
-  Store,
-  Cable,
-  Mail,
-  CalendarRange,
-  ChartNoAxesCombined,
   ArrowUpRight,
-  CalendarDays,
-  Sunrise,
-  Inbox,
   CheckCircle2,
   ChevronDown,
   Command,
   ContactRound,
-  History,
-  LayoutGrid,
-  ReceiptText,
-  CalendarCheck,
-  Route,
   LockKeyhole,
-  ClipboardCheck,
-  ShieldCheck,
   LogOut,
   PanelLeft,
   Plus,
   Search,
   UserRoundCog,
-  Settings2,
-  ListChecks,
   UserRoundCheck,
   X,
-  ClipboardList,
-  CalendarClock,
 } from 'lucide-react'
+import {
+  workspaceNavigation,
+  type DemoPage,
+  type Page,
+  type Section,
+  type WorkspacePage,
+} from './workspace-navigation'
 import type { Appointment, Patient, User } from '../../shared/types'
 import { can } from '../../shared/access'
-import { quotaAdminForms } from '../../shared/quota'
-import { formPermission } from '../../shared/permissions'
-import { canBill } from '../../shared/billing'
 import type { Practice } from '../../shared/practice'
 import { Settings } from './Settings'
 import { StartPage, StartTools } from './StartPage'
@@ -108,66 +91,6 @@ const RecordSearch = lazy(() => import('./Search').then((m) => ({ default: m.Rec
 const QuotaBoard = lazy(() => import('./QuotaBoard').then((m) => ({ default: m.QuotaBoard })))
 const Ledger = lazy(() => import('./Ledger').then((m) => ({ default: m.Ledger })))
 
-const navigation = [
-  { page: 'Startseite', icon: House },
-  { page: 'Kalender', icon: CalendarDays },
-  { page: 'Patienten', icon: ContactRound },
-  { page: 'Aktensuche', icon: Search },
-  { page: 'Aufgaben', icon: ListChecks },
-  { page: 'Heute in der Praxis', icon: Sunrise },
-  { page: 'Serienübersicht', icon: ClipboardList },
-  { page: 'Kontingente', icon: CalendarClock },
-  { page: 'Rechnungen', icon: ReceiptText },
-  { page: 'Dokumenteneingang', icon: Inbox },
-  { page: 'KIM-Postfach', icon: Mail },
-  { page: 'Praxisübersicht', icon: ChartNoAxesCombined },
-  { page: 'Terminportal', icon: CalendarCheck },
-  { page: 'Hausbesuche', icon: Route },
-  { page: 'Wochenvergleich', icon: CalendarRange },
-  { page: 'Geräteeingang', icon: Cable },
-  { page: 'Marktplatz', icon: Store },
-  { page: 'Module', icon: LayoutGrid },
-  { page: 'Wartung', icon: Wrench },
-  { page: 'Generalprobe', icon: ClipboardCheck },
-  { page: 'Pilotbetrieb', icon: ShieldCheck },
-  { page: 'Einstellungen', icon: Settings2 },
-] as const
-type DemoSection = (typeof import('./DemoPages').demoPages)[number]
-type Section = (typeof navigation)[number] | DemoSection
-type Page = Section['page'] | 'Protokoll'
-const quickLinks: Partial<Record<Page, string>> = {
-  Patienten: 'Patientenliste',
-  Aktensuche: 'Akten durchsuchen',
-  'Heute in der Praxis': 'Offene Vorgänge',
-  Dokumenteneingang: 'Dokumente zuordnen',
-  Terminportal: 'Terminanfragen',
-  Module: 'Modulverwaltung',
-  Einstellungen: 'Kontoeinstellungen',
-}
-const demoLinks: Partial<Record<Page, string>> = {
-  Patienten: 'Patientenliste',
-  Praxisübersicht: 'Praxisübersicht',
-  Einstellungen: 'Einstellungen',
-  Erweiterungen: 'Erweiterungen',
-}
-function navigationGroup(page: Page) {
-  if (['Startseite', 'Kalender', 'Patienten', 'Aktensuche', 'Aufgaben', 'Heute in der Praxis'].includes(page))
-    return ''
-  if (
-    [
-      'Marktplatz',
-      'Module',
-      'Wartung',
-      'Generalprobe',
-      'Pilotbetrieb',
-      'Einstellungen',
-      'Erweiterungen',
-      'Änderungsprotokoll',
-    ].includes(page)
-  )
-    return 'Verwaltung'
-  return 'Praxis'
-}
 const isTablet = () => window.innerWidth < 1050
 
 export function App() {
@@ -189,15 +112,11 @@ export function Workspace({
   user: User
   session?: WorkspaceSession
   exampleId?: string
-  previews?: readonly DemoSection[]
+  previews?: readonly DemoPage[]
 }) {
   const readOnly = !session
   const catalogRevision = session?.catalogRevision
-  const calendar = can(user, 'core.calendar.read')
-  const manage = can(user, 'core.calendar.manage')
-  const directory = can(user, 'core.patients.read')
-  const create = can(user, 'core.patients.write')
-  const [page, setPage] = useState<Page>('Startseite')
+  const [requested, setPage] = useState<Page>('home')
   const [hideNames, setHideNames] = useState(false)
   const [pilotRefresh, refreshPilot] = useState(0)
   const [patientId, setPatientId] = useState<string>()
@@ -234,7 +153,6 @@ export function Workspace({
   const [toast, setToast] = useState('')
   const [now, setNow] = useState(new Date())
   const schedule = useSchedule()
-  const patientQuery = useQuery<Patient>(directory && patientId ? '/patients/' + patientId : null, revision)
   const [filter, setFilter] = useState({ q: '', offset: 0 })
   const accessRevision = revision + '/' + catalogRevision
   const usersQuery = useQuery<User[]>('/users', accessRevision)
@@ -243,115 +161,58 @@ export function Workspace({
   const practice = practiceQuery.data
   const users = usersQuery.data
   const modules = modulesQuery.data
-  // The staff directory describes roles at the practice, not the demo session.
-  const profile = !readOnly && users?.find((u) => u.id === user.id)
-  const me = profile
-    ? {
-        ...user,
-        ...profile,
-        permissions:
-          user.coverageOnly || user.teamOnly ? user.permissions : (profile.permissions ?? user.permissions),
-      }
-    : user
-  const audit = can(me, 'core.audit.read')
-  const patient = patientQuery.data
-  const owner = !!me.roles?.includes('admin')
-  const rehearsal = owner && !me.coverageOnly && !me.teamOnly
-  const seriesModules = modules?.filter((m) => m.active && m.series && owner) ?? []
+  // Only the session knows the current role and any temporary restrictions.
+  // A cached directory entry can still describe the previous role or the demo practice owner.
+  const me = session?.user ?? user
+  const {
+    sections,
+    account,
+    shortcuts,
+    resolve,
+    has,
+    manage,
+    create,
+    install,
+    owner,
+    lab,
+    seriesModules,
+    boards,
+    ledgers,
+  } = workspaceNavigation(me, modules ?? [], session, previews)
+  const { id: page, label, view: Preview } = resolve(requested)
+  const directory = has('patients')
   const currentList = seriesModules.find((m) => m.id === listId) ?? seriesModules[0]
-  const boards =
-    modules?.filter(
-      (m) =>
-        m.active &&
-        m.quotaSeries &&
-        m.permissions.includes('entries:read') &&
-        can(me, 'core.patients.read') &&
-        can(me, 'core.records.read') &&
-        quotaAdminForms.every((f) => can(me, formPermission(m.id, f, 'read'))),
-    ) ?? []
-  const ledgers = modules?.filter((m) => m.active && m.invoicing && canBill(me, m.id)) ?? []
-  const inbox = directory && can(me, 'core.documents.read') && can(me, 'core.documents.write')
-  const portal =
-    featureEnabled(me, 'portal') && directory && calendar && manage && !me.coverageOnly && !me.teamOnly
-  const visits =
-    featureEnabled(me, 'visits') &&
-    directory &&
-    calendar &&
-    manage &&
-    can(me, 'core.records.read') &&
-    can(me, 'core.records.write') &&
-    !!modules?.some(
-      (m) =>
-        m.id === 'physiotherapy' &&
-        m.active &&
-        m.series &&
-        m.permissions.includes('entries:read') &&
-        m.permissions.includes('entries:write') &&
-        can(me, formPermission(m.id, 'session', 'write')) &&
-        m.forms.every((f) => can(me, formPermission(m.id, f.id, 'read'))),
-    )
-  const planning =
-    rehearsal &&
-    directory &&
-    calendar &&
-    manage &&
-    can(me, 'core.practice.manage') &&
-    featureEnabled(me, 'planning')
-  const devices = rehearsal && directory && can(me, 'core.records.write') && featureEnabled(me, 'devices')
-  const lab = session?.environment === 'test'
-  const kim =
-    lab &&
-    rehearsal &&
-    directory &&
-    can(me, 'core.records.read') &&
-    can(me, 'core.records.write') &&
-    can(me, 'core.export.run') &&
-    featureEnabled(me, 'kim')
-  const maintenance = rehearsal && can(me, 'core.practice.manage') && featureEnabled(me, 'maintenance')
-  const marketplace = rehearsal && can(me, 'core.modules.install') && featureEnabled(me, 'marketplace')
-  const sections: Section[] = navigation.filter(({ page }) => {
-    if (readOnly) return ['Startseite', 'Kalender', 'Patienten', 'Aktensuche', 'Aufgaben'].includes(page)
-    if (page === 'Generalprobe' || page === 'Pilotbetrieb') return rehearsal
-    if (page === 'Kalender') return calendar
-    if (page === 'Aktensuche') return directory && can(me, 'core.records.read')
-    if (page === 'Patienten') return directory
-    if (page === 'Serienübersicht') return !!currentList
-    if (page === 'Kontingente') return !!boards.length
-    if (page === 'Rechnungen') return !!ledgers.length
-    if (page === 'Terminportal') return portal
-    if (page === 'Wochenvergleich') return planning
-    if (page === 'Geräteeingang') return devices
-    if (page === 'KIM-Postfach') return kim
-    if (page === 'Wartung') return maintenance
-    if (page === 'Marktplatz') return marketplace
-    if (page === 'Hausbesuche') return visits
-    if (page === 'Praxisübersicht') return rehearsal && calendar
-    if (page === 'Heute in der Praxis') return directory
-    if (page === 'Dokumenteneingang') return inbox
-    if (page === 'Aufgaben') return directory || can(user, 'core.workflows.manage')
-    if (page === 'Module') return can(user, 'core.modules.install') || can(user, 'core.records.read')
-    return true
-  })
-  // Public previews have their own views. Never mount an administrative editor for a guest.
-  if (readOnly && previews) sections.push(...previews)
-  const Preview = readOnly && previews?.find((item) => item.page === page)?.view
+  const patientQuery = useQuery<Patient>(
+    page === 'patients' && patientId ? '/patients/' + patientId : null,
+    revision,
+  )
+  const patient = patientQuery.data
   const error = usersQuery.error || modulesQuery.error || practiceQuery.error
 
+  // Drop the former page and its record when access changes, even if the role is restored later.
+  if (page !== requested) selectPage(page)
+  else if (editor?.kind === 'appointment' && !manage) setEditor(undefined)
+  else if ((editor?.kind === 'patient' || editor?.kind === 'import') && !create) setEditor(undefined)
+
   function visit(next: Page, id?: string) {
+    if (!has(next)) return
     focus.current = 'content'
     if (page === next && patientId === id && !overlay && !editor) {
       focus.current = null
       content.current?.focus()
     }
+    selectPage(next, id)
+    if (isTablet()) setSidebar(false)
+  }
+  function selectPage(next: Page, id?: string) {
     setPage(next)
     setPatientId(id)
     setTarget(undefined)
     setSource(undefined)
     setEditor(undefined)
-    if (isTablet()) setSidebar(false)
   }
   function openToday(item: TodayItem) {
-    visit('Patienten', item.patient.id)
+    visit('patients', item.patient.id)
     const { moduleId, id, reference } = item
     switch (item.source) {
       case 'replacement':
@@ -370,11 +231,11 @@ export function Workspace({
   }
   const edit = (draft: AppointmentDraft) => {
     if (manage) setEditor({ kind: 'appointment', draft })
-    else if (draft.patientId) visit('Patienten', draft.patientId)
+    else if (draft.patientId) visit('patients', draft.patientId)
   }
   const add = () =>
     edit(
-      page === 'Startseite'
+      page === 'home'
         ? { date: calendarDate() }
         : { date: schedule.date, userId: schedule.staffId || undefined, patientId },
     )
@@ -383,9 +244,9 @@ export function Workspace({
     schedule.setStaffId(id ?? '')
     schedule.setHidden([])
     schedule.setShowDone(true)
-    visit('Kalender')
+    visit('calendar')
   }
-  const openPatient = (id: string) => visit('Patienten', id)
+  const openPatient = (id: string) => visit('patients', id)
   const addPatient = () => setEditor({ kind: 'patient' })
   const done = (message: string) => {
     setEditor(undefined)
@@ -412,14 +273,14 @@ export function Workspace({
     return () => clearTimeout(hide)
   }, [toast, revision])
   useEffect(() => {
-    function shortcuts(event: KeyboardEvent) {
+    function onKeyDown(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         if (!document.querySelector('dialog[open]')) setEditor({ kind: 'search' })
       }
     }
-    document.addEventListener('keydown', shortcuts)
-    return () => document.removeEventListener('keydown', shortcuts)
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [])
   const close = () => setEditor(undefined)
   if (error)
@@ -442,6 +303,234 @@ export function Workspace({
         <Loading />
       </div>
     )
+  const views = {
+    home: () => (
+      <StartPage
+        me={me}
+        now={now}
+        users={users}
+        revision={accessRevision}
+        readOnly={readOnly}
+        hideNames={hideNames}
+        add={manage ? add : undefined}
+        addPatient={create ? addPatient : undefined}
+        openExample={
+          readOnly && exampleId
+            ? () => {
+                openPatient(exampleId)
+                setTarget({ moduleId: '', documents: true })
+              }
+            : undefined
+        }
+        openPatient={openPatient}
+        openDay={openDay}
+        tasks={() => visit('tasks')}
+        search={() => setEditor({ kind: 'search' })}
+        links={shortcuts.map(({ id, icon, label }) => ({ label, icon, open: () => visit(id) }))}
+      />
+    ),
+    calendar: () => (
+      <Calendar
+        writable={manage}
+        sites={featureEnabled(me, 'sites') ? practice.locations : undefined}
+        schedule={schedule}
+        users={users}
+        revision={revision}
+        edit={edit}
+        now={now}
+      />
+    ),
+    search: () => (
+      <Suspense fallback={<Loading />}>
+        <RecordSearch
+          documents={can(me, 'core.documents.read')}
+          open={({ patient, kind, id, entryId, line, revision }) => {
+            visit('patients', patient.id)
+            setSource({ kind, id, entryId, line, revision })
+          }}
+        />
+      </Suspense>
+    ),
+    portal: () => (
+      <Suspense fallback={<Loading />}>
+        <PortalDesk me={me} refresh={() => setRevision((n) => n + 1)} />
+      </Suspense>
+    ),
+    planning: () => (
+      <Suspense fallback={<Loading />}>
+        <Planning me={me} users={users} refresh={() => setRevision((n) => n + 1)} />
+      </Suspense>
+    ),
+    devices: () => (
+      <Suspense fallback={<Loading />}>
+        <Devices refresh={() => setRevision((n) => n + 1)} />
+      </Suspense>
+    ),
+    kim: () => (
+      <Suspense fallback={<Loading />}>
+        <Kim refresh={() => setRevision((n) => n + 1)} openPatient={openPatient} />
+      </Suspense>
+    ),
+    maintenance: () => (
+      <Suspense fallback={<Loading />}>
+        <Maintenance />
+      </Suspense>
+    ),
+    marketplace: () => (
+      <Suspense fallback={<Loading />}>
+        <Marketplace me={me} refresh={() => setRevision((n) => n + 1)} />
+      </Suspense>
+    ),
+    visits: () =>
+      session && (
+        <Suspense fallback={<Loading />}>
+          <Visits me={me} lock={session.lock} refresh={() => setRevision((n) => n + 1)} />
+        </Suspense>
+      ),
+    overview: () => (
+      <Suspense fallback={<Loading />}>
+        <PracticeOverview me={me} modules={modules} />
+      </Suspense>
+    ),
+    today: () => (
+      <Suspense fallback={<Loading />}>
+        <Today
+          key={accessRevision}
+          modules={modules}
+          view={todayView}
+          remember={setTodayView}
+          open={openToday}
+          tasks={() => visit('tasks')}
+        />
+      </Suspense>
+    ),
+    documents: () => (
+      <Suspense fallback={<Loading />}>
+        <DocumentInbox
+          me={me}
+          open={(id) => {
+            visit('patients', id)
+            setTarget({ moduleId: '', documents: true })
+          }}
+        />
+      </Suspense>
+    ),
+    patients: () =>
+      patient ? (
+        <RecordView
+          open={(id, moduleId) => {
+            openPatient(id)
+            if (moduleId) setTarget({ moduleId })
+          }}
+          key={patient.id}
+          patient={patient}
+          modules={modules}
+          me={me}
+          practice={practice}
+          source={source}
+          target={target}
+          users={users}
+          kim={!readOnly && has('kim')}
+          refresh={() => setRevision((n) => n + 1)}
+          edit={edit}
+          revision={revision}
+          editPatient={() => setEditor({ kind: 'patient', draft: patient })}
+        />
+      ) : patientId ? (
+        <Loading error={patientQuery.error} />
+      ) : (
+        <Patients
+          filter={filter}
+          setFilter={setFilter}
+          revision={revision}
+          open={openPatient}
+          add={create ? addPatient : undefined}
+        />
+      ),
+    settings: () =>
+      session && (
+        <Settings
+          user={me}
+          accountUrl={session.accountUrl}
+          adminUrl={session.adminUrl}
+          catalogRevision={catalogRevision}
+          refresh={() => setRevision((n) => n + 1)}
+          practice={
+            can(me, 'core.practice.manage') ? (
+              <PracticeSettings
+                users={featureEnabled(me, 'sites') ? users : undefined}
+                key={practice.revision}
+                practice={practice}
+                done={done}
+              />
+            ) : undefined
+          }
+        />
+      ),
+    pilot: () => (
+      <Suspense fallback={<Loading />}>
+        <Pilot me={me} refresh={pilotRefresh} changed={() => setRevision((n) => n + 1)} />
+      </Suspense>
+    ),
+    rehearsal: () => (
+      <Suspense fallback={<Loading />}>
+        <Rehearsal
+          me={me}
+          changed={() => setRevision((n) => n + 1)}
+          openCase={(id, seriesId) => {
+            visit('patients', id)
+            setTarget({ moduleId: 'physiotherapy', seriesId })
+          }}
+        />
+      </Suspense>
+    ),
+    tasks: () => (
+      <Tasks
+        me={me}
+        users={users}
+        readOnly={readOnly}
+        openPatient={openPatient}
+        addPatient={create ? addPatient : undefined}
+        openCalendar={openDay}
+      />
+    ),
+    audit: () => <Audit directory={directory} />,
+    quotas: () => (
+      <Suspense fallback={<Loading />}>
+        <QuotaBoard
+          modules={boards}
+          open={(moduleId, id, caseId) => {
+            visit('patients', id)
+            setTarget({ moduleId, caseId })
+          }}
+        />
+      </Suspense>
+    ),
+    billing: () => (
+      <Suspense fallback={<Loading />}>
+        <Ledger
+          modules={ledgers}
+          me={me}
+          open={(moduleId, id, billId) => {
+            visit('patients', id)
+            setTarget({ moduleId, billId })
+          }}
+        />
+      </Suspense>
+    ),
+    series: () =>
+      currentList && (
+        <SeriesWorklist
+          key={currentList.id}
+          module={currentList}
+          open={(id, seriesId) => {
+            visit('patients', id)
+            setTarget({ moduleId: currentList.id, seriesId })
+          }}
+        />
+      ),
+    modules: () => <Modules modules={modules} owner={owner} isAdmin={install} done={done} />,
+  } satisfies Record<WorkspacePage, () => ReactNode>
   return (
     <div className={'shell' + (sidebar ? ' open' : '')}>
       {!overlay && (
@@ -495,28 +584,23 @@ export function Workspace({
               Suchen<Kbd>{navigator.platform.includes('Mac') ? <Command size={12} /> : 'Strg'} K</Kbd>
             </Button>
             <Navigation aria-label="Hauptnavigation" keyboard>
-              {sections.map(({ page: label, icon: Icon }, index) => {
-                const group = navigationGroup(label)
-                return (
-                  <Fragment key={label}>
-                    {group &&
-                      sections.length > 7 &&
-                      (!index || group !== navigationGroup(sections[index - 1].page)) && (
-                        <span className="nav-section">{group}</span>
-                      )}
-                    <Button
-                      variant="plain"
-                      aria-current={page === label ? 'page' : undefined}
-                      onPress={() => visit(label)}
-                    >
-                      <Icon />
-                      {label}
-                    </Button>
-                  </Fragment>
-                )
-              })}
+              {sections.map(({ id, label, icon: Icon, group }, index) => (
+                <Fragment key={id}>
+                  {group && sections.length > 7 && group !== sections[index - 1]?.group && (
+                    <span className="nav-section">{group}</span>
+                  )}
+                  <Button
+                    variant="plain"
+                    aria-current={page === id ? 'page' : undefined}
+                    onPress={() => visit(id)}
+                  >
+                    <Icon />
+                    {label}
+                  </Button>
+                </Fragment>
+              ))}
             </Navigation>
-            {page === 'Kalender' && (
+            {page === 'calendar' && (
               <>
                 <MiniCalendar
                   key={schedule.date}
@@ -576,18 +660,19 @@ export function Workspace({
                       Keycloak-Konto
                       <ArrowUpRight />
                     </LinkButton>
-                    {audit && (
+                    {account.map(({ id, label, icon: Icon }) => (
                       <Button
+                        key={id}
                         variant="plain"
                         onPress={() => {
                           dismiss()
-                          visit('Protokoll')
+                          visit(id)
                         }}
                       >
-                        <History />
-                        Änderungsprotokoll
+                        <Icon />
+                        {label}
                       </Button>
-                    )}
+                    ))}
                     <Button variant="plain" onPress={session.switchUser}>
                       <UserRoundCheck />
                       Benutzer wechseln
@@ -610,7 +695,7 @@ export function Workspace({
       <main
         ref={content}
         id="workspace-content"
-        aria-label={patient ? fullName(patient) : page}
+        aria-label={patient ? fullName(patient) : label}
         tabIndex={-1}
         inert={overlay}
       >
@@ -632,16 +717,16 @@ export function Workspace({
           >
             <PanelLeft />
           </Button>
-          {target?.fromToday ? (
-            <Button variant="plain" className="breadcrumb" onPress={() => visit('Heute in der Praxis')}>
+          {target?.fromToday && has('today') ? (
+            <Button variant="plain" className="breadcrumb" onPress={() => visit('today')}>
               Zurück zu Heute
             </Button>
           ) : patientId ? (
-            <Button variant="plain" className="breadcrumb" onPress={() => visit('Patienten')}>
+            <Button variant="plain" className="breadcrumb" onPress={() => visit('patients')}>
               Patienten
             </Button>
           ) : (
-            <h1>{page}</h1>
+            <h1>{label}</h1>
           )}
           {patient && (
             <>
@@ -650,7 +735,7 @@ export function Workspace({
             </>
           )}
           <span className="grow" />
-          {page === 'Startseite' && (
+          {page === 'home' && (
             <StartTools
               practice={practice.name}
               hideNames={hideNames}
@@ -662,7 +747,7 @@ export function Workspace({
               lock={session?.lock}
             />
           )}
-          {page === 'Kalender' && (
+          {page === 'calendar' && (
             <CalendarActions
               me={me}
               lab={lab}
@@ -673,7 +758,7 @@ export function Workspace({
               edit={edit}
             />
           )}
-          {page === 'Serienübersicht' &&
+          {page === 'series' &&
             currentList &&
             (seriesModules.length > 1 ? (
               <NativeSelect
@@ -690,12 +775,12 @@ export function Workspace({
             ) : (
               <Badge>{currentList.name}</Badge>
             ))}
-          {page === 'Patienten' && !patientId && create && (
+          {page === 'patients' && !patientId && create && (
             <Button variant="outline" onPress={() => setEditor({ kind: 'import' })}>
               Importieren
             </Button>
           )}
-          {page === 'Patienten' && (patientId ? patient && manage : create) && (
+          {page === 'patients' && (patientId ? patient && manage : create) && (
             <Button onPress={patient ? add : addPatient}>
               <Plus />
               {patient ? 'Neuer Termin' : 'Neuer Patient'}
@@ -717,258 +802,11 @@ export function Workspace({
         ) : (
           <>
             {!readOnly && <PilotBanner revision={revision} updated={() => refreshPilot((n) => n + 1)} />}
-            {page === 'Startseite' && (
-              <StartPage
-                me={me}
-                now={now}
-                users={users}
-                revision={accessRevision}
-                readOnly={readOnly}
-                hideNames={hideNames}
-                add={manage ? add : undefined}
-                addPatient={create ? addPatient : undefined}
-                openExample={
-                  readOnly && exampleId
-                    ? () => {
-                        openPatient(exampleId)
-                        setTarget({ moduleId: '', documents: true })
-                      }
-                    : undefined
-                }
-                openPatient={openPatient}
-                openDay={openDay}
-                tasks={() => visit('Aufgaben')}
-                search={() => setEditor({ kind: 'search' })}
-                links={sections.flatMap(({ page, icon }) => {
-                  const label = (readOnly ? demoLinks : quickLinks)[page]
-                  return label ? [{ label, icon, open: () => visit(page) }] : []
-                })}
-              />
-            )}
-            {page === 'Kalender' && (
-              <Calendar
-                writable={manage}
-                sites={featureEnabled(me, 'sites') ? practice.locations : undefined}
-                schedule={schedule}
-                users={users}
-                revision={revision}
-                edit={edit}
-                now={now}
-              />
-            )}
-            {page === 'Aktensuche' && directory && can(me, 'core.records.read') && (
-              <Suspense fallback={<Loading />}>
-                <RecordSearch
-                  documents={can(me, 'core.documents.read')}
-                  open={({ patient, kind, id, entryId, line, revision }) => {
-                    visit('Patienten', patient.id)
-                    setSource({ kind, id, entryId, line, revision })
-                  }}
-                />
-              </Suspense>
-            )}
-            {page === 'Terminportal' && portal && (
-              <Suspense fallback={<Loading />}>
-                <PortalDesk me={me} refresh={() => setRevision((n) => n + 1)} />
-              </Suspense>
-            )}
-            {page === 'Wochenvergleich' && planning && (
-              <Suspense fallback={<Loading />}>
-                {users ? (
-                  <Planning me={me} users={users} refresh={() => setRevision((n) => n + 1)} />
-                ) : (
-                  <Loading error={usersQuery.error} />
-                )}
-              </Suspense>
-            )}
-            {page === 'Geräteeingang' && devices && (
-              <Suspense fallback={<Loading />}>
-                <Devices refresh={() => setRevision((n) => n + 1)} />
-              </Suspense>
-            )}
-            {page === 'KIM-Postfach' && kim && (
-              <Suspense fallback={<Loading />}>
-                <Kim refresh={() => setRevision((n) => n + 1)} openPatient={openPatient} />
-              </Suspense>
-            )}
-            {page === 'Wartung' && maintenance && (
-              <Suspense fallback={<Loading />}>
-                <Maintenance />
-              </Suspense>
-            )}
-            {page === 'Marktplatz' && marketplace && (
-              <Suspense fallback={<Loading />}>
-                <Marketplace me={me} refresh={() => setRevision((n) => n + 1)} />
-              </Suspense>
-            )}
-            {page === 'Hausbesuche' && session && visits && (
-              <Suspense fallback={<Loading />}>
-                <Visits me={me} lock={session.lock} refresh={() => setRevision((n) => n + 1)} />
-              </Suspense>
-            )}
-            {page === 'Praxisübersicht' && rehearsal && calendar && (
-              <Suspense fallback={<Loading />}>
-                <PracticeOverview me={me} modules={modules} />
-              </Suspense>
-            )}
-            {page === 'Heute in der Praxis' && directory && (
-              <Suspense fallback={<Loading />}>
-                <Today
-                  key={accessRevision}
-                  modules={modules}
-                  view={todayView}
-                  remember={setTodayView}
-                  open={openToday}
-                  tasks={() => visit('Aufgaben')}
-                />
-              </Suspense>
-            )}
-            {page === 'Dokumenteneingang' && inbox && (
-              <Suspense fallback={<Loading />}>
-                <DocumentInbox
-                  me={me}
-                  open={(id) => {
-                    visit('Patienten', id)
-                    setTarget({ moduleId: '', documents: true })
-                  }}
-                />
-              </Suspense>
-            )}
-            {page === 'Patienten' &&
-              (patient ? (
-                <RecordView
-                  open={(id, moduleId) => {
-                    openPatient(id)
-                    if (moduleId) setTarget({ moduleId })
-                  }}
-                  key={patient.id}
-                  patient={patient}
-                  modules={modules}
-                  me={me}
-                  practice={practice}
-                  source={source}
-                  target={target}
-                  users={users}
-                  kim={kim}
-                  refresh={() => setRevision((n) => n + 1)}
-                  edit={edit}
-                  revision={revision}
-                  editPatient={() => setEditor({ kind: 'patient', draft: patient })}
-                />
-              ) : patientId ? (
-                <Loading error={patientQuery.error} />
-              ) : (
-                <Patients
-                  filter={filter}
-                  setFilter={setFilter}
-                  revision={revision}
-                  open={openPatient}
-                  add={create ? addPatient : undefined}
-                />
-              ))}
-            {page === 'Einstellungen' && session && (
-              <Settings
-                user={me}
-                accountUrl={session.accountUrl}
-                adminUrl={session.adminUrl}
-                catalogRevision={catalogRevision}
-                refresh={() => setRevision((n) => n + 1)}
-                practice={
-                  can(me, 'core.practice.manage') ? (
-                    <PracticeSettings
-                      users={featureEnabled(me, 'sites') ? users : undefined}
-                      key={practice.revision}
-                      practice={practice}
-                      done={done}
-                    />
-                  ) : undefined
-                }
-              />
-            )}
-            {page === 'Pilotbetrieb' && rehearsal && (
-              <Suspense fallback={<Loading />}>
-                <Pilot me={me} refresh={pilotRefresh} changed={() => setRevision((n) => n + 1)} />
-              </Suspense>
-            )}
-            {page === 'Generalprobe' && rehearsal && (
-              <Suspense fallback={<Loading />}>
-                <Rehearsal
-                  me={me}
-                  changed={() => setRevision((n) => n + 1)}
-                  openCase={(id, seriesId) => {
-                    visit('Patienten', id)
-                    setTarget({ moduleId: 'physiotherapy', seriesId })
-                  }}
-                />
-              </Suspense>
-            )}
-            {page === 'Aufgaben' && (
-              <Tasks
-                me={me}
-                users={users}
-                readOnly={readOnly}
-                openPatient={openPatient}
-                addPatient={create ? addPatient : undefined}
-                openCalendar={openDay}
-              />
-            )}
-            {page === 'Protokoll' && audit && <Audit directory={directory} />}
-            {page === 'Kontingente' &&
-              (boards.length ? (
-                <Suspense fallback={<Loading />}>
-                  <QuotaBoard
-                    modules={boards}
-                    open={(moduleId, id, caseId) => {
-                      visit('Patienten', id)
-                      setTarget({ moduleId, caseId })
-                    }}
-                  />
-                </Suspense>
-              ) : (
-                <div className="page">Keine Kontingentliste verfügbar.</div>
-              ))}
-            {page === 'Rechnungen' &&
-              (ledgers.length ? (
-                <Suspense fallback={<Loading />}>
-                  <Ledger
-                    modules={ledgers}
-                    me={me}
-                    open={(moduleId, id, billId) => {
-                      visit('Patienten', id)
-                      setTarget({ moduleId, billId })
-                    }}
-                  />
-                </Suspense>
-              ) : (
-                <div className="page">Keine Abrechnung verfügbar.</div>
-              ))}
-            {page === 'Serienübersicht' &&
-              (currentList ? (
-                <SeriesWorklist
-                  key={currentList.id}
-                  module={currentList}
-                  open={(id, seriesId) => {
-                    visit('Patienten', id)
-                    setTarget({ moduleId: currentList.id, seriesId })
-                  }}
-                />
-              ) : (
-                <div className="page">
-                  <p>Es ist kein Serienmodul aktiv.</p>
-                </div>
-              ))}
-            {page === 'Module' && (
-              <Modules
-                modules={modules}
-                owner={owner}
-                isAdmin={can(user, 'core.modules.install')}
-                done={done}
-              />
-            )}
+            {views[page]()}
           </>
         )}
       </main>
-      {editor?.kind === 'appointment' && (
+      {editor?.kind === 'appointment' && manage && (
         <AppointmentEditor
           practice={practice}
           draft={editor.draft}
@@ -983,7 +821,7 @@ export function Workspace({
           }}
         />
       )}
-      {editor?.kind === 'patient' && (
+      {editor?.kind === 'patient' && create && (
         <PatientEditor
           open={openPatient}
           patient={editor.draft}
@@ -1050,7 +888,7 @@ function Palette({
   const commands = [
     ...(manage ? [{ label: 'Neuer Termin', icon: Plus, run: add, hint: 'Aktion' }] : []),
     ...(create ? [{ label: 'Neuer Patient', icon: Plus, run: addPatient, hint: 'Aktion' }] : []),
-    ...sections.map(({ page, icon }) => ({ label: page, icon, run: () => visit(page), hint: 'Öffnen' })),
+    ...sections.map(({ id, label, icon }) => ({ label, icon, run: () => visit(id), hint: 'Öffnen' })),
   ].filter((a) => (a.label + ' ' + a.hint).toLowerCase().includes(query.toLowerCase().trim()))
   const actions = [
     ...commands,
@@ -1058,7 +896,7 @@ function Palette({
       label: fullName(p),
       icon: ContactRound,
       hint: padDate(p.birthDate),
-      run: () => visit('Patienten', p.id),
+      run: () => visit('patients', p.id),
     })),
   ]
   return (

@@ -34,6 +34,37 @@ test('Gast-Demo · alle 30 Auszüge ohne Schreib- oder Profilzugriff', async (t)
         .click()
       await page.getByRole('heading', { name, exact: true, level: 1 }).waitFor()
     }
+
+    if (width === 1280) {
+      const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
+      const shortcuts = page.getByRole('region', { name: 'Schnellzugriff' })
+      await shortcuts.getByRole('button', { name: 'Einstellungen', exact: true }).waitFor()
+      assert.deepEqual(await shortcuts.getByRole('button').allTextContents(), [
+        'Patientenliste',
+        'Praxisübersicht',
+        'Einstellungen',
+        'Erweiterungen',
+      ])
+      const pages = await nav.getByRole('button').allTextContents()
+      assert.ok(pages.includes('Änderungsprotokoll'))
+      assert.ok(!pages.includes('Module') && !pages.includes('Wartung'))
+      await page.keyboard.press('Control+k')
+      const palette = page.getByRole('dialog', { name: 'Suche und Befehle' })
+      await palette.waitFor()
+      // Patient results can arrive independently of the page commands.
+      const commands = palette.getByRole('option', { name: /Öffnen$/ })
+      assert.deepEqual(await commands.locator('span').allTextContents(), pages)
+      assert.equal(await palette.getByRole('option', { name: /Aktion$/ }).count(), 0)
+      await commands.filter({ hasText: 'Einstellungen' }).click()
+      await page
+        .getByRole('navigation', { name: 'Einstellungsbereiche' })
+        .getByRole('button', { name: 'Öffnungszeiten' })
+        .waitFor()
+      assert.equal(
+        await nav.getByRole('button', { name: 'Einstellungen' }).getAttribute('aria-current'),
+        'page',
+      )
+    }
     await open('Aufgaben')
     await open('Kalender')
     await open('DMP & eHKS')

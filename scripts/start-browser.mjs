@@ -125,6 +125,48 @@ test(
     await page.getByRole('heading', { level: 1, name: 'Nora West' }).waitFor()
     await page.locator('.record .record-tabs').waitFor()
 
+    // Keep the old /users response in memory while the session loses access to the open record.
+    const refreshRole = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+    await page.route(
+      '**/api/v1/me',
+      async (route) => {
+        const response = await route.fetch()
+        const current = await response.json()
+        await route.fulfill({
+          response,
+          json: {
+            ...current,
+            user: {
+              ...current.user,
+              roles: ['technical'],
+              role: 'technical',
+              roleNames: ['Technik'],
+              permissions: [],
+            },
+          },
+        })
+      },
+      { times: 1 },
+    )
+    await refreshRole()
+    await home.waitFor()
+    await button(home, 'Kontoeinstellungen').waitFor()
+    assert.deepEqual(await nav(page).getByRole('button').allTextContents(), ['Startseite', 'Einstellungen'])
+    assert.doesNotMatch(await home.innerText(), /Nora West|Patientenliste|Neuer Patient|Neuer Termin/)
+    const palette = page.getByRole('dialog', { name: 'Suche und Befehle' })
+    await page.keyboard.press('Control+k')
+    await palette.getByRole('option', { name: /Einstellungen/ }).waitFor()
+    assert.deepEqual(await palette.locator('[role="option"] span').allTextContents(), [
+      'Startseite',
+      'Einstellungen',
+    ])
+    await page.keyboard.press('Escape')
+    // Regranting access must not reopen the previous person's record.
+    await refreshRole()
+    await button(nav(page), 'Patienten').waitFor()
+    await button(home, 'Patientenliste').waitFor()
+    assert.equal(await button(nav(page), 'Startseite').getAttribute('aria-current'), 'page')
+
     const tech = await station(await login(keycloakId))
     await tech.page.waitForLoadState('networkidle')
     assert.doesNotMatch(

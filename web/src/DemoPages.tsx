@@ -5,25 +5,9 @@ import { Item, ItemGroup } from '@/components/ui/item'
 import { NativeSelect } from '@/components/ui/native-select'
 import { SearchInput } from '@/components/ui/search-input'
 import { useState } from 'react'
-import {
-  CalendarCheck,
-  ChartNoAxesCombined,
-  ChevronRight,
-  ClipboardList,
-  Clock3,
-  FileText,
-  History,
-  Inbox,
-  ListChecks,
-  Mail,
-  Puzzle,
-  ReceiptText,
-  Search,
-  Settings2,
-} from 'lucide-react'
+import { ChevronRight, FileText, Search } from 'lucide-react'
 import type { ModuleInfo } from '../../shared/modules'
-import type { Practice } from '../../shared/practice'
-import type { User } from '../../shared/types'
+import type { DemoPage, PreviewProps as Props } from './workspace-navigation'
 import { euro, type LedgerRow } from '../../shared/billing'
 import { asDate, calendarDate, plusDays } from '../../shared/dates'
 import { Audit, Modules } from './Management'
@@ -36,15 +20,6 @@ import { specialty } from './demo'
 import type { DemoCase } from './demo-admin'
 import { DemoSettings } from './DemoSettings'
 import { DemoDmp } from './DemoDmp'
-
-type Props = {
-  users: User[]
-  me: User
-  modules: ModuleInfo[]
-  practice: Practice
-  openPatient: (id: string) => void
-  openDocument: (patientId: string, documentId: string) => void
-}
 
 const lists = {
   documents: ['Dokumenteneingang', 'Zugeordnete Unterlagen aus den Patientenakten'],
@@ -245,15 +220,13 @@ function CaseList({ list, openDocument, openPatient }: Props & { list: List }) {
 
 const specialtyPages = {
   physiotherapie: {
-    page: 'Serienübersicht',
-    icon: ClipboardList,
+    id: 'series',
     view: ({ modules, openPatient }: Props) => (
       <SeriesWorklist module={modules.find((m) => m.id === 'physiotherapy')!} open={openPatient} />
     ),
   },
   psychotherapie: {
-    page: 'Kontingente',
-    icon: Clock3,
+    id: 'quotas',
     view: ({ modules, openPatient }: Props) => (
       <QuotaBoard
         modules={modules.filter((m) => m.id === 'psychotherapy')}
@@ -261,11 +234,7 @@ const specialtyPages = {
       />
     ),
   },
-  hausarztpraxis: {
-    page: 'Verlaufskontrollen',
-    icon: ListChecks,
-    view: (props: Props) => <CaseList {...props} list="controls" />,
-  },
+  hausarztpraxis: { id: 'followUps', view: (props: Props) => <CaseList {...props} list="controls" /> },
 } as const
 
 const billing = (modules: ModuleInfo[]) => modules.filter((m) => m.active && m.invoicing)
@@ -322,29 +291,16 @@ function DemoLedger({ me, modules, openPatient }: Props) {
 
 export const demoPages = [
   specialtyPages[specialty],
-  { page: 'DMP & eHKS', icon: ClipboardList, view: DemoDmp },
-  { page: 'Rechnungen', icon: ReceiptText, view: DemoLedger },
+  { id: 'dmp', view: DemoDmp },
+  { id: 'billing', view: DemoLedger },
+  { id: 'documents', view: (props: Props) => <CaseList {...props} list="documents" /> },
+  { id: 'overview', view: ({ modules }: Props) => <OverviewReport allowed={billing(modules)} /> },
+  { id: 'portal', view: (props: Props) => <CaseList {...props} list="portal" /> },
+  { id: 'kim', view: (props: Props) => <CaseList {...props} list="mail" /> },
+  { id: 'settings', view: DemoSettings },
   {
-    page: 'Dokumenteneingang',
-    icon: Inbox,
-    view: (props: Props) => <CaseList {...props} list="documents" />,
-  },
-  {
-    page: 'Praxisübersicht',
-    icon: ChartNoAxesCombined,
-    view: ({ modules }: Props) => <OverviewReport allowed={billing(modules)} />,
-  },
-  {
-    page: 'Terminportal',
-    icon: CalendarCheck,
-    view: (props: Props) => <CaseList {...props} list="portal" />,
-  },
-  { page: 'KIM-Postfach', icon: Mail, view: (props: Props) => <CaseList {...props} list="mail" /> },
-  { page: 'Einstellungen', icon: Settings2, view: DemoSettings },
-  {
-    page: 'Erweiterungen',
-    icon: Puzzle,
+    id: 'extensions',
     view: ({ modules }: Props) => <Modules modules={modules} isAdmin={false} owner={false} done={() => {}} />,
   },
-  { page: 'Änderungsprotokoll', icon: History, view: () => <Audit directory demo /> },
-] as const
+  { id: 'audit', view: () => <Audit directory demo /> },
+] as const satisfies readonly DemoPage[]
