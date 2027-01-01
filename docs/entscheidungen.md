@@ -100,6 +100,27 @@ Katalogversion unter den vorhandenen Modulrechten. Frühere Belege bleiben
 unverändert. Der Wechsel zurück zu `prf` benötigt keine Datenmigration.
 [Start, Tests und Grenzen](heilmittelverordnung-updates.md).
 
+## 008 · Zeitfenster aus wiederkehrenden Sprechzeiten
+
+31.12.2026 · Entwicklung · Vorschlag, Bestätigung offen
+
+Bisher gibt der Empfang jedes Zeitfenster einzeln frei. Geprüft wurden
+zwei Wege. Vorab gespeicherte Zeitfenster brauchen einen regelmäßigen
+Auftrag, der den Vorlauf fortschreibt, und bei Änderungen eine Bereinigung.
+Beschluss ist deshalb die Berechnung beim Abruf. Ein Zeitfenster wird erst
+gespeichert, wenn jemand es anfragt oder der Empfang es beendet. Seine
+Kennung ergibt sich aus Sprechzeit, Tag und Beginn und bleibt dabei gleich.
+Gleichzeitige Anfragen speichern dasselbe Zeitfenster einmal.
+
+Besuchsgründe und Sprechzeiten liegen verschlüsselt in `extension_records`
+in eigenen Kennungsbereichen. Es gibt keine Migration und keine neuen
+Rechte. Bestehende Freigaben, Anfragen und Belege bleiben unverändert. Beide
+Angaben sind nach dem Anlegen unveränderlich, damit eine offene Anfrage auf
+keine verschobene Zeit zeigt. Zurück durch Beenden der Sprechzeiten. Ein
+älterer Programmstand ignoriert sie. Bereits angefragte Zeiten bleiben dort
+als Einzelfreigaben offen und sind bei Bedarf einzeln zu beenden.
+[Ablauf und Grenzen](terminportal.md).
+
 ## Nächsten Eintrag anlegen
 
 Eine neue Nummer und einen kurzen Titel vergeben. Datum, verantwortliche

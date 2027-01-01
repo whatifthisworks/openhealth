@@ -46,7 +46,7 @@ verlinkten Router maßgeblich.
 
 | Bereich | Endpunkte |
 | --- | --- |
-| [Terminportal](portal.ts) | Ohne Praxissitzung `GET /portal/slots` und `POST /portal/{requests,wishes,status,respond,move,appointment}`. Empfang unter `/portal-staff` mit Zeitfenstern und Entscheidungen je Anfrage. [Terminabgleich](../docs/terminabgleich.md) über `GET /portal-staff/bookings` und `POST /portal-staff/requests/:id/move`. |
+| [Terminportal](portal.ts) | Ohne Praxissitzung `GET /portal/slots` und `POST /portal/{requests,wishes,status,respond,move,appointment}`. Empfang unter `/portal-staff` mit Zeitfenstern, Besuchsgründen, Sprechzeiten und Entscheidungen je Anfrage. [Terminabgleich](../docs/terminabgleich.md) über `GET /portal-staff/bookings` und `POST /portal-staff/requests/:id/move`. |
 | [Übungen und Sprache](exercises.ts) | `GET` und `POST` auf `/modules/physiotherapy/patients/:patientId/series/:seriesId/exercises` und dem benachbarten Pfad `voice`. Ohne Praxissitzung nur `POST /exercises/access` mit Freigabecode. |
 | [Hausbesuche](visits.ts) | `GET /visits?date=YYYY-MM-DD` und `POST /visits/:id/{travel,prepare,review,resume,rebase,apply,discard}` mit Terminbezug und Prüfkennung. |
 | [Standorte](sites.ts) | `GET /practice` und `PUT /practice` mit optionalen `travelMinutes` und `locations[].staffIds`. `POST /appointments/suggest` prüft Patient, Fachkraft, Raum und Uhrzeiten. |

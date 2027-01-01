@@ -1,12 +1,17 @@
 /** ISO dates without a time zone. Calendar arithmetic is independent of DST. */
 export function calendarDate(date = new Date()): string {
   return new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+    timeZone: 'Europe/Berlin',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
   }).format(date)
 }
 export function localTime(date = new Date()): string {
   return new Intl.DateTimeFormat('de-DE', {
-    timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit',
+    timeZone: 'Europe/Berlin',
+    hour: '2-digit',
+    minute: '2-digit',
   }).format(date)
 }
 export const asDate = (day: string) => new Date(day + 'T00:00:00Z')
@@ -16,6 +21,8 @@ export function plusDays(day: string, days: number) {
   d.setUTCDate(d.getUTCDate() + days)
   return iso(d)
 }
+/** Monday is 0. */
+export const weekday = (day: string) => (asDate(day).getUTCDay() + 6) % 7
 export function monday(day: string) {
   return plusDays(day, -(asDate(day).getUTCDay() + 6) % 7)
 }

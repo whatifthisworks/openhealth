@@ -15,6 +15,7 @@ die erwarteten Unterschiede ihrer regionalen Belege.
 
 **20. Dezember 2026** · Die veröffentlichte Basis 10.0.0-alpha.1 bleibt bei Schema 17. Alle folgenden Änderungen sind für synthetische Testfälle vorgesehen. Standortabnahme, fachliche Prüfungen und Freigabe für echte Daten stehen aus.
 
+- [Terminportal](docs/terminportal.md#besuchsgründe-und-wiederkehrende-sprechzeiten) mit Besuchsgründen und wöchentlichen Sprechzeiten, aus denen laufend freie Zeiten entstehen. Der Empfang bestätigt weiterhin jede Anfrage.
 - [Patientenaufnahme](docs/patientenaufnahme.md) mit eigenen Vorlagen, Anfragen, Nachrücken und Terminangeboten. Die [Patienten-App](docs/psychotherapie-praxis.md#5-patienten-app) ergänzt Umbuchungen, Kalenderabo, einzeln freigegebene Materialien, Rechnungen und getrennte Zugänge für Bezugspersonen.
 - [Psychotherapeutische Privatpraxis](docs/roadmap-privatpraxis.md) mit Kontingenten, mehreren Kostenzusagen, Leistungen, Raten und Mahnsperren. Die [Pakete 21 bis 23](docs/privatpraxis-21-23.md) ergänzen Tagesabschluss, datierte Gebührenregeln und Kostenpläne vor der Zusage. Der [Monatsabschluss](docs/monatsabschluss-privatpraxis.md) und die [Betriebsprobe](docs/betriebsprobe-privatpraxis.md) verbinden Abrechnung, Rollenwechsel, Modulupdate, Wiederherstellung und Archivprüfung.
 - [Praxiswechsel](https://docs.openhealth.whatifthis.works/start/migration/) mit Spaltenzuordnung, Verlustbericht und Nachimport zum Stichtag. Die [Praxissteuerung](docs/psychotherapie-praxis.md#3-zwölf-wochen-ausblick) vergleicht Kapazität und Erlöse über zwölf Wochen.

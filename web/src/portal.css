@@ -53,3 +53,13 @@
 .portal-public .portal-info input {width:100%;min-width:0}
 .portal-public .portal-booking {margin-top:12px}
 .portal-public .portal-info .btn {max-width:100%;white-space:normal;height:auto;padding-block:9px}
+
+.portal-weekdays { display:flex; flex-wrap:wrap; gap:8px 16px; border:0; padding:0; margin:0; min-width:0 }
+.portal-weekdays legend { padding:0; margin-bottom:8px; font-size:13px; font-weight:600 }
+.portal-weekdays label { display:flex; flex-direction:row; align-items:center; gap:7px }
+.portal-weekdays [role=alert] { flex-basis:100%; color:#b7263a; font-size:13px }
+.portal-heading { margin-top:14px }
+h3.portal-heading { margin-top:24px }
+.portal-daypick { max-width:240px; margin-top:12px }
+.portal-day h2 { font-size:16px }
+.portal-times { display:grid; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); gap:8px }

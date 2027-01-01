@@ -9,6 +9,35 @@ Entscheidung sichtbar. Der [Terminabgleich mit Home](terminabgleich.md)
 erweitert den Ablauf um einen bestätigten Zeitwunsch und die gemeinsame
 Abstimmung einer Umbuchung.
 
+## Besuchsgründe und wiederkehrende Sprechzeiten
+
+Statt jede Zeit einzeln freizugeben, kann der Empfang wöchentliche
+Sprechzeiten anlegen. Einzelne Freigaben bleiben daneben möglich.
+
+1. Unter **Terminportal → Sprechzeiten → Besuchsgrund anlegen**
+   Bezeichnung, Terminart und Dauer angeben, etwa „Kontrolltermin“ mit
+   20 Minuten. Die Bezeichnung ist öffentlich. Allgemein halten und keine
+   Diagnosen oder Namen eintragen.
+2. **Sprechzeit anlegen** wählen. Besuchsgrund, Behandlungsperson,
+   Wochentage, Beginn, Ende und optional den Raum festlegen. Bei
+   eingerichteter Standortplanung ist der Raum erforderlich. Der Vorlauf
+   bestimmt, wie viele Wochen im Portal sichtbar sind. Aus dienstags 9 bis
+   12 Uhr entstehen bei 20 Minuten neun Zeiten je Woche. Ein Rest, der
+   kürzer als ein Termin ist, entfällt.
+3. Im Portal zuerst den Besuchsgrund und dann Tag und Uhrzeit wählen. Der
+   weitere Ablauf entspricht der Einzelfreigabe. Der Empfang prüft und
+   bestätigt jede Anfrage.
+4. Eine einzelne Zeit unter **Freigaben** für den gewählten Tag beenden.
+   Für eine Änderung die Sprechzeit beenden und neu anlegen. Gebuchte
+   Termine bleiben bestehen. Offene Anfragen bleiben zur Klärung sichtbar.
+
+Belegte Zeiten, Abwesenheiten, Wegezeiten und aktivierte Öffnungszeiten
+berücksichtigt das Portal bei jedem Abruf. Eine Einzelfreigabe hat Vorrang
+vor einer überlappenden Sprechzeit derselben Person oder desselben Raums.
+Feiertage kennt die Anwendung nicht. Dafür eine Abwesenheit im
+[Kalender](kalender.md) eintragen. Alle aktiven Sprechzeiten zusammen
+können höchstens 2.000 Zeiten anbieten.
+
 ## Mit zwei getrennten Browserprofilen testen
 
 1. Im Praxisprofil als Empfang **Terminportal → Zeitfenster freigeben**
@@ -105,15 +134,18 @@ zusätzlich das Planungsrecht des Moduls.
 
 | Anfrage | Wirkung |
 | --- | --- |
-| `GET /portal/slots` | Freie, einzeln veröffentlichte Zeitfenster lesen. |
+| `GET /portal/slots` | Freie Zeitfenster lesen. Zeiten aus Sprechzeiten nennen zusätzlich den Besuchsgrund unter `reason`. |
 | `POST /portal/requests` | `slotId`, `contact` und vor dem Senden erzeugten zufälligen `code` mit 24 Bytes in Hex übergeben. Derselbe Beleg mit identischen Eingaben erzeugt keine zweite Anfrage. |
 | `POST /portal/status`, `POST /portal/respond` | Stand mit `code` lesen oder mit zusätzlicher `revision` und `accept` auf einen Gegenvorschlag antworten. |
 | `POST /portal/wishes` | Bestätigten Zeitraum mit Kontakt und Abrufbeleg anfragen. |
 | `POST /portal/move`, `POST /portal/appointment` | Zur Umbuchung antworten oder eine einzelne Termindatei für Home abrufen. |
-| `GET /portal-staff` | Freigaben, offene Anfragen und Konflikte prüfen. |
+| `GET /portal-staff` | Freigaben, offene Anfragen, Konflikte, Besuchsgründe und Sprechzeiten prüfen. |
 | `POST /portal-staff/slots`, `POST /portal-staff/slots/:id/close` | Freigabe anlegen oder zurücknehmen. |
+| `POST /portal-staff/reasons`, `POST /portal-staff/reasons/:id/close` | Besuchsgrund mit `name`, `type` und `minutes` anlegen oder beenden. |
+| `POST /portal-staff/hours`, `POST /portal-staff/hours/:id/close` | Sprechzeit anlegen oder beenden. `weekdays` zählt ab Montag mit 0. |
 | `POST /portal-staff/phone` | Telefonische Anfrage mit denselben Eingaben wie im Portal aufnehmen. |
 | `POST /portal-staff/requests/:id/{accept,counter,respond,decline}` | Mit aktueller Revision buchen, andere Zeit vorschlagen, telefonische Antwort erfassen oder ablehnen. |
 | `GET /portal-staff/bookings`, `POST /portal-staff/requests/:id/move` | Umbuchbare Termine sehen, Änderungen vorschlagen, die telefonische Antwort erfassen, zurückziehen oder abschließen. |
 
-[API-Probe](../server/portal.test.ts) · [Browserprobe](../scripts/portal-browser.mjs)
+[API-Probe](../server/portal.test.ts) · [Browserprobe](../scripts/portal-browser.mjs) ·
+[API-Probe der Sprechzeiten](../server/portal-hours.test.ts) · [Browserprobe der Sprechzeiten](../scripts/portal-hours-browser.mjs)
