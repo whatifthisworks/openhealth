@@ -13,6 +13,7 @@ export function PublicDemo() {
       <NativeSelect aria-label="Fachbereich wechseln" value={specialty} onChange={event => {
         const url = new URL(location.href)
         url.searchParams.delete('modul')
+        url.searchParams.delete('ansicht')
         url.searchParams.set('fachbereich', event.target.value)
         location.assign(url)
       }}>

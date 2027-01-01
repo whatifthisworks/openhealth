@@ -103,8 +103,8 @@ test('Lesedemo · Profile, Klinik, Empfang, Satzprüfung, Medikationslabor und M
     await open('Erweiterungen')
     const cards = page.getByRole('button', { name: /^Beispiel für / })
     assert.equal(await cards.count(), 32)
-    await button('Mit interaktivem Ablauf').click()
-    assert.equal(await cards.count(), 13)
+    await button('Im Fachbereich').click()
+    assert.ok((await cards.count()) > 0 && (await cards.count()) < 32)
     await button('Alle').click()
     await shot('katalog')
     await page.getByRole('combobox', { name: 'Bereich filtern' }).selectOption('Klinik')
@@ -133,9 +133,55 @@ test('Lesedemo · Profile, Klinik, Empfang, Satzprüfung, Medikationslabor und M
     await page.getByText(/8 von 8 Plätzen belegt/).waitFor()
     await fit()
     assert.equal(await profile.inputValue(), 'psychotherapie')
-    if (width === 1280) {
-      for (const m of Object.values(modules)) {
-        await page.goto(url + '?modul=' + m.slug)
+    const exercise = async (m) => {
+      const current = page.getByRole('dialog', { name: m.name, exact: true })
+      const example = current.getByRole('region', { name: 'Interaktives Beispiel' })
+      await example.waitFor()
+      const progress = example.locator('li[aria-current=step]')
+      const preview = example.locator('dl')
+      const options = example.getByRole('group', { name: 'Auswahl' }).getByRole('button')
+      const start = await preview.innerText()
+      assert.equal(await options.count(), m.slug === 'heilmittel-verordnen' ? 5 : 2)
+      await fit()
+      await (width === 320 ? options.last() : options.first()).click()
+      assert.notEqual(await preview.innerText(), start, m.slug)
+      assert.equal(await options.count(), 2)
+      const intermediate = await preview.innerText()
+      if (m.slug === 'praxisdisplays-paperlesspaper') await shot('schild')
+      await fit()
+      await (width === 390 ? options.last() : options.first()).click()
+      await button('Neu starten').waitFor()
+      assert.match(await progress.innerText(), /Ergebnis/)
+      const outcome = await preview.innerText()
+      assert.notEqual(outcome, intermediate, m.slug)
+      await fit()
+      await button('Schritt zurück').click()
+      assert.equal(await preview.innerText(), intermediate, m.slug)
+      await (width === 390 ? options.first() : options.last()).click()
+      await button('Neu starten').waitFor()
+      assert.notEqual(await preview.innerText(), outcome, m.slug)
+      await button('Neu starten').click()
+      assert.equal(await preview.innerText(), start, m.slug)
+      assert.equal(await button('Schritt zurück').count(), 0)
+      await current.getByRole('button', { name: 'Schließen', exact: true }).click()
+      await current.waitFor({ state: 'hidden' })
+      assert.equal(new URL(page.url()).searchParams.has('modul'), false)
+    }
+    if (width !== 1280) {
+      await page.goto(url + '?ansicht=module')
+      await heading('Erweiterungen')
+    }
+    let tested = 0
+    for (const m of Object.values(modules)) {
+      if (width === 1280) await page.goto(url + '?modul=' + m.slug)
+      if (
+        !['Klinik', 'Zahnmedizin'].includes(m.area) &&
+        !['gruppentherapie', 'ki-praxisempfang', 'gespraechsprotokoll', 'medikationslabor'].includes(m.slug)
+      ) {
+        if (width !== 1280) await button('Beispiel für ' + m.name).click()
+        await exercise(m)
+        tested++
+      } else if (width === 1280) {
         if (m.area === 'Klinik')
           await page.getByRole('heading', { name: m.name, exact: true, level: 3 }).waitFor()
         else if (m.area === 'Zahnmedizin') await heading('Behandlungspläne')
@@ -143,10 +189,10 @@ test('Lesedemo · Profile, Klinik, Empfang, Satzprüfung, Medikationslabor und M
         else if (m.slug === 'ki-praxisempfang') await heading('KI-Praxisempfang')
         else if (m.slug === 'gespraechsprotokoll') await heading('Gesprächsassistenz')
         else if (m.slug === 'medikationslabor') await heading('E-Rezept und ePA')
-        else await page.getByRole('dialog', { name: m.name, exact: true }).waitFor()
         await fit()
       }
     }
+    assert.equal(tested, 19)
     assert.deepEqual(errors, [])
     await page.close()
   }

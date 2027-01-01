@@ -5,8 +5,10 @@ import { Disclosure, DisclosureTrigger } from '@/components/ui/disclosure'
 import { NativeSelect } from '@/components/ui/native-select'
 import { SearchInput } from '@/components/ui/search-input'
 import { Modal } from './common'
+import { DemoWorkflow } from './DemoWorkflow'
+import { hasWorkflow } from './demo-workflows'
 import { specialty } from './demo'
-import { demoTarget, examples, examplesByModule, target, type ExampleId } from './demo-examples'
+import { demoTarget, examples, examplesByModule, type ExampleId } from './demo-examples'
 import catalog from './demo-modules.json'
 import type { PreviewProps } from './workspace-navigation'
 
@@ -102,14 +104,6 @@ export function ExampleForms({ id }: { id: ExampleId }) {
   )
 }
 
-function workflow(id: ExampleId) {
-  const url = '?modul=' + catalog[id].slug
-  if (demoTarget(url).page !== 'extensions') return url
-  if (['general-practice', 'family-care'].includes(id)) return '?fachbereich=hausarztpraxis'
-  if (catalog[id].area === 'Psychotherapie') return '?fachbereich=psychotherapie'
-  if (['physiotherapy', 'remedies'].includes(id)) return '?fachbereich=physiotherapie'
-}
-
 function normalize(text: string) {
   return text
     .toLowerCase()
@@ -124,7 +118,17 @@ export function DemoCatalog({ modules }: PreviewProps) {
   const [query, search] = useState('')
   const [area, select] = useState('')
   const [filter, choose] = useState(0)
-  const [current, show] = useState<ExampleId | undefined>(target.item)
+  const [current, show] = useState<ExampleId | undefined>(() => demoTarget(location.search).item)
+  function closeExample() {
+    show(undefined)
+    const url = new URL(location.href)
+    if (demoTarget(url.search).item) {
+      url.searchParams.delete('modul')
+      url.searchParams.set('fachbereich', specialty)
+      url.searchParams.set('ansicht', 'module')
+      history.replaceState(null, '', url)
+    }
+  }
   const active = new Set(modules.filter((m) => m.active).map((m) => m.id))
   for (const item of examples) {
     if (demoTarget('?modul=' + item.slug).specialty === specialty) active.add(item.id)
@@ -133,8 +137,7 @@ export function DemoCatalog({ modules }: PreviewProps) {
   const matches = examples
     .filter((m) => {
       if (area && m.area !== area) return false
-      if (filter === 1 && !workflow(m.id)?.startsWith('?modul=')) return false
-      if (filter === 2 && !active.has(m.id)) return false
+      if (filter === 1 && !active.has(m.id)) return false
       const text = normalize(
         [m.name, m.area, m.description, m.keywords, ...m.forms.flatMap((f) => [f.name, ...f.fields])].join(
           ' ',
@@ -144,18 +147,12 @@ export function DemoCatalog({ modules }: PreviewProps) {
     })
     .sort((a, b) => Number(active.has(b.id)) - Number(active.has(a.id)) || a.name.localeCompare(b.name, 'de'))
   const item = current && catalog[current]
-  const link = current && workflow(current)
   return (
     <DemoSheet
       title="Modulkatalog"
-      subtitle="Öffne ein Beispiel oder sieh dir die Felder der Formulare an. Alle Angaben sind fiktiv."
+      subtitle="Probiere die Abläufe mit fiktiven Daten aus. Deine Auswahl wird nicht gespeichert."
     >
-      <Choices
-        label="Modulauswahl"
-        items={['Alle', 'Mit interaktivem Ablauf', 'Im Fachbereich']}
-        selected={filter}
-        change={choose}
-      />
+      <Choices label="Modulauswahl" items={['Alle', 'Im Fachbereich']} selected={filter} change={choose} />
       <div className="example-tools">
         <SearchInput
           aria-label="Module suchen"
@@ -213,27 +210,33 @@ export function DemoCatalog({ modules }: PreviewProps) {
             <strong>{m.name}</strong>
             <span>{m.description}</span>
             <span className="example-link">
-              Beispiel ansehen <ChevronRight size={16} />
+              Beispiel öffnen <ChevronRight size={16} />
             </span>
           </Button>
         ))}
       </div>
       {current && item && (
-        <Modal title={item.name} onClose={() => show(undefined)}>
+        <Modal
+          title={item.name}
+          onClose={closeExample}
+          className={hasWorkflow(current) ? 'demo-workflow-dialog' : undefined}
+        >
           <div className="example-wrap">
             <span className="example-meta">
               {item.area} · Version {item.version} · Nur lesen
             </span>
-            <div className="example-note">
-              <h3>{examplesByModule[current][0]}</h3>
-              <strong>{examplesByModule[current][1]}</strong>
-              <p>{examplesByModule[current][2]}</p>
-              {link && (
-                <LinkButton variant="plain" className="example-link" href={link}>
-                  {link.startsWith('?modul') ? 'Ablauf öffnen' : 'Zum Fachbereich'} <ArrowRight size={16} />
+            {hasWorkflow(current) ? (
+              <DemoWorkflow key={current} id={current} />
+            ) : (
+              <div className="example-note">
+                <h3>{examplesByModule[current][0]}</h3>
+                <strong>{examplesByModule[current][1]}</strong>
+                <p>{examplesByModule[current][2]}</p>
+                <LinkButton variant="plain" className="example-link" href={'?modul=' + item.slug}>
+                  Ablauf öffnen <ArrowRight size={16} />
                 </LinkButton>
-              )}
-            </div>
+              </div>
+            )}
             <ExampleForms id={current} />
           </div>
         </Modal>

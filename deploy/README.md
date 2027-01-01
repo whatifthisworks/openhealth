@@ -72,8 +72,16 @@ den statischen Export unter `dist/public-demo/`.
 Mit `?fachbereich=klinik` startet die Stationsübersicht. Über `?modul=patientenkurve`,
 `?modul=ki-praxisempfang` oder einen anderen Modul-Slug öffnet sich die zugehörige
 Leseansicht. Die Fallbeispiele und die KI-Vorschläge sind vorgegeben.
-Unter „Erweiterungen“ zeigt die Demo die Formularfelder des veröffentlichten
-Website-Katalogs. `web/src/demo-modules.json` enthält dafür die Felder
+Über [Erweiterungen](https://demo.openhealth.whatifthis.works/?ansicht=module)
+lassen sich alle 32 Beispiele öffnen. 13 Module haben eigene Ansichten. Für die
+übrigen 19 enthält `web/src/demo-workflows.ts` jeweils einen fiktiven Fall
+mit zwei Entscheidungen und einer Ergebnisvorschau. Zum Beispiel lässt sich
+bei [Privatabrechnung](https://demo.openhealth.whatifthis.works/?modul=privatabrechnung)
+eine Teilzahlung zuordnen oder zurückstellen. „Schritt zurück“ wechselt zur
+vorherigen Auswahl. „Neu starten“ und das Schließen des Dialogs verwerfen
+den Ablauf. Die Auswahl bleibt nur im Arbeitsspeicher des Browsers.
+
+Der Modulkatalog zeigt außerdem die Formularfelder der Website. `web/src/demo-modules.json` enthält dafür die Felder
 `name`, `slug`, `area`, `keywords`, `version`, `description` und `forms` je Modul aus
 `content/modules.json` des Website-Repositorys. Ein Beispiel aktiviert keine
 Erweiterung auf dem Server.
