@@ -1,0 +1,46 @@
+---
+title: KBV-Einreichung
+description: Antragsunterlagen zusammenstellen, Prüfbelege abgleichen und die Entscheidung für eine konkrete Produktversion dokumentieren.
+---
+
+Die [KBV](https://www.kbv.de/infothek/ita/zertifizierung) entscheidet je Zertifizierungsgegenstand und Thema. Die folgende Checkliste dient der internen Vorbereitung. Welche Unterlagen tatsächlich einzureichen sind, bestimmt das gültige Prüfpaket für den beantragten Umfang. Dieses Portal übermittelt keine Anträge.
+
+<a href="/downloads/germany-einreichung.md" download="germany-einreichung.md">Arbeitsmappe je Verfahren herunterladen (Markdown)</a>
+
+## Zugang und Antrag
+
+- [ ] In der [Themenübersicht](/germany/kbv/) Neu-, Erweiterungs- oder Rezertifizierung, Systemkennung und Liefergrenzen bestimmen. Antragsteller, Vertretung und erreichbaren Fachkontakt festhalten.
+- [ ] Im [ITA-Update](https://update.kbv.de/ita-update/) das Zielquartal, das Antragsformular, die technischen Anlagen, den Anforderungskatalog, die Prüfdateien und Berichtigungen sichern. Version, Abrufdatum und Prüfsumme dokumentieren.
+- [ ] Zugang zum [Zertifizierungsportal der KBV](https://zertifizierungsportal2.kbv.de/) und abweichende Schritte der Erstanmeldung je Verfahren klären. Bestätigung, Prüfart und Frist im Vorgang ablegen.
+
+Die [Richtlinie der KBV, §§ 3 und 4](https://update.kbv.de/ita-update/Allgemein/KBV_ITA_RLEX_Zert.pdf#page=3), regelt die elektronische Antragstellung und die Festlegung der Prüfart. Bei einer **Sichtprüfung** das vollständige System samt erforderlicher Hard- und Software vorführen. Bei einer **Ergebnisprüfung** die angeforderten Dateien liefern. Beide Wege können zusammenkommen.
+
+## Anlagen je Thema vorbereiten
+
+| Fall | Zu prüfen und bereitzuhalten |
+| --- | --- |
+| [KVDT und Systemwechsel](/germany/kvdt/) | Teilverfahren, VSDM- und Terminservice-Voraussetzungen, Systemzugänge, Teststammdaten, Prüflauf, Export und vollständige Testumgebung für die Sichtprüfung. |
+| [Formulare, Labor und digitale Muster](/germany/forms/) | Liste der Muster, Schnittstellenversionen, Testnachrichten, Darstellungen, Druckproben und Rückmeldungen je Verfahren. |
+| [Verordnungen](/germany/prescribing/) | Datenstand und Lieferant, Auswahlregeln, Ausdrucke, elektronische Profile und Nachweise der beteiligten Systeme. |
+| [Heilmittel](/germany/hmv/) | Antrag, Katalogabgleich, [39 Funktionsprüfungen und 23 Schritte](/germany/hmv-cases/), PDFs und Videos für PF01 bis PF08. [Offene Rückfragen und Druckvermessung](/hmv-einreichung/) klären. |
+| [DMP und eHKS](/germany/dmp/) | Eigenes Paket je Programm. Auslöser bedingter Fälle, erzeugte Dokumente, Prüfmeldungen und Abweichungen erfassen. [94 Fälle als Tabelle](/downloads/germany-dmp-faelle.csv) abgleichen. |
+
+## Einzelnachweis führen
+
+Für jede Anforderung die Zeile im [Register](/downloads/germany-pruefregister.csv) mit dem Originalkatalog verknüpfen. Die 81 Projektpunkte fassen teils viele externe Anforderungen zusammen. Für jede Unteranforderung eine eigene Zeile ergänzen.
+
+| Feld | Synthetisches Beispiel |
+| --- | --- |
+| Zuordnung | H2 · P3-38 · Muster 13 · Labor-Build A |
+| Erwartung | Ausdruck auf dem vorgesehenen Vordruck mit geprüfter Position aller Felder |
+| Versuch | PDF erzeugt und kontrolliert. Physischer Druck am Zielgerät steht aus. |
+| Befund | Teilweise. Gerätemodell, Treiber, Skalierung und gemessene Abstände fehlen. |
+| Nächster Schritt | Ausdruck vermessen, Vorgabe und Istwerte protokollieren, zweite Person gegenprüfen lassen. |
+
+Zu jedem Beleg gehören Datum, Test-ID, Variante, Dateiname, SHA-256, Ersteller, Gegenprüfung und Ablageort. Bei Abweichung die ursprüngliche Lieferung erhalten und die Korrektur mit einem Nachtest verbinden.
+
+## Abgabe und Bescheid
+
+1. Dateinamen, Formate, Vollständigkeit, Lesbarkeit, Formulare und Erklärungen gegen den Auftrag prüfen. Nur die angeforderten Belege in die Lieferung aufnehmen. Fremddaten, Zugangsinformationen und interne Sicherheitsprotokolle ausschließen.
+2. Autorisierte Person und Versandweg festhalten. Quittung, Vorgangsnummer, Rückfragen, Fristbeginn und Nachlieferungen in der geschützten Verfahrensakte aufbewahren. Originale und ausgefüllte Formulare bleiben außerhalb dieses Portals.
+3. Bescheid mit Produktstand, Prüfnummer, Einschränkungen und Gültigkeit erfassen. [Zulassungsverzeichnisse](https://update.kbv.de/ita-update/Service-Informationen/Zulassungsverzeichnisse/) abgleichen und eine Wiedervorlage vor Ablauf setzen. Bei fehlender Zulassung die betroffenen Funktionen gesperrt lassen.

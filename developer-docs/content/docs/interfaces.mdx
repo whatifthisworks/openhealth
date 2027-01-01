@@ -18,7 +18,7 @@ Start with [SMART and the FHIR router](/start/fhir/) for patient-scoped access, 
 
 The results apply to the exact archives in the [JSON report with SHA-256 checksums](/downloads/interfaces.json). Each check installs one package in a clean directory, runs the example and its synthetic tests, then checks the TypeScript import. See [CI runs by package and commit](https://github.com/whatifthisworks/openhealth/actions/workflows/interfaces.yml) for later changes and failures.
 
-**These are internal tests of limited profiles.** Product certification, independent review and approval for clinical use remain separate. Use the [German certification handbook](/germany/) to plan further checks.
+**These are internal tests of limited profiles.** Product certification, independent review and approval for clinical use remain separate. Use the <PortalLink>German certification portal</PortalLink> to plan further checks.
 
 ## Try a prescription rule
 
@@ -41,7 +41,7 @@ const result = checkOrder(changed, catalog, state)
 console.log(result.blocked, result.messages.map(m => m.rule))
 ```
 
-Expected output is `true [ 'P3-11' ]`. The package expects a trusted catalog and history. It ships a miniature fixture. The [Muster 13 test matrix](/germany/hmv-cases/) also covers application behavior beyond this module.
+Expected output is `true [ 'P3-11' ]`. The package expects a trusted catalog and history. It ships a miniature fixture. The <PortalLink chapter="hmv-cases">Muster 13 test matrix</PortalLink> also covers application behavior beyond this module.
 
 ## Choose a profile
 

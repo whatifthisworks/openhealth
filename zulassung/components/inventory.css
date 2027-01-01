@@ -1,0 +1,173 @@
+.oh-inventory {
+  container-type: inline-size;
+  margin-block: 1.5rem;
+  background: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+  border: 1px solid var(--color-fd-border);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.oh-inventory :is(header, .oh-paging, .oh-result-info) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.oh-inventory small {
+  display: block;
+  font-size: 0.79rem;
+  font-weight: normal;
+  color: var(--color-fd-muted-foreground);
+  margin-top: 0.12rem;
+}
+
+.oh-inventory :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-fd-primary);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 2rem;
+}
+
+.oh-inventory header a {
+  padding: 0.5rem 0.8rem;
+  color: #fff;
+  background: #08776b;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.oh-inventory header a:hover {
+  background: #06665c;
+}
+
+.oh-inventory button:disabled {
+  color: var(--color-fd-muted-foreground);
+  cursor: default;
+  opacity: 0.55;
+}
+
+.oh-inventory button:enabled:hover {
+  text-decoration: underline;
+}
+
+.oh-filters {
+  display: grid;
+  grid-template-columns: minmax(13rem, 2fr) 1fr 1.1fr 1.1fr;
+  gap: 0.5rem;
+  padding-inline: 1rem;
+}
+
+.oh-filters label {
+  position: relative;
+}
+
+.oh-filters svg {
+  position: absolute;
+  inset: calc(50% - 8px) auto auto 0.65rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.oh-filters :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  height: 2.45rem;
+  padding-inline: 0.5rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 7px;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+}
+
+.oh-filters input {
+  padding-inline-start: 2rem;
+}
+
+.oh-inventory :is(.oh-paging, .oh-result-info) {
+  min-height: 3rem;
+  font-size: 0.81rem;
+  padding-block: 0.5rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.oh-inventory table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.oh-inventory :is(td, th) {
+  padding: 0.6rem 1rem;
+  border-block: 1px solid var(--color-fd-border);
+  vertical-align: middle;
+}
+
+.oh-inventory th {
+  font-weight: 550;
+  text-align: left;
+}
+
+.oh-inventory thead th {
+  font-size: 0.8rem;
+  color: var(--color-fd-muted-foreground);
+  background: var(--color-fd-muted);
+}
+
+.oh-inventory th:first-child {
+  width: 44%;
+}
+
+.oh-inventory tbody tr:hover {
+  background: var(--color-fd-card);
+}
+
+.oh-inventory .oh-license-note {
+  color: #945813;
+  font-size: 0.79rem;
+  font-weight: 550;
+}
+
+.dark .oh-inventory .oh-license-note {
+  color: #ffce91;
+}
+
+@container (max-width: 40rem) {
+  .oh-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .oh-filters label {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 28rem) {
+  .oh-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .oh-filters select:last-child {
+    grid-column: 1 / -1;
+  }
+  .oh-inventory :is(td, th) {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .oh-inventory th:first-child {
+    width: 40%;
+  }
+  .oh-inventory :is(header, .oh-filters, .oh-result-info, .oh-paging) {
+    padding-inline: 0.65rem;
+  }
+}

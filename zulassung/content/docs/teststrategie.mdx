@@ -1,0 +1,69 @@
+---
+title: Teststrategie
+description: Die Prüfungen vom einzelnen Modul bis zur unabhängigen Standortprobe planen, wiederholen und einer Anforderung zuordnen.
+icon: FlaskConical
+---
+
+Für jede angebotene Variante legt die Testleitung einen Prüfumfang fest. Ausgangspunkt sind die Kennungen im [Prüfregister](/germany/), die betroffenen Funktionen und die Risiken aus dem [Sicherheitskonzept](/sicherheitskonzept/). **Ein bestandener Test gilt für die geprüfte Kombination aus Quellstand, Konfiguration und Testdaten.** Ein Bescheid der zuständigen Stelle wird gesondert dokumentiert.
+
+## Prüfstufen und Verantwortliche
+
+| Stufe | Wer prüft | Umfang und Ergebnis |
+| --- | --- | --- |
+| Änderung | Entwicklung | Typen, Format, statische Analyse und Tests der betroffenen Module. Fehler durch einen reproduzierbaren Test absichern. |
+| Integration | Entwicklung und Qualitätssicherung | API, Rechte, Transaktionen, Datenbankmigration und konkurrierende Änderungen. Je Funktion mindestens einen erlaubten und einen abgewiesenen Vorgang einplanen. |
+| Freigabekandidat | Versionsmanagement | Sauberer Commit, Build, Pflichtprüfungen, Betriebsskripte, Keycloak und Wiederherstellung. Version, Prüfsummen und Laufprotokoll ablegen. |
+| Generalprobe | Testleitung und Praxis-IT | Browserabläufe, Last, Wiederaufbau über HTTPS und Fehlerfall beim Update. Sollzeiten vor dem Lauf vereinbaren und Istzeiten messen. |
+| Fachliche Abnahme | Unabhängige Fachprüfung und Praxis | Originalprüffälle, Geräte, Ausdrucke, Bedienbarkeit, Übermittlung, Ersatzbetrieb und Abgleich vor Ort. Abweichungen einzeln entscheiden. |
+
+Die Automatisierung ist in [`.github/workflows/quality.yml`](https://github.com/whatifthisworks/openhealth/blob/main/.github/workflows/quality.yml), [`interfaces.yml`](https://github.com/whatifthisworks/openhealth/blob/main/.github/workflows/interfaces.yml) und [`release.yml`](https://github.com/whatifthisworks/openhealth/blob/main/.github/workflows/release.yml) definiert. Bei Pull Requests prüft der Qualitätslauf unter anderem Typen, Lint und Formatierung. Die Schnittstellen werden paketweise gebaut, isoliert installiert und getestet. Der Freigabelauf startet bei Push, Pull Request oder manuell. Ob ein erfolgreicher Lauf das Zusammenführen tatsächlich blockieren kann, ist in den Repository-Einstellungen zu prüfen.
+
+## Prüfungen wiederholen
+
+Im **Stammverzeichnis von OpenHealth** mit einem eigenen Testkonto arbeiten. Nur synthetische Daten und für Tests eingerichtete Dienste nutzen. Für eine erste Prüfung nach `npm ci` eignen sich folgende Aufrufe.
+
+```sh
+npm run typecheck
+npm test
+npm run test:interfaces
+```
+
+Ohne Testdatenbank kann `npm test` Integrationsfälle überspringen. Für den gezielten Pflichtlauf `TEST_DATABASE_URL` ausschließlich auf eine eigene, entbehrliche PostgreSQL-Datenbank setzen. Die Testrolle braucht das Recht, Schemas anzulegen.
+
+```sh
+npm run test:release
+```
+
+[`scripts/test-required.mjs`](https://github.com/whatifthisworks/openhealth/blob/main/scripts/test-required.mjs) prüft die Pflichtdateien und den vollständigen TAP-Testbericht. Fehlende Datenbankadresse, fehlende Pflichtdateien, Fehler, Abbrüche, ausgelassene Tests und offene TODO-Fälle stoppen diesen Lauf.
+
+Für den Kandidaten einen sauberen Git-Checkout und einen isolierten Prüfhost verwenden. Benötigt werden Node.js 24 mit npm, Python ab 3.10, JDK ab 17, Git, Bash, tar, OpenSSL, age samt age-keygen, PostgreSQL-Werkzeuge und lokales Docker mit Compose. Details stehen in [`docs/freigabe.md`](https://github.com/whatifthisworks/openhealth/blob/main/docs/freigabe.md). Die Freigabeprüfung richtet ihre eigene Testdatenbank ein.
+
+```sh
+npm run release:check
+```
+
+Die erweiterte Generalprobe führt die regulären Schritte erneut aus. Sie ergänzt Browserprüfungen, Lastmessungen für Patientenbestand und Suche. `PLAYWRIGHT_MODULE` muss auf die lokale Playwright-Moduldatei zeigen. Den passenden Browser bereitstellen und die Testergebnisse geschützt außerhalb des Checkouts ablegen.
+
+```sh
+npm run rehearsal:check
+```
+
+Die [Wiederherstellung über HTTPS](/deployment/) separat proben und dokumentieren. Ein Lauf mit `--worktree` dient der Entwicklung. Für die Abnahme den unveränderten Commit erneut prüfen.
+
+## Vom Risiko zum Beleg
+
+| Bezug | Automatisierte Gegenprobe | Getrennt abzunehmen |
+| --- | --- | --- |
+| [P4 · Akte](/germany/#p4) | [`server/archive.test.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/archive.test.ts) prüft Original, Berichtigungen und Kopie. | Kopie unabhängig lesen, Berechtigung und Rechte Dritter prüfen. |
+| [P5 · Zugang](/germany/#p5) | [`server/auth.test.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/auth.test.ts) und [`server/access.test.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/access.test.ts) prüfen Sitzung, Sperre und Rollentrennung. | Kontenwechsel auf gemeinsamem Gerät, Verlust des zweiten Faktors und Vertretung üben. |
+| [G2 · Betrieb](/germany/#g2) | [`server/rotation.test.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/rotation.test.ts) und [`scripts/release_check.py`](https://github.com/whatifthisworks/openhealth/blob/main/scripts/release_check.py) prüfen Schlüsselwechsel und Wiederaufbau. | Zweitkopie, Ersatzgerät und Alarmweg im vorgesehenen Netz erproben. |
+| [H2 · Muster 13](/germany/#h2) | `npm run test:hmv` umfasst Fachlogik, Katalog und Browserabläufe. | [Originalfälle](/germany/hmv-cases/), Kartenlesung und physischen Ausdruck prüfen. |
+| [E1 · DMP](/germany/#e1) | `npm run dmp:check` und `npm run test:dmp` prüfen lokale Prüfdaten und den Austausch. | Bedingte Pflichtfelder und Reaktionen je [Originalfall](/germany/dmp/) fachlich beurteilen. |
+
+Für Fachprüfungen zusätzlich die jeweilige Testumgebung, Testdatenbank, Browser und zulässig bezogenen Prüfpakete bereitstellen. Vor dem Lauf Verfahren, Zielquartal, Paketversion und Prüfsumme mit den [KBV-Unterlagen](/germany/kbv/) abgleichen.
+
+## Freigabe oder Wiederholung
+
+Pro Fall Kennung, Quelle mit Fassung, Variante, Commit, Schema, Voraussetzungen, Schritte, Soll, Ist, Testergebnis, Belegort, Datum und Prüfperson erfassen. Bei Abweichung die Auswirkung beurteilen, Zuständigkeit und Frist setzen, Korrektur verknüpfen und sowohl den ursprünglichen Fall als auch angrenzende Abläufe wiederholen.
+
+Bei unbefugtem Zugriff, falscher Zuordnung, Datenverlust oder ungeklärter Abweichung im Wiederaufbau die Freigabe stoppen. Eine zweite Person prüft die Korrektur und das Restrisiko. Offene Nachweise verbleiben im Register, bis der Beleg vorliegt oder der Ausschluss fachlich begründet ist. Die [Generalprobe am Standort](/germany/pilot-evidence/) und die formale Entscheidung der Prüfstelle bleiben eigene Schritte der [Planung](/planung/).

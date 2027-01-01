@@ -1,0 +1,74 @@
+---
+title: Deployment & Absicherung
+description: Die Installation eingrenzen, ein signiertes Paket prüfen und den Rückweg bei einem fehlerhaften Update erproben.
+icon: Server
+---
+
+Diese Anleitung betrifft die **OpenHealth-Anwendung am Standort**. Das öffentliche Zulassungsportal enthält weder Installationsgeheimnisse noch ausgefüllte Standortprotokolle. Für die Abnahme alle Schritte in einer getrennten Umgebung mit synthetischen Fällen wiederholen.
+
+## Betriebsart festlegen
+
+Die öffentlichen Hostprofile `test` und `practice` legen die Einrichtung von Anmeldung und Netz fest. **Die Tabelle beschreibt den erweiterten Entwicklungsstand mit Schema 28.** Vor der Planung die verfügbaren Optionen mit `python3 -B scripts/host.py init --help` am konkreten Build prüfen. Der Entwicklungsstand prüft zusätzlich `OPENHEALTH_MODE` und `SEED_DEMO`. Die Einstellung `NODE_ENV=production` allein erteilt keine fachliche Freigabe.
+
+| Hostprofil | Betriebsart | Einsatzgrenze |
+| --- | --- | --- |
+| `test` | `demo` | Lokale Beispieldaten und vereinfachte Anmeldung. Nur für Demonstrationen. |
+| `practice` | `lab` | Reguläre Anmeldung im Labor. Zugänge und optionale Dienste je Versuch festlegen. |
+| `practice` | `private-trial` | Separate Privatpraxis-Probe mit zwei HTTPS-Adressen, synthetischen Fällen und gesperrten Gastzugängen. |
+| `practice` | `production` | Standortgebundene neue Privatpraxis mit eigener Installationskennung. Die Entscheidung für den Standort ist separat nachzuweisen. |
+
+Die beiden Privatpraxis-Modi schränken externe Dienste ein. Im Modus `production` sind unter anderem Sammelimport, Generalprobe und Pilotsimulation gesperrt. `server/runtime-mode.ts` und `server/app.ts` des Entwicklungsstands definieren die Grenzen. Eine bestehende Demo durch Ändern der Umgebungsvariablen umzuwidmen ist ausgeschlossen. Getrennte Projekte, Volumes, Konten und Schlüssel verwenden.
+
+## Kandidat und Lieferkette prüfen
+
+1. Das Versionsmanagement ordnet Commit, Anwendungsversion, Datenbankschema, Module und Profil einem Kandidaten zu. Die [Teststrategie](/teststrategie/) auf diesen Stand anwenden. Offene Abweichungen vor Auslieferung entscheiden.
+2. Die [Abhängigkeiten und Lizenzen](/abhaengigkeiten/) mit `components.json` des Pakets abgleichen. Auch tatsächlich enthaltene Container, Betriebssystempakete, lokale Ergänzungen und Modellbestände erfassen. Sicherheitsmeldungen und Lizenzpflichten für die ausgelieferte Kombination prüfen.
+3. Das signierte Offline-Paket samt vorherigem Stand und unabhängig geprüftem öffentlichem Schlüssel bereitstellen. Das Quellarchiv allein enthält keine lauffähigen Images. Das Prüfwerkzeug aus einem vertrauenswürdigen eigenen Bestand starten. Die folgenden Pfade sind Beispiele.
+
+```sh
+python3 -B scripts/ops.py inspect --package /mnt/update/KANDIDAT \
+  --previous /srv/openhealth-release/VORVERSION \
+  --release-key /etc/openhealth/release.pub
+```
+
+Bei der Erstinstallation `--previous` mit dem zugehörigen Pfad weglassen. Signatur, Manifest, Prüfsummen und erwartete Version vergleichen. Bei Abweichung die Installation stoppen. Die Signatur bindet den Inhalt an den Schlüssel. Die Identität des Herausgebers und die Vertrauenswürdigkeit des Build-Systems getrennt belegen.
+
+## Standort absichern
+
+**Netz und Host.** In [`compose.yaml`](https://github.com/whatifthisworks/openhealth/blob/main/compose.yaml) sind die Hostports von App und Keycloak an Loopback gebunden. Die Datenbanken liegen in getrennten internen Netzen ohne veröffentlichten Datenbankport. Die App hat ein schreibgeschütztes Root-Dateisystem und gibt Linux-Capabilities ab. Die IT kontrolliert die tatsächlich laufende Konfiguration einschließlich aller Compose-Erweiterungen, Firewallregeln und ausgehenden Verbindungen.
+
+**HTTPS und Konten.** Mit [`compose.https.yaml`](https://github.com/whatifthisworks/openhealth/blob/main/compose.https.yaml) und [`Caddyfile`](https://github.com/whatifthisworks/openhealth/blob/main/Caddyfile) zwei eigene DNS-Namen verwenden. Nur die vorgesehene Adresse auf TCP 443 freigeben. Den Fingerabdruck der öffentlichen lokalen Zertifizierungsstelle unabhängig abgleichen, bevor Testgeräte ihr vertrauen. Im Normalbetrieb muss die Keycloak-Administration über den Praxiszugang gesperrt sein. Persönliche Administrationskonten mit zweitem Faktor und einen Ersatzweg prüfen, dann den temporären Zugang entfernen.
+
+**Betriebsnachweis.** Die Praxis-IT dokumentiert Geräte, Netzplan, Aktualisierungen, Datenträgerverschlüsselung, Zeitsynchronisation, externe Wartung und Schulung. Für Vertragsarzt- und Psychotherapiepraxen die einschlägigen Anlagen der [KBV-Richtlinie zur IT-Sicherheit](https://www.kbv.de/praxis/digitalisierung/it-sicherheit) nach Praxisgröße und Ausstattung zuordnen. Eine Erklärung zur Software kann die lokalen Maßnahmen nur teilweise abdecken.
+
+Für eine isolierte HTTPS-Laborprobe auf einem vorbereiteten Testhost müssen beide Beispielnamen auf `127.0.0.1` auflösen. Das folgende Kommando im Projektstamm bereitet die Konfiguration vor. Der Assistent startet keine Container.
+
+```sh
+python3 -B scripts/host.py init --mode practice \
+  --app-domain praxis.test --login-domain login.test --bind 127.0.0.1
+```
+
+Die neue Konfiguration geschützt sichern. Erst nach Prüfung von Projekt, Adressen und Dateien den vom Assistenten ausgegebenen Startbefehl verwenden. Zertifikat, Zustandsprüfung und Alarmierung gemäß [`docs/betrieb.md`](https://github.com/whatifthisworks/openhealth/blob/main/docs/betrieb.md) mit derselben Betriebsart einrichten. Zusätzlich zur Erreichbarkeit die Anmeldung, Kontensperre und verweigerten Gastzugänge prüfen.
+
+## Sichern und zurückkehren
+
+| Zeitpunkt | Maßnahme | Erforderlicher Beleg |
+| --- | --- | --- |
+| Vor dem Wechsel | Schreibvorgänge geordnet beenden. Beide Datenbanken, Konfiguration und HTTPS-Zertifikatsvolume aufeinander abgestimmt sichern. | Alter des Datenstands, verschlüsselte Zweitkopie auf getrenntem Dateisystem und zugehörige Schlüsselgeneration |
+| Vor der Umschaltung | Die Wiederherstellung mit dem alten Paket auf einem leeren, isolierten Ziel prüfen. Einen Testalarm auslösen. | Erfolgreiche Anmeldung, lesbare Akte, passender Prüfwert und bestätigter Empfang des Alarms |
+| Nach dem Update | Migration, Rechte, Protokollkette, Dokumente, Belege und fachliche Kernabläufe prüfen. Erneut sichern. | Versionsvergleich, Testergebnisse und Entscheidung der fachlichen und technischen Leitung |
+| Bei Abbruch | Änderungen stoppen und auf den vereinbarten Ersatzbetrieb wechseln. Das alte Paket mit der passenden früheren Sicherung auf einem frischen Ziel wiederherstellen. | Gemessener Datenverlust, Wiederanlaufdauer, abgeglichene Sperren und genau einmal übernommene Nachträge |
+
+**Kein Downgrade auf migrierten Volumes versuchen.** Alte Sitzungen müssen ungültig bleiben. Seit der Sicherung erfolgte Kontosperren vor Wiederaufnahme in beiden Systemen abgleichen. Die Praxisleitung bestätigt den fachlichen Stand und entscheidet über den Neustart.
+
+## Bisherige Labormessung
+
+Am 21. Dezember 2026 lief die HTTPS-Wiederherstellung der Privatpraxis mit Schema 28 und synthetischen Daten. Laut internem Laborbericht war die Zweitkopie beim simulierten Ausfall **30,4 Sekunden** alt. Bis zur Betriebsbereitschaft vergingen **150,0 Sekunden**, einschließlich Anmeldung und Belegabgleich insgesamt **154,6 Sekunden**. Das nach der Sicherung gesperrte Konto blieb gesperrt.
+
+Beide Ablagen lagen auf einem Rechner. Die Messung gilt für diesen Versuchsaufbau. Auch der lokale Testalarm lässt offen, ob die verantwortliche Person am Standort erreichbar ist.
+
+## Was der Standort nachweisen muss
+
+Vor der Probe maximalen Datenverlust und zulässige Ausfallzeit vereinbaren. Mit repräsentativer Testdatenmenge auf einem unabhängigen Ersatzgerät messen. Das Alter ab gesichertem Datenstand und die Dauer bis zur fachlich nutzbaren Anmeldung getrennt ausweisen. Die interne [Pilotsimulation](/germany/pilot-evidence/) hat eigene Zielwerte.
+
+Die Betriebsakte enthält die Messergebnisse, Schlüsselzuständigkeiten, Versionen, Wiederanlaufanleitung, Alarmempfänger, offene Befunde und den nächsten Prüftermin. Die Verfahren stehen in [`docs/releasepaket.md`](https://github.com/whatifthisworks/openhealth/blob/main/docs/releasepaket.md) und [`docs/wiederanlauf.md`](https://github.com/whatifthisworks/openhealth/blob/main/docs/wiederanlauf.md). Die Nachweise gehören zu [P5](/germany/#p5), [D5](/germany/#d5) und [G2](/germany/#g2).

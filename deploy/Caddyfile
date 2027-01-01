@@ -15,7 +15,14 @@
 import /etc/caddy/*.caddy
 
 http://docs.openhealth.whatifthis.works:8080 {
+	@zulassung path /germany /germany/* /downloads/germany-*
+	redir @zulassung https://governance.openhealth.whatifthis.works{uri} permanent
 	root * /srv/docs
+	import static
+}
+
+http://governance.openhealth.whatifthis.works:8080 {
+	root * /srv/zulassung
 	import static
 }
 

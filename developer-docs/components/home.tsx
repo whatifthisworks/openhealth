@@ -1,5 +1,7 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Blocks, Braces, ClipboardList, Download, FlaskConical, GitPullRequest, Globe, Hospital, House, Layers, MonitorPlay, Network, PanelsTopLeft, Terminal } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { portalURL } from '@/lib/portal'
+import { ArrowRight, ArrowUpRight, Blocks, Braces, Download, FlaskConical, GitPullRequest, Globe, Hospital, House, MonitorPlay, Network, PanelsTopLeft, Terminal } from 'lucide-react'
 import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock'
 import release from '@/.generated/release.json'
 
@@ -9,8 +11,12 @@ const paths = [
   { icon: Braces, href: '/api/reference/', title: 'Explore REST API v1', detail: 'Find an endpoint, check permissions and inspect request and response schemas.' },
 ]
 
-export function Notice({ german = false }: { german?: boolean }) {
-  return <div className="notice"><FlaskConical size={16} aria-hidden />{german ? 'Prototyp · Nur synthetische Daten' : 'Prototype · Use synthetic data only'}</div>
+export function Notice() {
+  return <div className="notice"><FlaskConical size={16} aria-hidden />Prototype · Use synthetic data only</div>
+}
+
+export function PortalLink({ chapter, children }: { chapter?: string, children: ReactNode }) {
+  return <a href={portalURL(chapter)} hrefLang="de">{children}</a>
 }
 
 export function Kit() {
@@ -49,14 +55,12 @@ export function Home() {
       </div>
       <div>
         <h2>Go deeper</h2>
-        <Link href="/requirements/"><ClipboardList />Review product requirements<ArrowRight /></Link>
-        <Link href="/tech-stack/"><Layers />Explore the tech stack<ArrowRight /></Link>
         <Link href="/start/practice/"><MonitorPlay />Rehearse a private practice day<ArrowRight /></Link>
         <Link href="/start/local-ai/"><Terminal />Compare local writing models<ArrowRight /></Link>
         <Link href="/start/migration/"><Blocks />Rehearse a data migration<ArrowRight /></Link>
         <Link href="/start/operations/"><Network />Restore a billing month<ArrowRight /></Link>
         <Link href="/interfaces/"><Blocks />Download medical interface packages<ArrowRight /></Link>
-        <Link href="/germany/" lang="de"><FlaskConical />Zertifizierung in Deutschland<ArrowRight /></Link>
+        <PortalLink><FlaskConical />Certification portal (German)<ArrowUpRight /></PortalLink>
         <Link href="/modules/country-profiles/"><Globe />Compare two country profiles<ArrowRight /></Link>
         <Link href="/modules/discharge/"><Hospital />Rehearse a discharge handover<ArrowRight /></Link>
         <Link href="/api/household/"><House />Rehearse an appointment change<ArrowRight /></Link>

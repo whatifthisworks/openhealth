@@ -6,13 +6,35 @@ Netz `dokploy-network`, die Traefik-Einstiegspunkte `web` und `websecure` und
 der Zertifikatsresolver `letsencrypt` vorhanden sein. Die Hosts werden über
 Labels konfiguriert. In Dokploy keine zusätzlichen Domain-Router erzeugen.
 
-- https://docs.openhealth.whatifthis.works/ liefert die englische Entwicklerdokumentation mit dem deutschsprachigen Bereich [Zertifizierung in Deutschland](https://docs.openhealth.whatifthis.works/germany/).
+- [Entwicklerdokumentation](https://docs.openhealth.whatifthis.works/) mit englischen Anleitungen und API-Referenz.
+- [Zulassungsportal](https://governance.openhealth.whatifthis.works/) mit deutschen Prüfunterlagen, Sicherheitskonzept und Lizenzverzeichnis.
 - https://demo.openhealth.whatifthis.works/ öffnet die Startseite mit erfundenen Terminen und Aufgaben.
 - https://designsystem.openhealth.whatifthis.works/ zeigt die UI-Komponenten der OpenHealth-App.
 
 Für jeden Host einen DNS-A-Eintrag ohne Proxy auf den Dokploy-Server setzen.
-Vor dem ersten Aufruf HTTPS prüfen. Das Designsystem verwendet einen eigenen
-TLS-Router für sein Zertifikat.
+Vor dem ersten Aufruf HTTPS prüfen. Designsystem und Zulassungsportal
+verwenden jeweils einen eigenen TLS-Router für ihr Zertifikat.
+
+## Zulassungsportal
+
+Der Build in `deploy/Dockerfile` installiert die Pakete aus
+`zulassung/package-lock.json`. Er erzeugt die Nachweise und die Lizenzliste
+aus dem Quellstand der Anwendung. Nur der geprüfte statische Export
+`zulassung/out/` wird für diesen Host nach `/srv/zulassung` kopiert.
+Der Build der Entwicklerdokumentation verwendet
+`OPENHEALTH_ZULASSUNG_URL=https://governance.openhealth.whatifthis.works`
+für den Link zum Portal.
+
+Vor der Umstellung den DNS-Eintrag für das Portal einrichten. Caddy leitet
+bisherige Links unter `/germany/` sowie `/downloads/germany-*` auf der
+Docs-Domain dauerhaft weiter. Pfad und Abfrageparameter bleiben erhalten.
+Nach dem Deployment die Zieladresse im `Location`-Header, die Suche im Portal
+und den CSV-Download prüfen.
+
+```sh
+curl -I 'https://docs.openhealth.whatifthis.works/germany/kbv/?probe=1'
+curl -IL 'https://docs.openhealth.whatifthis.works/downloads/germany-pruefregister.csv'
+```
 
 ## Website und Umfrage umziehen
 
@@ -23,8 +45,8 @@ lesen. Der bisherige Pfad `./compose.dokploy.yaml` bleibt während der Umstellun
 nutzbar. Er baut die Website aus einem festen Commit des neuen Repositories
 und verwendet weiterhin das bestehende Volume und den bisherigen Router.
 
-Nach der Umstellung nur `./compose.gateway.yaml` für Demo, Dokumentation und
-Designsystem verwenden. Diese Konfiguration bindet keine Umfragedaten ein.
+Nach der Umstellung nur `./compose.gateway.yaml` für Demo, Dokumentation,
+Zulassungsportal und Designsystem verwenden. Diese Konfiguration bindet keine Umfragedaten ein.
 Den alten Website-Container stoppen und das bisherige Volume erhalten.
 Die Website und ihr Adminpasswort werden anschließend nur im neuen Projekt
 verwaltet.

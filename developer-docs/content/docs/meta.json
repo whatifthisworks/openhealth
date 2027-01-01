@@ -1,4 +1,9 @@
 {
   "title": "OpenHealth",
-  "pages": ["index", "start", "requirements", "tech-stack", "architecture", "interfaces", "germany", "modules", "api", "contributing"]
+  "pages": [
+    "index", "start", "requirements", "tech-stack", "architecture", "interfaces", "modules", "api", "contributing",
+    "---",
+    "external:[OpenHealth website](https://openhealth.whatifthis.works/)",
+    "external:[Design system](https://designsystem.openhealth.whatifthis.works/)"
+  ]
 }

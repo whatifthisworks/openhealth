@@ -1,0 +1,41 @@
+---
+title: Datenflüsse & Datenschutz
+description: Vom Login bis zur Aktenkopie den Weg der Daten verfolgen und die Nachweise P1 bis P6 für einen Standort vorbereiten.
+icon: LockKeyhole
+---
+
+Eine lokale Installation kann Informationen an andere Stellen übertragen. Die Praxisleitung und die für Datenschutz zuständige Person erfassen deshalb zuerst, **welche Wege die konkrete Variante tatsächlich nutzt**. Sie dokumentieren auch deaktivierte Funktionen und testen die Sperren. Die rechtlichen Prüffragen zu [Datenschutz und Betrieb](/germany/safeguards/) ergänzen diese technische Bestandsaufnahme.
+
+## Datenflüsse erfassen
+
+| Vorgang | Daten und Ziel | Kontrolle am Standort |
+| --- | --- | --- |
+| Teamanmeldung | Browser und Keycloak verarbeiten Anmeldedaten. OpenHealth führt die Zuordnung zum Praxiskonto und die Sitzung. | Konten in beiden Systemen abgleichen. Austritt, Vertretung und Faktorverlust proben. |
+| Behandlung | Akteneinträge und Anlagen gelangen über den Server in die Praxisdatenbank. Termine und Verknüpfungen enthalten auch lesbare Metadaten. | Je Rolle mit einer zugewiesenen und einer fremden Testakte prüfen. Zugriffe auf vertrauliche Anlagen gesondert bewerten. |
+| Nachvollziehbarkeit | Ereignis, Zeit, Konto und Objektbezug verbleiben im lokalen Änderungsprotokoll. | Zugriffsberechtigung, Auswertungszweck, Speicherfrist und Protokollierung der Einsicht nachweisen. |
+| Aktenkopie | Das System stellt eine unverschlüsselte ZIP-Datei für eine einzelne Akte bereit. | Downloadordner, Sicherungskopien und Übermittlungsweg prüfen. Nach Übergabe temporäre Kopien gemäß Löschplan entfernen. |
+| Sicherung und Wiederanlauf | Praxis- und Kontendatenbanken, Konfiguration und bei HTTPS das Zertifikatsvolume gelangen an Sicherungsstelle und Zweitziel. | Empfänger, getrennte Schlüsselverwahrung, Rücksicherung und Umgang mit inzwischen gesperrten Konten prüfen. |
+| Optionale Dienste | Je nach Laborfunktion können etwa Live-Ton an OpenAI oder Rufnummer und SMS-Text an Twilio gehen. | Vor Aktivierung Empfänger und Bedingungen separat prüfen. Anbieter in Tests simulieren. |
+
+Im Entwicklungsstand mit Schema 28 verweigern die Modi `private-trial` und `production` den Start unter anderem bei eingerichteter OpenAI- oder Twilio-Anbindung. Die Bedingungen stehen in `server/runtime-mode.ts` dieses Entwicklungsstands. Im öffentlichen Alpha-Stand sind diese Sperren nicht vorauszusetzen. Vor jedem Test Anbindungen deaktivieren und den ausgehenden Verkehr kontrollieren. Die Praxis-IT dokumentiert zusätzlich tatsächliche Netzverbindungen, Supportzugriffe, Druckdienste und Sicherungsziele.
+
+## Verarbeitung begründen
+
+Für jeden aktiven Weg einen Eintrag im Verzeichnis der Verarbeitungstätigkeiten anlegen. Zweck, Datenkategorien, Betroffene, verantwortliche Stelle, Empfänger, Auftragsverarbeitung, Ort, Fristen, Löschverfahren und Schutzmaßnahmen mit Beleg und Prüftermin festhalten. Pro Zweck die Rechtsgrundlage und bei Gesundheitsdaten zusätzlich die Ausnahme vom Verarbeitungsverbot begründen. Datenschutzinformationen und Anlaufstelle für Betroffene zuordnen. Maßgeblich sind insbesondere Art. 6, 9, 13–14, 28 und 30 der [DSGVO](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32016R0679).
+
+Die Risikoprüfung umfasst Folgen für Betroffene, etwa die Offenlegung einer vertraulichen Behandlung, eine falsche Zuordnung oder den Verlust einer Akte. Je Fall Schaden, Wahrscheinlichkeit, Maßnahmen und verbleibendes Risiko dokumentieren. Bei voraussichtlich hohem Risiko vorab eine Datenschutz-Folgenabschätzung durchführen. Die Entscheidung samt Begründung zu [P3](/germany/#p3) ablegen. Bei neuen Empfängern, Funktionen oder Zwecken erneut prüfen.
+
+## Berichtigung und Auskunft proben
+
+1. Zwei synthetische Akten mit ähnlichen Namen anlegen. In einer Akte einen Eintrag anlegen, berichtigen und um einen Nachtrag ergänzen. Original und Änderungszeit müssen erkennbar bleiben. Die Anforderungen an Dokumentation und Aufbewahrung stehen in [§ 630f BGB](https://www.gesetze-im-internet.de/bgb/__630f.html).
+2. Unter **Patientenakte → Verlauf → Aktenkopie** Identität, Vertretungsbefugnis und Rechte Dritter prüfen. Eine vollständige und eine gekürzte Kopie erzeugen. Freitexte, Dateiinhalte und Versionen manuell kontrollieren. Die Auswahl von Positionen schwärzt keine Textstellen.
+3. Beide Ausgaben unabhängig lesen. Original, Berichtigung, Nachtrag und erwartete Anlagen abgleichen. Die zweite Akte darf in keiner Ausgabe vorkommen. Eine zwischenzeitliche Änderung muss vor dem Download eine neue Prüfung auslösen.
+4. Den Fall nach Wiederherstellung wiederholen. Fristbeginn, Sperrgründe und Löschung je Datenart auch für lokale Kopien und alte Sicherungen festlegen. Bei Rücksicherung fällige Löschungen und Sperren vor Wiederaufnahme abgleichen.
+
+Die Aktenkopie deckt einen Ausschnitt der Verarbeitung ab. Für ein Auskunftsersuchen zusätzlich beispielsweise Kontaktanfragen und Protokolle prüfen. Testgrundlage sind [`server/record-copy.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/record-copy.ts), [`server/archive.test.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/archive.test.ts) und [`docs/aktenkopie.md`](https://github.com/whatifthisworks/openhealth/blob/main/docs/aktenkopie.md).
+
+## Was zur Entscheidung noch fehlt
+
+Die Praxisleitung führt [P1](/germany/#p1) für das Verzeichnis und die Rechte sowie [P4](/germany/#p4) für die Aktenprobe. Datenschutz und Einkauf prüfen [P2](/germany/#p2) für die Rollen und Verträge sowie [P6](/germany/#p6) für Cloud-Dienste. Die IT legt die Zugriffs- und Wiederherstellungstests zu [P5](/germany/#p5) vor.
+
+Vor der Standortentscheidung einen fehlgeleiteten Bericht als [Vorfall proben](/sicherheitskonzept/). Zeitpunkt des Bekanntwerdens, geschützte Beweissicherung, Risikobeurteilung, Entscheidung über Meldung und Benachrichtigung sowie den Abschluss dokumentieren. Ausgefüllte Verzeichnisse, Verträge und Fallprotokolle verbleiben in der geschützten Standortakte. Im öffentlichen Portal stehen ausschließlich Anleitungen und synthetische Beispiele.

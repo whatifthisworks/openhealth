@@ -1,0 +1,42 @@
+---
+title: Zulassungsplan
+description: Welche Entscheidungen zuerst anstehen, wer sie vorbereitet und wann ein Verfahren fortgesetzt werden kann.
+---
+
+**Ausgangspunkt** ist der [interne Prüfstand vom 17.12.2026](/germany/) für OpenHealth 10.0.0-alpha.1. Die Angaben beschreiben Laborarbeit mit synthetischen Fällen. Ein Antragstermin, eine produktive Installation und externe Freigaben sind damit nicht belegt.
+
+## 1. Den Einsatz festlegen
+
+Für jede Kombination aus Zweck, Fachgruppe, Modulen, Vertriebsform und Betriebsart eine eigene [Arbeitsmappe](/downloads/germany-einreichung.md) anlegen. Die Produktleitung hält auch fest, welche Funktionen technisch gesperrt sind und wer Fremdmodule betreut. Die folgenden Wege können sich überschneiden.
+
+| Geplanter Einsatz | Zuerst klären | Benötigter Beleg |
+| --- | --- | --- |
+| Ärztliches Praxisverwaltungssystem | [KBV-Themen](/germany/kbv/) auswählen, KV, Fachgruppe, Fallarten und Quartal festlegen. [KVDT](/germany/kvdt/) und Systemwechsel einplanen. | Bestätigter Umfang, Vorbedingungen, Prüfpakete und Zuständigkeit je Schnittstelle |
+| Ärztliches Verordnungsmodul | [Muster 13](/germany/hmv/) mit Trägersystem und Druckverfahren abgrenzen. | Geklärte Auslegungen, Gegenprüfung und Maßprobe der Ausdrucke im [Laufbericht](/hmv-einreichung/) |
+| Physiotherapie | [Vorhandene Verordnung erfassen](/germany/physiotherapy/), Systemkategorie und [Abrechnungsweg](/germany/billing/) wählen. | Auskunft zur Systemkategorie, Vereinbarung und Testannahme |
+| Lokale Privatpraxis | Zweck und ausgeschlossene Kassenfunktionen dokumentieren. Rollen, Export, Rückkehr und [Betriebsprofil](/deployment/) abnehmen. | Standortentscheidung mit Abbruchregel und geprüftem Rückweg |
+| Optionale Funktionen | [TI-Dienste](/germany/ti-services/), [HZV-Verträge](/germany/hzv/), [Patienten-Apps und KI](/germany/patient-apps/) sowie [Medizinprodukte](/germany/medical-devices/) einzeln einordnen. | Schriftliche Zuordnung einschließlich begründeter Ausschlüsse |
+
+## 2. Die nächsten Aufgaben verteilen
+
+1. **Produktleitung und Integration** klären die Systemkategorie [S3](/germany/#s3) mit dem Kompetenzzentrum für Interoperabilität im Gesundheitswesen. Davon hängt die Auswahl der [Konformitätsprüfung I2](/germany/#i2) ab.
+2. **Abrechnung und Vertragsmanagement** legen für Therapiepraxen den Übermittlungsweg [B2](/germany/#b2) fest. Für eine HZV-Variante holen sie die Bestätigung des Vertragspartners [R2](/germany/#r2) ein.
+3. **Hersteller und Qualitätsleitung** führen die Bewertung [M2](/germany/#m2) je Zweckbestimmung durch. Je nach Ergebnis folgen [Konformitätsverfahren M3](/germany/#m3), [Marktüberwachung M4](/germany/#m4) und für eine DiGA [M7](/germany/#m7).
+
+Diese [acht offenen Entscheidungen](/entscheidungen/) brauchen eine dokumentierte Antwort oder einen begründeten Ausschluss. Auch bei teilweise umgesetzten Punkten bleiben Aufgaben offen. Für die eigene Variante die Spalten „Nächster Schritt“, „Zuständig“ und „Sollbeleg“ im [Prüfregister](/downloads/germany-pruefregister.csv) durchgehen.
+
+## 3. Bis zur Freigabe planen
+
+| Zeitpunkt | Verantwortung und Tätigkeit | Wann geht es weiter? |
+| --- | --- | --- |
+| Vor der Anmeldung | Verfahrensleitung stimmt [Produktgrenzen](/germany/market-access/), Verfahren, Zugang, Kosten und Fristen mit der Stelle ab. | Eine schriftliche Antwort und die gültige Fassung der Vorgaben liegen vor. |
+| Vor dem Prüflauf | Entwicklung fixiert Build, Konfiguration, [Abhängigkeiten](/abhaengigkeiten/) und Datensätze. Die Testleitung ordnet jedem Prüfpunkt einen Fall zu. | Alle anwendbaren Anforderungen haben ein Soll, eine Test-ID und eine Prüfperson. |
+| Vor der Abgabe | Qualitätssicherung wiederholt die [Tests](/teststrategie/), bewertet Abweichungen und kontrolliert die [Unterlagen](/einreichung/) unabhängig. | Keine ungeklärte Pflichtanforderung, dokumentierte Gegenprüfung und Autorisierung zur Abgabe. |
+| Nach Übermittlung | Antragsteller sichert Quittung, Vorgang, Rückfragen, Fristen, Nachtests und Entscheidung. | Der Bescheid deckt genau die gelieferte Variante und Fassung ab. |
+| Vor dem ersten Einsatz | Praxis und Betrieb prüfen [Sicherheit](/sicherheitskonzept/), [Datenschutz](/datenschutz/), Migration, Schulung, Notbetrieb und Wiederanlauf. | Die [Generalprobe](/germany/pilot-evidence/) ist abgenommen, alle erforderlichen fachlichen und externen Entscheidungen liegen vor. |
+
+## 4. Fristen nachhalten
+
+Den Fristbeginn im Originalvorgang prüfen. Zu jeder Frist gehören Quelle, Startdatum, Fälligkeit, verantwortliche Person und Vertretung. Rückfragen und Nachlieferungen im selben Vorgang führen. Die [lokale Prüfmappe](/pruefmappe/) kann Wiedervorlagen mit Testdaten erproben.
+
+Bei jeder Änderung an Zweck, Modulen, Lieferanten, Betriebsart oder Richtlinie die betroffenen Nachweise erneut bewerten. Änderungen der Antragsangaben sind der KBV nach [§ 10 ihrer Zertifizierungsrichtlinie](https://update.kbv.de/ita-update/Allgemein/KBV_ITA_RLEX_Zert.pdf#page=6) unverzüglich mitzuteilen. Die Verfahrensleitung prüft vor Ablauf der Zulassung die Rezertifizierung und hält die Wartungsentscheidung im [Vertriebs- und Wartungsplan](/germany/distribution/) fest.

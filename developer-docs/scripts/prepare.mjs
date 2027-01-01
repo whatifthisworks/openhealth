@@ -1,15 +1,21 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { germanyFiles, prescriptionCases } from './germany.mjs'
 import { createOpenAPI } from 'fumadocs-openapi/server'
 
 const json = file => JSON.parse(readFileSync(file, 'utf8'))
 const digest = value => createHash('sha256').update(value).digest('hex')
 const { version } = json('../package.json')
+const origin = process.env.OPENHEALTH_ZULASSUNG_URL?.trim()
+const portal = origin ? new URL(origin) : null
+if (portal) {
+  assert.ok(['http:', 'https:'].includes(portal.protocol) && portal.href === portal.origin + '/',
+    'OPENHEALTH_ZULASSUNG_URL must be a public origin without credentials, path, query or fragment')
+}
+
 const schema = Number(readFileSync('../docs/roadmap-stand.md', 'utf8').match(/· Schema (\d+) ·/)?.[1])
 assert.equal(schema, 17, 'Review guides for database schema change')
 assert.equal(version, '10.0.0-alpha.1', 'Review guides for application release')
@@ -133,6 +139,14 @@ console.log(groups.length, 'contracts,', operations.length, 'operations')
 
 const downloads = resolve('public/downloads')
 mkdirSync(downloads, { recursive: true })
+// Keep generated files from a pre-migration checkout out of the public tree.
+const previousCases = 'content/docs/germany/hmv-cases.mdx'
+if (existsSync(previousCases)) renameSync(previousCases, '.generated/hmv-cases.mdx')
+for (const suffix of ['certification.md', 'pruefregister.csv', 'einreichung.md', 'pruefakte.md',
+  'einzelprotokolle.md', 'modulfelder.csv', 'dmp-nachweis.md', 'dmp-faelle.csv']) {
+  const name = 'germany-' + suffix
+  if (existsSync(join(downloads, name))) renameSync(join(downloads, name), join('.generated', name))
+}
 
 // Publish only the archives from this successful run, never the entire output directory.
 execFileSync(process.execPath, ['scripts/interfaces.mjs'], { cwd: '..', stdio: 'inherit' })
@@ -148,9 +162,6 @@ for (const { archive, sha256 } of report.packages) {
 }
 copyFileSync(join(interfaces, 'status.json'), join(downloads, 'interfaces.json'))
 
-writeFileSync('content/docs/germany/hmv-cases.mdx', prescriptionCases())
-for (const [file, contents] of Object.entries(germanyFiles(version))) writeFileSync(join(downloads, file), contents)
-
 // Build exactly the official kit, including its source, schemas and license files.
 const temp = mkdtempSync(join(tmpdir(), 'openhealth-docs-'))
 try {
@@ -164,7 +175,7 @@ try {
   execFileSync('zip', ['-qX', staged, ...files], { cwd: kit, env: { ...process.env, TZ: 'UTC' } })
   const bytes = readFileSync(staged)
   writeFileSync(join(downloads, archive), bytes)
-  writeFileSync('.generated/release.json', JSON.stringify({ version, schema, archive, sha256: digest(bytes) }))
+  writeFileSync('.generated/release.json', JSON.stringify({ version, schema, archive, sha256: digest(bytes), portal: portal?.href ?? '' }))
 } finally {
   rmSync(temp, { recursive: true, force: true })
 }

@@ -1,6 +1,6 @@
 # OpenHealth developer documentation
 
-English guides, a German certification handbook and a read-only REST reference for [docs.openhealth.whatifthis.works](https://docs.openhealth.whatifthis.works/). This Next.js project uses Fumadocs Core, UI, MDX and OpenAPI. Its static export runs without a Node server, Keycloak, a database or a search service. The build reads the OpenHealth source checkout.
+English guides and a read-only REST reference for [docs.openhealth.whatifthis.works](https://docs.openhealth.whatifthis.works/). This Next.js project uses Fumadocs Core, UI, MDX and OpenAPI. Its static export runs without a Node server, Keycloak, a database or a search service. The build reads the OpenHealth source checkout.
 
 ## Local development
 
@@ -44,19 +44,11 @@ The [country profile guide](content/docs/modules/country-profiles.mdx) covers th
 
 The [discharge handover exercise](content/docs/modules/discharge.mdx) follows a synthetic case across six local workspaces. Check its event log, message types, evidence and personal files against `../shared/discharge*.ts`. The exercise has its own offline archive. It adds no REST operations or SDK commands.
 
-## Zertifizierung in Deutschland
+## German certification portal
 
-Der Bereich [Zertifizierung in Deutschland](content/docs/germany/index.mdx) und die Downloads sind deutschsprachig. Die [Markteinführung](content/docs/germany/market-access.mdx) erklärt, wie eine Variante eingegrenzt und die Einreichung vorbereitet wird. [KBV](content/docs/germany/kbv.mdx), [gematik](content/docs/germany/telematics.mdx) und die [Physiotherapiepraxis](content/docs/germany/physiotherapy.mdx) haben eigene Prüfwege.
+The [Zulassungsportal](../zulassung/) has its own Fumadocs build, search index and downloads. Maintain all certification content, evidence and submission templates there. Set `OPENHEALTH_ZULASSUNG_URL` to its public origin when building the developer docs. Without this setting, the links lead to the portal project on GitHub.
 
-Die Reihenfolge und fünf aufklappbaren Gruppen stehen in [meta.json](content/docs/germany/meta.json). Jeder Eintrag zwischen drei Bindestrichen eröffnet eine Gruppe. Bestehende URLs und Prüfkennungen beibehalten. Jede Überschrift der Ebene zwei wird auf der Website zu einem geschlossenen Abschnitt. Den Text davor für Geltungsbereich, Warnungen und direkte Einstiege nutzen. Im Download bleiben die Überschriften normaler Markdown-Text.
-
-Im Deutschland-Index je Kennung einen Abschnitt der dritten Ebene mit Projektstand, Prüffrage, Befund, nächstem Schritt und Fundstellen anlegen. Fundstellen an den geprüften Commit binden. Bei einer neuen Prüfung auch die Versionsangaben, die Gesamtzahlen im Index, die verlinkten Zeilen der HMV-Nachweise und den Stand im Generator aktualisieren. Im Fachkapitel genau eine Nachweiszeile mit verlinkter Kennung, identischem Status, Zeitpunkt, Zuständigkeit und Beleg anlegen. Die formale Entscheidung bleibt von den internen Testergebnissen getrennt.
-
-Die Downloads umfassen das bearbeitbare Prüfregister `germany-pruefregister.csv` (UTF-8 mit BOM, Semikolon), die Vorlage `germany-einreichung.md` und das Handbuch. Der [Generator](scripts/germany.mjs) erzeugt aus der [Prüfmatrix für Muster 13](../docs/heilmittelverordnung-pruefmatrix.md) die Seite `hmv-cases.mdx` und aus allen Kapiteln das Handbuch `downloads/germany-certification.md`. Die erzeugten Dateien nicht von Hand bearbeiten. Nach jeder Änderung an der Matrix oder den Kapiteln `npm run prepare:docs` ausführen und den Export erneut prüfen.
-
-E1 bis E14 verweisen direkt auf zwei mitgelieferte Nachweise. Der Generator verbindet die [Fallnummern und Originalseiten](../docs/dmp-prueffaelle.json) mit dem [geprüften Laufbericht](../docs/dmp-schema-bericht.json) und den Prüfsummen der Schnittstellen. Bei einem Paketwechsel die [Laborprüfung](../docs/dmp.md) wiederholen, Originalseiten und bedingte Fälle neu prüfen und die Nachweise abgleichen. Nur das leere Protokoll und technische Prüfsummen veröffentlichen.
-
-Vor Veröffentlichung Rechtsstand, Verfahrensversionen, Fristen, Gebühren und Originalquellen fachlich gegenprüfen. Die automatisierten Tests prüfen Zuordnung, Links, Suche und Bedienung. Ausgefüllte Nachweise und Daten einzelner Standorte bleiben außerhalb des öffentlichen Repositorys und des Downloads.
+When migrating a deployed site, redirect the previous `/germany/` paths and `/downloads/germany-*` files to the same paths on the portal host. Replace the developer export as a unit so old files cannot survive the migration.
 
 ## Reference maintenance
 

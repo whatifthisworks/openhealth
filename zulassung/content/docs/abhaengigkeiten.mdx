@@ -1,0 +1,32 @@
+---
+title: Abhängigkeiten & Lizenzen
+description: Direkte und transitive npm-Pakete von OpenHealth mit Version, Einsatz und Lizenz.
+---
+
+<Inventory />
+
+## Was die Liste erfasst
+
+Der Portal-Build gleicht das [Produktmanifest](https://github.com/whatifthisworks/openhealth/blob/main/package.json) mit dem [Lockfile](https://github.com/whatifthisworks/openhealth/blob/main/package-lock.json) im Projektstamm ab. Jede Zeile steht für einen Installationspfad. Dasselbe Paket kann mehrfach vorkommen. Die CSV enthält Pfade und die SHA-256-Prüfsumme des Lockfiles.
+
+**Direkt** bedeutet, dass das Paket im Produktmanifest steht. Weitere Pakete kommen über andere Abhängigkeiten hinzu. Die Filter verwenden die [npm-Kennzeichnungen](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/#packages). Optionale Pakete können auf der Zielplattform fehlen. Ein Eintrag mit `devOptional` gehört zur Entwicklung und kann zusätzlich zur Laufzeit installiert werden.
+
+Die Angaben stammen aus Paketmetadaten. Bei Dateiverweisen wie bei `dejavu-fonts-ttf` die beigelegten Texte lesen. Fehlende Angaben, Mehrfachlizenzen, Schriften und gebündelte Bestandteile einzeln bewerten. Die [Projektlizenz von OpenHealth](https://github.com/whatifthisworks/openhealth/blob/main/LICENSE) ist AGPL-3.0-only.
+
+## Weitere Komponenten der Installation
+
+| Komponente | Lizenzquelle des Hauptprojekts | Prüfung am ausgelieferten Stand |
+| --- | --- | --- |
+| Node.js 24 | [MIT und Drittanbieterhinweise](https://github.com/nodejs/node/blob/v24.x/LICENSE) | Laufzeit, native Bibliotheken und Basis-Image |
+| PostgreSQL 17 | [PostgreSQL License](https://www.postgresql.org/about/licence/) | Version, Erweiterungen und Image pro Datenbank |
+| Keycloak 26.8.2 | [Apache-2.0](https://github.com/keycloak/keycloak/blob/26.8.2/LICENSE.txt) | Anmeldekomponenten, Java-Laufzeit und zusätzliche Anbieter |
+| Caddy 2.11.9 | [Apache-2.0](https://github.com/caddyserver/caddy/blob/v2.11.9/LICENSE) | Tatsächlicher Build und eingebundene Module |
+| OpenJDK 17 und FHIR-Prüfwerkzeuge | [GPL-2.0 mit Classpath-Ausnahme für ausgewiesene Dateien](https://github.com/openjdk/jdk17u/blob/master/LICENSE), [FHIR-Projekt](https://github.com/hapifhir/org.hl7.fhir.core/blob/master/LICENSE.txt) | JAR, mitgelieferte Bibliotheken, Profile und Terminologien getrennt erfassen |
+
+Für optionale Dienste und Zusatzprofile die [Compose-Konfiguration](https://github.com/whatifthisworks/openhealth/blob/main/compose.yaml) samt Erweiterungen auswerten. Auch Python-Pakete, OCR, KI-Modelle, medizinische Datenbestände und die [Nutzungsbedingungen der KBV](https://update.kbv.de/ita-update/Lizenzvereinbarung/) je nach Lieferung prüfen. Entwicklerdoku und Zulassungsportal haben eigene Lockfiles und werden als separate Websites gebaut.
+
+## Prüfung vor der Auslieferung
+
+1. Das Inventar mit `components.json` aus dem [Release-Paket](https://github.com/whatifthisworks/openhealth/blob/main/scripts/release_bundle.py) sowie den tatsächlich ausgelieferten Images und Browserdateien vergleichen. Versionen, Plattform, Bezugsquelle, Prüfsummen und Abweichungen erfassen.
+2. Lizenztexte und Hinweise am konkreten Artefakt sichern. Für jede Vertriebsart Weitergabe, Änderungen, Quellcodebereitstellung und erforderliche Hinweise prüfen lassen. Ungeklärte Rechte vor der Auslieferung klären.
+3. Sicherheitsmeldungen den enthaltenen Versionen zuordnen. Betroffenheit, Korrektur, Frist und erneuten [Test](/teststrategie/) dokumentieren. Das freigegebene Verzeichnis mit dem [Deployment](/deployment/) archivieren. Diese Liste enthält keine Schwachstellenprüfung.

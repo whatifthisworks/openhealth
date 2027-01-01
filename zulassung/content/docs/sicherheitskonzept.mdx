@@ -1,0 +1,59 @@
+---
+title: Sicherheitskonzept
+description: Welche Daten OpenHealth schützt, welche Risiken bleiben und wie Praxis und Entwicklung die Maßnahmen prüfen.
+icon: ShieldCheck
+---
+
+Das Konzept gilt für eine lokale Installation mit Keycloak, zwei PostgreSQL-Datenbanken und dem HTTPS-Profil. Es beschreibt den Quellstand und die geplanten Abnahmetests. **Eine unabhängige Sicherheitsprüfung und die Abnahme der konkreten Installation stehen aus.** Alle Übungen verwenden synthetische Daten.
+
+## Systemgrenzen und Datenwege
+
+<SystemPaths />
+
+1. **Arbeitsplatz.** Im Browser sind Akte, Dokumente und Downloads im Klartext verfügbar. Die Praxis verantwortet Geräteverwaltung, automatische Sperre, geschützte Datenträger, Ausdrucke und die Übergabe beim Schichtwechsel.
+2. **Praxisnetz.** Caddy beendet HTTPS getrennt für Anwendung und Anmeldung. Innerhalb des Docker-Netzes leitet er die Anfragen per HTTP weiter. Host und Container-Netz gehören damit zum geschützten Bereich. Netzwerkplan und erlaubte Verbindungen bei der [Installation prüfen](/deployment/).
+3. **Identität und Aktenzugriff.** Keycloak bestätigt die Identität. Der OpenHealth-Server ordnet sie dem aktiven Konto zu und entscheidet über Berechtigungen. Die Anwendung greift auf die Praxisdatenbank zu, Keycloak auf die separate Kontendatenbank.
+4. **Systemgrenze.** Jede Ausgabe, Sicherung und externe Anbindung erzeugt einen eigenen [Datenfluss](/datenschutz/). Eine neue Schnittstelle erfordert eine erneute Bewertung der Empfänger, der Zugänge und des möglichen Schadens.
+
+## Risiken und Gegenproben
+
+Die Testleitung ordnet jedem Risiko eine verantwortliche Person zu. Sie hält mögliche Schäden, Eintrittswahrscheinlichkeit, Maßnahmen, Ergebnis und Restrisiko je Variante fest. Die folgenden Gegenproben liefern dafür konkrete Entscheidungskriterien.
+
+| Risiko | Im Quellstand vorgesehener Schutz | Erwartung im Test |
+| --- | --- | --- |
+| Alte Sitzung am gemeinsam genutzten Gerät | Sitzungscookie, Sitzungskennung, Inaktivitätsgrenze und maximal acht Stunden Laufzeit | Nach Kontowechsel kann der alte Tab keinen Eintrag speichern. Nach Abmeldung verlangt die API eine neue Sitzung. |
+| Zu weit reichender Zugriff | Rollen, Modulrechte und Einschränkungen auf Behandlungsteams | Ein Konto nur mit der Rolle `technical` erhält auf Patientenliste und Protokoll jeweils HTTP 403. Nach Rechteentzug wird die alte Sitzung abgewiesen. |
+| Unbeabsichtigte Änderung über den Browser | Herkunftsprüfung bei regulären schreibenden API-Anfragen, Typ- und Eingabeprüfung am Server | Der Server weist eine fremde Herkunft und ungültige Eingaben ab. Für Gast- und Dienstzugänge separate Tests vorlegen. |
+| Verlust eines Datenbankabzugs | Feldverschlüsselung mit getrennt verwahrtem Datenschlüssel | Synthetische Akteninhalte bleiben im Abzug geschützt. Bei falschem Schlüssel bricht der Start ab. |
+| Unbemerkte Änderung der Historie | Verkettete Protokolleinträge und prüfbarer Kettenkopf | Die Integritätsprüfung erkennt die vorbereitete Abweichung im Testbestand. Den letzten bekannten Prüfwert getrennt vergleichen. |
+| Serverausfall oder fehlerhaftes Update | Verschlüsselte Zweitkopie, signiertes Paket und dokumentierter Rückweg | Wiederaufbau auf leerem Ziel gelingt. Kontosperren gelten weiter, alte Sitzungen sind ungültig und der Aktenbestand stimmt. |
+
+Die Zuordnung lässt sich in [`server/auth.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/auth.ts), [`server/app.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/app.ts), [`server/access.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/access.ts), [`server/data-protection.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/data-protection.ts) und [`server/audit-chain.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/audit-chain.ts) prüfen. Für jeden Lauf die tatsächlich getestete Revision und die [Testergebnisse](/teststrategie/) hinterlegen.
+
+## Konten und Sitzungen
+
+Die Anmeldung nutzt OpenID Connect mit PKCE, `state` und `nonce`. Maßgeblich sind Aussteller und Benutzerkennung (`iss`, `sub`). Die E-Mail-Adresse genügt nicht für die Zuordnung. Das Sitzungscookie gilt unter `/api/v1`, ist `HttpOnly`, verwendet `SameSite=Strict` und erhält bei HTTPS das Attribut `Secure`. Reguläre geschützte Browseranfragen müssen zusätzlich die passende Kennung in `X-OpenHealth-Session` mitführen.
+
+Praxisleitung und IT prüfen getrennt die Mehrfaktoranmeldung für Praxiskonten und die Keycloak-Verwaltung. Bei Austritt beide Zugänge und aktive Sitzungen prüfen. Die Rolle im Praxisprogramm begrenzt keine Rechte auf Betriebssystem, Container oder Datenbank. Solche Zugänge separat genehmigen, befristen und nach der Wartung wieder entziehen.
+
+## Verschlüsselung und Nachvollziehbarkeit
+
+Der Server verschlüsselt unter anderem Stammdaten, Akteninhalte und Dokumente mit AES-256-GCM. Er bindet die Werte an ihren Verwendungszweck und Datensatz. Zeitpunkte, Verknüpfungen, Rollen und Teile der Protokolldaten bleiben lesbar. Auch ein kompromittierter Anwendungsprozess kann Klartext verarbeiten.
+
+Die IT ordnet jeder Sicherung die passende Schlüsselgeneration zu. Vor und nach einem Wechsel jeweils eine Wiederherstellung erproben. Ältere Archive benötigen weiterhin die damaligen Schlüssel. Ablauf und Unterbrechung sind in [`docs/schluesselwechsel.md`](https://github.com/whatifthisworks/openhealth/blob/main/docs/schluesselwechsel.md) und [`server/rotation.test.ts`](https://github.com/whatifthisworks/openhealth/blob/main/server/rotation.test.ts) beschrieben.
+
+Unter **Änderungsprotokoll → Integrität prüfen** Position, Datum und Prüfwert separat geschützt verwahren. Die lokale Prüfung allein erkennt das Zurückspielen eines vollständigen älteren Zustands einschließlich Kettenkopf nicht. Bei Abweichung den Stand sichern und die Ursache vor einer Freigabe klären.
+
+## Vorfall oder Schwachstelle melden
+
+**Bei einem laufenden Vorfall** sofort Praxisleitung und Administration über den vereinbarten Notfallweg informieren. Betroffene Dienste nach Notfallplan isolieren, Spuren sichern und den Ersatzbetrieb dokumentieren. Die Datenschutzverantwortlichen prüfen die [Meldepflichten](/germany/safeguards/). Vor Wiederaufnahme Ursache, Korrektur, Abgleich und unabhängigen Nachtest protokollieren.
+
+**Bei einem Projektfehler** gilt [`SECURITY.md`](https://github.com/whatifthisworks/openhealth/blob/main/SECURITY.md). Nur einen bestätigten privaten Meldekanal des Repositorys oder einen vereinbarten geschützten Kontakt der Projektleitung nutzen. Fehlt der Kontakt, zunächst vertraulich nach einer Ansprechperson fragen. Version, Modul, Zeitpunkt, Auswirkung und synthetische Reproduktion genügen. Keine Details in öffentliche Issues stellen.
+
+Die öffentliche Meldestelle und eine verbindliche Reaktionszeit sind noch zu bestätigen. Vor dem Pilotbetrieb Erreichbarkeit, Vertretung und Rückkanal mit einer Testmeldung prüfen.
+
+## Sicherheitskorrekturen verfolgen
+
+Die Projektleitung gleicht betroffene Versionen mit dem [Komponentenverzeichnis](/abhaengigkeiten/) und den ausgelieferten Paketen ab. Für jede betroffene Variante Auswirkung, vorläufige Schutzmaßnahme, zuständige Person und Frist erfassen. Mögliche [weitere Meldewege](/germany/distribution/) parallel prüfen. Die Entwicklung reproduziert den Fehler mit synthetischen Daten und ergänzt einen Regressionstest.
+
+Vor Verteilung der Korrektur Änderung und [Rückweg](/deployment/) unabhängig prüfen. Betroffene Standorte über geschützte Kanäle informieren und die Übernahme der neuen Version nachverfolgen. Die Freigabeakte braucht die Ergebnisse zu [P5](/germany/#p5), die [Standortprobe](/germany/pilot-evidence/) und eine Entscheidung über verbleibende Risiken.

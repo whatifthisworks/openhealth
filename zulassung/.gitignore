@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+generated/
+next-env.d.ts
+*.tsbuildinfo
+public/downloads/
+content/docs/germany/hmv-cases.mdx

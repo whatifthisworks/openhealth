@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: '1'
+      OPENHEALTH_ZULASSUNG_URL: https://governance.openhealth.whatifthis.works
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -22,6 +23,25 @@ jobs:
         run: npm ci
       - name: Export and verify documentation
         working-directory: developer-docs
+        run: |
+          npm ci
+          npm run build
+          npm run typecheck
+          npm run check
+  zulassung:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - name: Export and verify the German certification portal
+        working-directory: zulassung
         run: |
           npm ci
           npm run build

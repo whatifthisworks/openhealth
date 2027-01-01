@@ -26,6 +26,14 @@ services:
       - traefik.http.routers.openhealth-design-http.entrypoints=web
       - traefik.http.routers.openhealth-design-http.middlewares=openhealth-redirect
       - traefik.http.routers.openhealth-design-http.service=openhealth-web
+      - traefik.http.routers.openhealth-governance.rule=Host(`governance.openhealth.whatifthis.works`)
+      - traefik.http.routers.openhealth-governance.entrypoints=websecure
+      - traefik.http.routers.openhealth-governance.tls.certresolver=letsencrypt
+      - traefik.http.routers.openhealth-governance.service=openhealth-web
+      - traefik.http.routers.openhealth-governance-http.rule=Host(`governance.openhealth.whatifthis.works`)
+      - traefik.http.routers.openhealth-governance-http.entrypoints=web
+      - traefik.http.routers.openhealth-governance-http.middlewares=openhealth-redirect
+      - traefik.http.routers.openhealth-governance-http.service=openhealth-web
       - traefik.http.middlewares.openhealth-redirect.redirectscheme.scheme=https
       - traefik.http.middlewares.openhealth-redirect.redirectscheme.permanent=true
 
