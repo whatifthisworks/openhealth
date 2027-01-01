@@ -2,7 +2,7 @@
 services:
   website:
     build:
-      context: https://github.com/whatifthisworks/openhealth-website.git#5d4ba23db467dd6f2b944928c61406099377218b
+      context: https://github.com/whatifthisworks/openhealth-website.git#71ce6a68962819c36ea84724a937f5d8942c7058
       target: website
     restart: unless-stopped
     networks: [site]
