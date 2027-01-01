@@ -1,3 +1,4 @@
+import { dossier, workingFiles } from './akte.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -114,6 +115,16 @@ assert.equal(checklist.match(/\[Einzeltest\]\(https:.*?\) · \[Befund\]\(https:/
 assert.equal(new Set([...checklist.matchAll(/^\| (PF\d{2}\.\d+) \|/gm)].map((m) => m[1])).size, 23)
 assert.match(checklist, /## Internes Nachweisregister/)
 for (const slug of [
+  'produktgrenze',
+  'zulassungsakte',
+  'regelwerke',
+  'qms',
+  'qualitaetsprozesse',
+  'risikomanagement',
+  'produktakte',
+  'marktbeobachtung',
+  'audit',
+  'vorlagen',
   'planung',
   'einreichung',
   'sicherheitskonzept',
@@ -219,7 +230,21 @@ for (const [path, html] of pages) {
   }
 }
 
-const downloads = [...Object.keys(filesDE), 'abhaengigkeiten.csv'].sort()
+const filesQM = workingFiles()
+const records = dossier()
+assert.deepEqual(JSON.parse(read('generated/akte.json')), records)
+assert.ok(records.length >= 37 && records.some(record => record.profile === 'Basis'))
+for (const record of records) {
+  assert.ok(pages.has(record.url), record.url)
+  assert.ok(checklist.includes(record.title) && search.includes(record.title), record.title)
+}
+for (const [file, contents] of Object.entries(filesQM)) {
+  assert.equal(read('out/downloads/' + file), contents, 'Stale working file ' + file)
+}
+for (const [file, count] of [['kbv-themen.csv', 15], ['qms-abgleich.csv', 13], ['zulassungsakte.csv', records.length]]) {
+  assert.equal(filesQM[file].match(/"Ungeklärt"/g)?.length, count)
+}
+const downloads = [...Object.keys(filesDE), ...Object.keys(filesQM), 'abhaengigkeiten.csv'].sort()
 for (const file of downloads) {
   assert.ok(pages.get('/downloads/').includes('href="/downloads/' + file + '"'), file)
 }

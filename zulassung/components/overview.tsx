@@ -1,5 +1,8 @@
 import Link from 'next/link'
 import {
+  Files,
+  ListChecks,
+  Route,
   ArrowRight,
   BadgeCheck,
   Boxes,
@@ -15,6 +18,27 @@ import {
 import review from '@/generated/review.json'
 
 const topics = [
+  {
+    title: 'Produktgrenze',
+    url: '/produktgrenze/',
+    icon: Route,
+    color: 'teal',
+    text: 'Wann reicht Praxisverwaltung und wann greift das Medizinprodukterecht?',
+  },
+  {
+    title: 'Zulassungsakte',
+    url: '/zulassungsakte/',
+    icon: Files,
+    color: 'blue',
+    text: 'Unterlagen je Einsatzbereich auswählen und als Arbeitsliste exportieren.',
+  },
+  {
+    title: 'Qualitätsmanagement',
+    url: '/qms/',
+    icon: ListChecks,
+    color: 'purple',
+    text: 'QMS-Pflicht klären, Abläufe festlegen und Lücken prüfen.',
+  },
   {
     title: 'KBV-Zertifizierung',
     url: '/germany/kbv/',

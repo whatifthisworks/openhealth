@@ -1,0 +1,63 @@
+---
+title: Zulassungsakte
+description: Welche Unterlagen braucht die geplante OpenHealth-Variante? Arbeitsliste zusammenstellen, Zuständigkeiten klären und offene Nachweise exportieren.
+---
+
+Die **Basis** gilt als interne Vorbereitung für jede Variante. Ergänzende Profile lassen sich kombinieren. Einträge sind Prüfanlässe. Ob sie rechtlich oder vertraglich erforderlich sind, hängt von der konkreten Lieferung ab. Die Auswahl wird weder gespeichert noch versendet.
+
+## Unterlagen auswählen
+
+| ID | Profil | Unterlage | Zuständig | Wann ist der Nachweis belastbar? |
+| --- | --- | --- | --- | --- |
+| B01 | Basis | [Produktsteckbrief](/planung/) | Produktleitung | Zweck, Nutzer, Fachgruppe, Länder, Leistungsversprechen, Grenzen und gesperrte Funktionen sind am Build geprüft. |
+| B02 | Basis | [Verantwortung](/germany/market-access/) | Geschäftsleitung | Anbieter, Hersteller je Modul, Integrator, Betreiber und Antragsteller haben abgegrenzte Aufgaben und Vertretungen. |
+| B03 | Basis | [QMS-Entscheidung](/qms/) | Regulatorik | Medizinische Zweckbestimmung, KI-Rolle und vertragliche Auflagen sind je Modul begründet. Unklare Grenzfälle bleiben gesperrt. |
+| B04 | Basis | [Verfahrensregister](/regelwerke/) | Verfahrensleitung | Für jedes Thema sind Fassung, Geltungszeitraum, Prüfstelle, Vorbedingungen, Kosten und Fristen belegt. |
+| B05 | Basis | [Systemkategorie](/germany/telematics/) | Integration | PVS, HVS oder andere Zuordnung ist geklärt. Verbindliche Festlegungen und etwaige Ausnahmen sind geprüft. |
+| B06 | Basis | [Risikodatei](/risikomanagement/) | Qualitätsleitung | Für Risiken und Fehlbedienungen liegen Maßnahmen, Testergebnisse und Entscheidungen zum Restrisiko vor. |
+| B07 | Basis | [Schutzkonzept](/sicherheitskonzept/) | IT-Sicherheit | Systemgrenzen, Rollen, Missbrauchsfälle, technische Maßnahmen und offene Sicherheitsbefunde sind bewertet. |
+| B08 | Basis | [Datenschutzakte](/datenschutz/) | Datenschutzkoordination | Datenflüsse, Zwecke, Rechtsgrundlagen, Empfänger, Löschung und Bedarf einer Folgenabschätzung sind je Verarbeitung dokumentiert. |
+| B09 | Basis | [Lieferverzeichnis](/abhaengigkeiten/) | Entwicklung | Quellstand, Module, Softwarestückliste, Lizenzen und Lieferanten sind der ausgelieferten Variante zugeordnet. |
+| B10 | Basis | [Prüfbericht](/teststrategie/) | Testleitung | Jede Pflichtanforderung führt zu Sollwert, Ergebnis, Originalbeleg und Gegenprüfung. Fehlende Tests sind benannt. |
+| B11 | Basis | [Auslieferungsakte](/qualitaetsprozesse/) | Releaseleitung | Signiertes Paket, Versionshinweise, Installations- und Bedienanleitung sowie Update und Rückweg sind geprüft. |
+| B12 | Basis | [Standortabnahme](/deployment/) | Praxis und Betrieb | Migration, Rechte, Einweisung, Notbetrieb und Wiederanlauf sind mit Verantwortlichen und Abbruchkriterien erprobt. |
+| B13 | Basis | [Freigabeprotokoll](/audit/) | Geschäftsleitung | Alle erforderlichen Bescheide sind der Version zugeordnet. Grenzen, Restpunkte und Wiedervorlagen sind unterschrieben. |
+| B14 | Basis | [Betriebsüberwachung](/marktbeobachtung/) | Support | Erreichbarkeit, Vorfallannahme, Meldewege, Kundeninformation und Ende der Wartung sind erprobt. |
+| K01 | KBV | [Themenauswahl](/germany/kbv/) | Antragsteller | Alle 15 Themen sind mit Funktion, Trägersystem und Begründung zugeordnet oder ausgeschlossen. |
+| K02 | KBV | [Antragsakte](/einreichung/) | Verfahrensleitung | Aktueller Originalantrag, Zugangsweg, Vollmacht, Bestätigung und Prüfauftrag liegen je Thema vor. |
+| K03 | KBV | [Abrechnungsdatei](/germany/kvdt/) | Abrechnung | Quartal, Satzarten, Prüfstammdaten, KVDT-Prüfprotokoll und Systemwechsel sind abgeglichen. |
+| K04 | KBV | [Formulare und Kommunikation](/germany/forms/) | Integration | Je Muster oder Nachricht sind Format, Druck, Signatur, Versand, Rückmeldung und Fehlerpfad geprüft, soweit einschlägig. |
+| K05 | KBV | [Verordnungen](/germany/prescribing/) | Arzneimittelteam | Arzneimitteldaten, Verordnungsregeln, E-Rezept und DiGA-Verordnung sind je tatsächlich gelieferter Funktion belegt. |
+| K06 | KBV | [Muster 13](/hmv-einreichung/) | Fachprüfung | Originalfälle, Bildschirmbelege und physische Maßprobe sind mit dem gültigen Heilmittel-Prüfpaket abgeglichen. |
+| K07 | KBV | [DMP und eHKS](/germany/dmp/) | Dokumentation | Je Programm liegen Fallzuordnung, Originaldaten, geforderte Prüfläufe und Fehlerkorrekturen vor. |
+| K08 | KBV | [Ergebnis und Laufzeit](/einreichung/) | Antragsteller | Quittungen, Nachlieferung, Bescheid, Prüfnummer, Einschränkungen und Ablauf sind im Vorgang erfasst. |
+| T01 | TI | [Konformitätsbewertung](/germany/telematics/) | Integration | Anforderungen sind gegen die Systemkategorie geprüft. Testnachweise und erforderliches Zertifikat passen zur Version. |
+| T02 | TI | [Anwendungsbestätigungen](/germany/ti-services/) | TI-Team | Für ePA, KIM und weitere Zielanwendungen sind Verfahren, Identitäten, Testumgebung und Bestätigungen getrennt dokumentiert. |
+| H01 | Heilmittelpraxis | [Verordnungseingang](/germany/physiotherapy/) | Praxisleitung | Annahme, Korrektur, Fristen, Behandlung und Zuzahlung sind am synthetischen Fall nachvollziehbar. |
+| H02 | Heilmittelpraxis | [Abrechnung nach § 302](/germany/billing/) | Abrechnung | Empfänger, Institutionskennzeichen, Testannahme, Ablehnung, Korrektur und Zahlung sind nachgewiesen. |
+| V01 | HZV | [Vertragsakte](/germany/hzv/) | Vertragsleitung | Vertrag, Kasse, Region, Modulversion, Teilnahme, Regelabgrenzung und Freigabe des Partners passen zusammen. |
+| C01 | Cloud | [Dienstleisterprüfung](/regelwerke/) | Einkauf und Datenschutz | Dienst, Standort, Unterauftragnehmer, Prüfbericht, Kundenpflichten, Rückgabe und Ausstieg sind bewertet. |
+| M01 | Medizinprodukt | [Qualifikation und Klasse](/germany/medical-devices/) | Hersteller | Zweck, Funktionsgrenzen, Regeln, Klasse und Verfahrensweg sind schriftlich begründet. Die IVDR-Abgrenzung ist geklärt. |
+| M02 | Medizinprodukt | [Hersteller-QMS](/qms/) | Qualitätsleitung | Geltungsbereich, Personal, regulatorische Verantwortung, Prozessnachweise, Audits und Korrekturen sind überprüfbar. |
+| M03 | Medizinprodukt | [Technische Dokumentation](/produktakte/) | Entwicklung | Produktidentität, Anforderungen, Entwicklung, Prüfungen, Kennzeichnung und Restrisiken sind konsistent. |
+| M04 | Medizinprodukt | [Klinische Evidenz](/produktakte/) | Klinische Leitung | Aussagen, Datenqualität und Lücken sind bewertet. Nachbeobachtung oder begründeter Ausschluss ist dokumentiert. |
+| M05 | Medizinprodukt | [Konformität und Registrierung](/produktakte/) | Hersteller | Erforderliche Bescheinigungen, Erklärung, Kennzeichnung, UDI und Registrierungen sind je Variante kontrolliert. |
+| M06 | Medizinprodukt | [Überwachung und Vigilanz](/marktbeobachtung/) | Sicherheitsverantwortliche | Überwachungsplan, Berichtstyp, Meldebereitschaft und Sicherheitskorrekturen sind geregelt. |
+| A01 | DiGA | [Verzeichnisantrag](/germany/patient-apps/) | Antragsteller | Eignung, Produktstatus, Evidenz, Datenschutz, Datensicherheit und Interoperabilität sind für den gewählten Antragsweg geprüft. |
+| A02 | KI | [KI-Einordnung](/regelwerke/) | Produktleitung | Modell, Zweck, Rolle, Risikokategorie, Anwendungszeitpunkt und Pflichten sind begründet. |
+| A03 | KI | [Modellfreigabe](/qualitaetsprozesse/) | Testleitung | Datenherkunft, Qualitätsgrenzen, Teilgruppen, Aufsicht, Abschaltung und erneute Bewertung nach Modellwechsel sind belegt. |
+
+[Gesamte Zulassungsakte als CSV herunterladen](/downloads/zulassungsakte.csv)
+
+## Welche Kombination passt?
+
+- **Lokale Privatpraxis ohne KV-Abrechnung** beginnt mit der Basis. Vertragspflichten, TI und jede medizinische Entscheidungsfunktion zusätzlich einordnen.
+- **Ärztliches PVS mit Kassenabrechnung** kombiniert KBV und TI. Für Selektivverträge HZV ergänzen. Themen ohne anwendbare Funktion begründet ausschließen.
+- **Physiotherapie mit vorhandener Verordnung** wählt Heilmittelpraxis und prüft die Systemkategorie. Für eine eigene ärztliche Verordnungsfunktion zusätzlich KBV prüfen.
+- **Patienten-App mit Therapieempfehlung** prüft Medizinprodukt und gegebenenfalls KI. DiGA nur für den entsprechenden Verzeichnisweg hinzufügen. Die Verordnung einer fremden DiGA ist ein anderes Verfahren.
+
+## Die Akte führen
+
+Je Produktvariante eine geschützte Kopie führen. Die IDs dieser Arbeitsliste bezeichnen Dokumente. Die [81 Prüfpunkte](/germany/) beschreiben den bisherigen Projektstand. Für jede einzelne Originalanforderung die Verknüpfung in der [Nachweismatrix](/downloads/nachweismatrix.csv) anlegen. Eine Zeile kann mehrere Testfälle benötigen.
+
+**Ungeklärt** bleibt offen. **Entfällt** braucht eine begründete und geprüfte Abgrenzung. **Belegt** braucht eine konkrete Fassung, einen auffindbaren Beleg und eine Gegenprüfung. Interne Freigabe, externer Bescheid und Abnahme der Praxis getrennt unterschreiben. Nur die angeforderten Unterlagen einreichen.

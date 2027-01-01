@@ -37,6 +37,12 @@ Der [statische Export](http://127.0.0.1:3129/) enthält lokal ausgelieferte Schr
 - [inventory.mjs](scripts/inventory.mjs) prüft das Root-Manifest gegen das zugehörige Lockfile. Jeder Installationspfad ergibt eine Tabellenzeile, auch für optionale Plattformen. Die Metadaten ersetzen keine Lizenzprüfung der ausgelieferten Artefakte. Die Dateien in `generated/` und `public/downloads/` werden beim Build neu erzeugt.
 - Vor einer Einreichung die veröffentlichten Originalquellen fachlich gegenprüfen. Dazu gehören die Verfahrensversionen, das Zielquartal, Rechtsstand, Fristen und Gebühren.
 
+## Zulassungsakte pflegen
+
+Die einzige Tabelle in [zulassungsakte.mdx](content/docs/zulassungsakte.mdx) liefert die Profilansicht, die Volltextsuche, das Handbuch und beide CSV-Exporte. Kennungen stabil halten und neue Einträge mit einem internen Kapitellink versehen. Das Profil `Basis` ist in jeder Auswahl enthalten. Ohne JavaScript erscheint die vollständige Liste.
+
+[akte.mjs](scripts/akte.mjs) liest außerdem die KBV-Themen, den QMS-Abgleich und die Arbeitsblätter aus den Fachkapiteln. Bei Änderungen der Tabellenköpfe, Spalten, Anzahlen oder Profile die Verarbeitung und die Prüfungen in `scripts/check.mjs` und `scripts/browser.mjs` anpassen. Nur leere Formulare oder synthetische Beispiele einchecken. Keine personenbezogenen oder internen Nachweise in den Export aufnehmen.
+
 ## Veröffentlichen
 
 Nur den Inhalt von `out/` am Stamm eines eigenen HTTPS-Hosts veröffentlichen. Die [Gateway-Anleitung](../deploy/README.md#zulassungsportal) beschreibt DNS, Weiterleitungen und Gegenproben. Bei einem Hostwechsel [lib/site.mjs](lib/site.mjs), Gateway, CI und `OPENHEALTH_ZULASSUNG_URL` für die [Entwicklerdokumentation](../developer-docs/README.md) gemeinsam aktualisieren. Die [CI](../.github/workflows/developer-docs.yml) baut beide Websites getrennt.

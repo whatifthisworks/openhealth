@@ -1,0 +1,49 @@
+---
+title: Technische Produktakte
+description: Ein Inhaltsverzeichnis für die technische Dokumentation von Medizinproduktesoftware nach MDR mit Nachweisen zu Entwicklung, klinischer Bewertung und Konformität.
+---
+
+Erst [Herstellerrolle und Zweck](/qms/) und dann [Klasse und Verfahrensweg](/germany/medical-devices/) feststellen. Der folgende Aufbau bezieht sich auf reguläre Medizinproduktesoftware nach [MDR, Anhänge II und III](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101). Bei einem In-vitro-Diagnostikum die [IVDR](https://eur-lex.europa.eu/eli/reg/2017/746/oj/deu) einschließlich Leistungsbewertung und Leistungsnachbeobachtung zugrunde legen. Der KBV-Vorgang bleibt separat.
+
+## Inhaltsverzeichnis und Eigentümer
+
+| Teil | Inhalt der kontrollierten Fassung | Prüffrage |
+| --- | --- | --- |
+| II.1 · Produktleitung | Hersteller, Produktfamilie, eindeutige Identifikation, Zweck, Indikationen, Ausschlüsse, Zielpersonen, Funktionsprinzip, Zubehör, Varianten, Vorläufer und vergleichbare Produkte | Welche Version verarbeitet welche Daten und beeinflusst welche Entscheidung? Warum ist sie Medizinprodukt und welcher Klasse? |
+| II.2 · Redaktion | Kennzeichnung, Gebrauchsanweisung, Systemvoraussetzungen, Warnungen, Grenzen, Einweisung und Sprachfassungen | Stimmen Aussagen in Oberfläche, Werbung, Dokumentation und klinischer Bewertung überein? |
+| II.3 · Entwicklung | Entwicklungsstufen, Architektur, Datenwege, Schnittstellen, Quell- und Buildverwaltung, Lieferanten, Standorte, Prüfungen und kontrollierte Auslieferung | Kann eine zweite Person die konkrete Version samt Konfiguration und eingebundenen Diensten rekonstruieren? |
+| II.4 · Regulatorik | Matrix der grundlegenden Sicherheits- und Leistungsanforderungen (GSPR) aus Anhang I | Ist jede Bestimmung auf Anwendbarkeit, Lösung, Norm oder Alternative und genaue Belegstelle geprüft? |
+| II.5 · Risikoleitung | [Risikomanagementakte](/risikomanagement/), Nutzen-Risiko-Abwägung und Bewertung aller verbleibenden Risiken | Gibt es für jede Kontrolle einen Wirksamkeitsnachweis und für jedes offene Risiko eine Entscheidung? |
+| II.6 · Test- und klinische Leitung | Verifikation, Validierung, Gebrauchstauglichkeit, Softwareprüfung, klinische Bewertung und Nachbeobachtung | Sind tatsächliche Nutzer, Schnittstellen, Endgeräte, Fehlerfälle und die gesamte beworbene Zweckbestimmung erfasst? |
+| III · Sicherheitsverantwortliche | Plan zur [Überwachung nach dem Inverkehrbringen](/marktbeobachtung/), Bericht der passenden Klasse, Rückkopplung zu Risiken und Korrekturen | Wer erkennt Signale, entscheidet über Maßnahmen und überprüft deren Wirksamkeit? |
+
+Im Deckblatt je Datei Kennung, Version, Status, Eigentümer, Genehmigung und Speicherort führen. Eine eingefrorene Inhaltsliste mit Prüfsummen macht spätere Nachlieferungen vergleichbar. Die [Nachweismatrix](/downloads/nachweismatrix.csv) pro einschlägiger Unteranforderung erweitern.
+
+## Software und Gebrauchstauglichkeit
+
+- Systemgrenzen zeichnen. Bei OpenHealth Praxisgerät, Server, Identitätsdienst, Module, Datenbanken, Geräte und externe Schnittstellen unterscheiden. Medizinische Funktion, gemeinsame Dienste und deren gegenseitige Auswirkungen dokumentieren.
+- Entwicklungsplan, Software-Sicherheitsklassifizierung nach dem gewählten Verfahren, Architekturentscheidungen, Anforderungen, Einheiten- und Integrationstests, bekannte Anomalien und Wartungsplan erfassen. Eine Software-Sicherheitsklasse nach IEC 62304 und die MDR-Produktklasse haben unterschiedliche Zwecke.
+- Für jede unterstützte Kombination aus Betriebssystem, Browser, Bildschirm, Schnittstelle und Peripherie den Prüfumfang begründen. Datenmigration, Verlust der Verbindung, Rechtewechsel, veraltete Daten und unvollständiges Update testen. Fremdsoftware einschließlich Versionsgrenzen und bekannter Fehler bewerten.
+- Kritische Aufgaben mit repräsentativen Nutzern in der vorgesehenen Umgebung untersuchen. Beispielsweise einen Befund nach Aktenwechsel zuordnen. Beobachtete Bedienfehler, Beinahefehler und Hilfebedarf erfassen. Nach einer Änderung die betroffenen Aufgaben wiederholen.
+
+## Klinische Bewertung und Nachbeobachtung
+
+Nach [Art. 61 und Anhang XIV MDR](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101) Bewertungsplan und Bericht führen. Der [MDCG-Leitfaden 2020-1 für Software](https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2020_1_guidance_clinic_eva_md_software_en_0.pdf) bietet drei getrennte Perspektiven.
+
+| Frage | Erforderliche Arbeit am Beispiel einer hypothetischen Warnfunktion |
+| --- | --- |
+| Ist der klinische Zusammenhang valide? | Für jede Warnung begründen, warum Eingangsdaten und Ergebnis für die beanspruchte klinische Situation relevant sind. Literaturrecherche mit Suchstrategie, Qualitätsbewertung und widersprechender Evidenz dokumentieren. |
+| Funktioniert die technische Verarbeitung? | Referenz, Datenherkunft, Einheiten, Grenzwerte, fehlende Eingaben, Laufzeit und reproduzierbare Testresultate je Version festhalten. |
+| Erreicht die Anwendung die klinische Leistung? | Zielpopulation, Vergleich, Endpunkte, Fehlalarme, übersehene Fälle und Unsicherheit vorab festlegen. Eignung der Daten für die vorgesehene Nutzung prüfen. |
+
+Unzureichende Evidenz als Lücke führen. Zusätzliche Daten oder klinische Prüfung mit den einschlägigen Genehmigungen und Ethikverfahren planen, bevor eine Untersuchung beginnt. Synthetische Fälle können technische Abläufe belegen. Daraus lässt sich kein patientenbezogener Nutzen ableiten.
+
+Für die klinische Nachbeobachtung nach dem Inverkehrbringen (PMCF) offene Fragen, Methoden, Quellen, Zeitpunkte und Auswertung festlegen. Ergebnisse im PMCF-Bewertungsbericht, der klinischen Bewertung und der Risikodatei verarbeiten. Eine Nichtanwendbarkeit ausdrücklich begründen.
+
+## Konformität und Markteinführung
+
+1. **Verfahren.** Art. 52 MDR und die einschlägigen Anhänge auswählen. Bei gewöhnlicher eigenständiger Klasse-I-Software ohne Sondermerkmale kommt die eigene Erklärung nach Erstellung der Unterlagen infrage. Ab IIa die benannte Stelle mit passendem Benennungsumfang einbinden. Angebot, Antrag, Bewertung, Abweichungen und erforderliche Bescheinigung ablegen.
+2. **Identität.** Basis-UDI-DI, UDI-DI und Produktionskennung im jeweiligen Kontext zuordnen. Versionen und Datenbankeinträge abgleichen. Nach Anhang VI Teil C Abschnitt 6.5 insbesondere Änderungen an ursprünglicher Leistung, Sicherheit, Zweck oder Dateninterpretation auf eine neue UDI-DI prüfen.
+3. **Erklärung und Kennzeichnung.** Erklärung nach Art. 19 und Anhang IV mit Herstelleridentität, Produktzuordnung, Klasse, einschlägigem Recht, gegebenenfalls benannter Stelle und Bescheinigung, Ort, Datum und befugter Unterschrift prüfen. CE-Kennzeichnung nach Art. 20 und Informationen nach Anhang I Abschnitt 23 kontrollieren. Keine Kennzeichnung auf Basis einer Vorlage oder eines internen Tests.
+4. **Registrierung.** Rollenpflichten und Übergangsfristen für das konkrete Produkt in [EUDAMED](https://health.ec.europa.eu/medical-devices-eudamed/overview_en) prüfen. Die Pflichtnutzung der ersten vier Module seit 28. Mai 2026 umfasst Akteure, UDI/Produkte, benannte Stellen und Bescheinigungen sowie Marktüberwachung. Hersteller dokumentieren ihre eigenen Einträge und gleichen Bescheinigungen ab.
+5. **Nachlauf.** Deckung möglicher Haftungsrisiken nach Art. 10 Abs. 16 prüfen. Technische Dokumentation, EU-Konformitätserklärung und einschlägige Bescheinigungen einschließlich Änderungen nach Art. 10 Abs. 8 grundsätzlich mindestens zehn Jahre ab letztem Inverkehrbringen des erfassten Produkts verfügbar halten, bei Implantaten mindestens 15 Jahre. Für andere Aufzeichnungen eigene Fristen festlegen.

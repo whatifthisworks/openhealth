@@ -1,0 +1,75 @@
+---
+title: Qualitätsmanagement (QMS)
+description: Für welche OpenHealth-Varianten braucht der Hersteller ein Qualitätsmanagementsystem? Welche Nachweise fehlen bis zu einem belastbaren Betrieb?
+---
+
+**Für die [administrative Zielvariante](/produktgrenze/) empfehlen wir zunächst ein schlankes internes QM.** Eine MDR-Pflicht setzt einen entsprechenden regulatorischen Geltungsbereich voraus. Die abschließende Entscheidung für die angebotene Kombination ist offen. [M2](/germany/#m2) betrifft die Zweckbestimmung, [M3](/germany/#m3) das Konformitätsverfahren und [M4](/germany/#m4) die Überwachung. Die hier beschriebenen Abläufe sind ein Entwurf. Weder ein eingeführtes QMS noch ein Zertifikat oder eine behördliche Freigabe ist damit belegt.
+
+## Wann wird ein QMS benötigt?
+
+| Situation | Entscheidung und nächster Beleg |
+| --- | --- |
+| Terminverwaltung, unveränderte Aktenanzeige oder rein kaufmännische Abrechnung | Den administrativen Zweck und die tatsächlichen Grenzen belegen. Aus der [KBV-Zertifizierungsrichtlinie](https://update.kbv.de/ita-update/Allgemein/KBV_ITA_RLEX_Zert.pdf) allein ergibt sich keine allgemeine ISO-13485-Zertifikatspflicht für jedes PVS. Einzelne Prüfpakete, Verträge und Ausschreibungen separat lesen. |
+| Software mit medizinischer Zweckbestimmung, etwa individuelle Therapieentscheidungen | Zuerst [Qualifikation und Risikoklasse](/germany/medical-devices/) klären. Für Hersteller von Medizinprodukten außer Prüfprodukten fordert [Art. 10 Abs. 9 MDR](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101) ein dokumentiertes, gelebtes und fortlaufend verbessertes QMS im Verhältnis zu Klasse und Produktart. Das schließt reguläre Klasse I ein. |
+| Software zur Auswertung von Proben für einen medizinischen Zweck | Die [IVDR, Art. 2, 10 Abs. 8 und 56](https://eur-lex.europa.eu/eli/reg/2017/746/oj/deu) eigenständig prüfen. Für erfasste Hersteller gilt ein eigenes QMS-Regime mit Ausnahme von Produkten für Leistungsstudien. Leistungsbewertung und Klassen A bis D separat führen. |
+| Anbieter eines Hochrisiko-KI-Systems | [Art. 17 KI-Verordnung](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/deu/pdf) sieht ein QMS vor. Rolle, Einstufung, Ausnahmen und tatsächlichen Geltungsbeginn prüfen. Vorhandene Prozesse können die einschlägigen Anforderungen integrieren. |
+| Praxis, die OpenHealth einsetzt | Das einrichtungsinterne QM der von der [G-BA-QM-Richtlinie](https://www.g-ba.de/richtlinien/87/) erfassten Leistungserbringer umfasst etwa lokale Zuständigkeiten und Fehlermanagement. Die Praxis dokumentiert ihre eigenen Abläufe. Der Softwarelieferant steuert seine Entwicklung gesondert. |
+
+Ein **QMS** lenkt Qualität über den gesamten Produktlebenszyklus. Ein **ISMS** steuert die Informationssicherheit im definierten Geltungsbereich. Beide können dieselbe Lieferantenbewertung oder Vorfallakte nutzen. Je Nachweis den Geltungsbereich, die geprüfte Organisation und das Ziel festhalten.
+
+**Eine Zertifizierung nach ISO 13485 ist eine eigene Entscheidung.** Die QMS-Pflicht folgt im MDR-Fall aus dem Recht. Ein Zertifikat kann vertraglich verlangt werden. Die vorgeschriebene Konformitätsbewertung und die Beteiligung einer benannten Stelle richten sich nach dem konkreten Verfahrensweg. Die [EU-Kommission erläutert die Wirkung harmonisierter Normen](https://health.ec.europa.eu/medical-devices-topics-interest/harmonised-standards_en).
+
+## Welche Unterlagen genügen als Einstieg für die Praxisverwaltung?
+
+Für eine erste interne Prüfung die [Basisunterlagen](/zulassungsakte/) nach vier Fragen bündeln. Der Umfang der späteren Einreichung ergibt sich aus dem jeweiligen Verfahren.
+
+1. **Was liefern wir?** Zweckbestimmung, Funktionsliste, ausgeschlossene Module und Nachweis der wirksamen Sperren dem konkreten Build zuordnen. In der [Produktabgrenzung](/produktgrenze/) jeden Grenzfall klären.
+2. **Welche Pflichten gelten?** KBV, TI, Datenschutz, Sicherheit, Vertragsbedingungen und weitere Verfahren mit Fassung, Zuständigkeit und Begründung je Thema erfassen.
+3. **Wie prüfen wir die Lieferung?** Änderungen, Risiken, Abhängigkeiten, Tests und Abweichungen bis zur Freigabe zurückverfolgen. Ein fehlgeschlagener Test zur Patientenzuordnung sperrt die Freigabe.
+4. **Wer reagiert nach der Installation?** Abnahme, Support, Wiederherstellung, Sicherheitsupdates und Rücknahme einer fehlerhaften Version mit Ansprechpersonen und geübtem Ablauf belegen.
+
+Ergibt die dokumentierte Prüfung, dass die Variante außerhalb von MDR und IVDR liegt, entfallen für diese Variante die medizinprodukterechtliche Konformitätsbewertung, klinische oder Leistungsbewertung und CE-Kennzeichnung nach diesen Verordnungen. Die Entscheidung mit Prüfer, Datum und Anlass für eine Neubewertung archivieren.
+
+## Entscheidung je Modul
+
+1. **Lieferung einfrieren.** Hersteller unter eigenem Namen, Produktbezeichnung, Version, Vertrieb, Hosting, Schnittstellen und tatsächlich aktivierbare Module aufzeichnen. Bei einem Fork, einer Zweckänderung oder Vertrieb unter fremdem Namen Verantwortungswechsel nach Art. 16 MDR prüfen.
+2. **Funktion beschreiben.** Welche Person sieht welche Eingabe und Ausgabe? Wem gilt das Ergebnis? Was tut der Nutzer damit? Bedienoberfläche, Werbeaussagen, Handbuch und tatsächliche Verarbeitung vergleichen. Ein Hinweis auf menschliche Prüfung genügt zur Abgrenzung allein nicht.
+3. **Regelwerk wählen.** Nach [MDCG 2019-11 Rev. 1](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf) Module, Abhängigkeiten und medizinischen Zweck beurteilen. Bei offener Einstufung die Antragsmöglichkeit nach [§ 6 MPDG](https://www.gesetze-im-internet.de/mpdg/__6.html) prüfen. Geplante In-Haus-Herstellung separat gegen Art. 5 Abs. 5 MDR bzw. IVDR bewerten. Eine lokale Installation allein belegt diese Voraussetzungen nicht.
+4. **Entscheidung freigeben.** Begründung und Gegenargumente mit Quellen, Prüfern, Datum, gesperrten Funktionen und nächstem Auslöser in der [Entscheidungsvorlage](/vorlagen/) dokumentieren. Eine neue Empfehlung, ein anderer Anwenderkreis oder ein geändertes Modell öffnet die Prüfung erneut.
+
+**Beispiel Muster 13.** Neben Pflichtfeldern prüft das Labor verordnungsbezogene Regeln mit Diagnosen und Mengen. Deren Wirkung auf die konkrete Entscheidung ist einzeln zu bewerten. Wird daraus eine individuelle Behandlungsauswahl anhand von Befunden, muss die Produktleitung den neuen Zweck vor Aktivierung neu bewerten. Der bisherige [Drucknachweis](/hmv-einreichung/) beantwortet diese Frage nicht.
+
+## Mindestumfang im MDR-Fall
+
+Die Kürzel Q-a bis Q-m folgen [Art. 10 Abs. 9 Buchstaben a bis m MDR](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101). Die Zuordnung von Rollen und Arbeitsbeispielen ist ein Vorschlag für OpenHealth. Jede Zeile braucht eine freigegebene Regelung und eine Stichprobe ihrer tatsächlichen Anwendung.
+
+| ID | Prozess | Federführung | Erwarteter Beleg |
+| --- | --- | --- | --- |
+| Q-a | Regulatorische Strategie und Änderungslenkung | Regulatorik | Verfahrensentscheidung und Auswirkungsanalyse eines Updates einschließlich erforderlicher Freigaben |
+| Q-b | Sicherheits- und Leistungsanforderungen | Entwicklung | Vollständige Zuordnung von Anhang I zu Begründung, Lösung und Prüfnachweis |
+| Q-c | Verantwortung der Leitung | Geschäftsleitung | Geltungsbereich, Qualitätspolitik, messbare Ziele, Befugnisse und protokollierte Leitungsentscheidung |
+| Q-d | Ressourcen und Zulieferer | Qualitätsleitung | Kompetenzmatrix, Schulungsnachweis, Lieferantenbewertung und Kontrolle ausgelagerter Leistungen |
+| Q-e | Risikomanagement | Risikoverantwortliche | Plan, Gefährdungen, wirksame Maßnahmen und Bewertung des gesamten Restrisikos |
+| Q-f | Klinische Bewertung und Nachbeobachtung | Klinische Leitung | Klinischer Bewertungsplan, Bericht und Plan zur Nachbeobachtung oder begründete Nichtanwendbarkeit der Nachbeobachtung |
+| Q-g | Entwicklung, Herstellung und Service | Entwicklung | Entwicklungsplan, Architektur, Änderung, Test, freigegebenes Build-Protokoll und Wartungsvorgang |
+| Q-h | Identifikation und Registrierung | Regulatorik | UDI-Zuordnung, Abgleich mit Produktdaten und dokumentierte Prüfung einer Versionsänderung |
+| Q-i | Überwachung nach dem Inverkehrbringen | Sicherheitsverantwortliche | Überwachungsplan, Auswertung und Bericht für die jeweilige Klasse |
+| Q-j | Kommunikation | Verfahrensleitung | Kontakt- und Eskalationsplan, gesendete Mitteilung und Rücklauf von Behörden, Partnern oder Kunden |
+| Q-k | Vigilanz und Maßnahmen im Feld | Sicherheitsverantwortliche | Beurteilung einer Meldung, Fristberechnung, Eingangsbestätigung und Kontrolle einer Feldmaßnahme |
+| Q-l | Korrektur- und Vorbeugemaßnahmen | Qualitätsleitung | Ursachenanalyse, Maßnahme, Abschlusskriterium und unabhängige Wirksamkeitskontrolle |
+| Q-m | Messung und Verbesserung | Geschäftsleitung | Kennzahlen mit Bezugsgröße, Trend, Entscheidung und Termin zur erneuten Auswertung |
+
+[QMS-Lückenanalyse mit allen 13 Zeilen herunterladen](/downloads/qms-abgleich.csv)
+
+## Was in OpenHealth schon vorliegt
+
+- **Nutzbar als Ausgangspunkt** sind [Prüfregister](/germany/), [Paketinventar](/abhaengigkeiten/), [Teststrategie](/teststrategie/) und [Wiederanlauf](/deployment/). Sie liefern Anhaltspunkte für Q-b, Q-d, Q-e und Q-g. Die Produktzuordnung der einzelnen Laufberichte bleibt zu prüfen.
+- **Organisatorisch zu belegen** sind die verantwortliche juristische Person, eine benannte Leitung, freigegebene Verfahren, tatsächliche Schulungen, Lieferantenentscheidungen, durchgeführte Audits und Wirksamkeitsnachweise. Das öffentliche Portal bestätigt dazu keinen Umsetzungsgrad.
+- **Bei medizinischem Zweck** fehlen für eine Freigabe hier insbesondere die verbindliche Klassifizierung, [Produktakte und klinische Bewertung](/produktakte/) sowie [Überwachung und Vigilanz](/marktbeobachtung/). Die Abdeckung über alle 13 Bereiche muss dann separat bewertet werden.
+
+## Einführung in vier Schritten
+
+1. Leitung bestimmt die verantwortlichen Personen, Produktgrenzen und Qualitätsziele. Für den MDR-Fall die für Regulierungsvorschriften verantwortliche Person (PRRC) mit Qualifikation und Aufgaben nach Art. 15 benennen. Kleine und Kleinstunternehmen im Sinne dieser Vorschrift können den ständigen und dauerhaften Zugriff extern sicherstellen.
+2. Qualitätsleitung erhebt die Lücken. Für jede Lücke Risiko, Eigentümer, Termin, Sperre und Abnahmekriterium festlegen. [Prozesse](/qualitaetsprozesse/) freigeben und die betroffenen Personen einweisen.
+3. Eine vollständige Änderung mit synthetischen Fällen bis zur Auslieferungsentscheidung durchspielen. Danach eine Beschwerde bis zur nachgewiesenen Wirksamkeit der Korrektur verfolgen.
+4. Unabhängige Stichprobe und [Leitungsbewertung](/audit/) durchführen. Erst mit belastbaren Belegen über das weitere Konformitätsverfahren entscheiden.

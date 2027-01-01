@@ -32,9 +32,22 @@ export const navigation = [
     title: 'Einstieg',
     links: [
       chapter('', 'Übersicht'),
+      chapter('produktgrenze', 'Produktgrenze'),
+      chapter('zulassungsakte'),
       chapter('planung'),
       chapter('germany', 'Prüfliste'),
       chapter('entscheidungen'),
+    ],
+  },
+  {
+    title: 'Qualitätsmanagement',
+    links: [
+      chapter('qms', 'QMS-Pflicht'),
+      chapter('qualitaetsprozesse'),
+      chapter('risikomanagement'),
+      chapter('produktakte', 'Technische Produktakte'),
+      chapter('marktbeobachtung', 'Marktbeobachtung'),
+      chapter('audit'),
     ],
   },
   { title: 'Verfahren', groups },
@@ -50,7 +63,14 @@ export const navigation = [
   },
   {
     title: 'Unterlagen',
-    links: [chapter('einreichung'), chapter('pruefmappe'), chapter('hmv-einreichung'), chapter('downloads')],
+    links: [
+      chapter('einreichung'),
+      chapter('regelwerke'),
+      chapter('pruefmappe'),
+      chapter('hmv-einreichung'),
+      chapter('vorlagen'),
+      chapter('downloads'),
+    ],
   },
 ]
 export const chapters = navigation.flatMap(

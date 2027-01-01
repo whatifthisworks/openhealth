@@ -1,0 +1,56 @@
+---
+title: Qualität im Alltag
+description: Arbeitsanweisungen für Dokumente, Personal, Lieferanten, Entwicklung und Änderungen. Jede Entscheidung muss sich einem Produktstand zuordnen lassen.
+---
+
+Diese Abläufe sind ein **Vorschlag für das OpenHealth-Team**. Vor der Einführung den [Geltungsbereich](/qms/) festlegen, Personen und Vertretungen einsetzen, Verfahren genehmigen und die erste Durchführung prüfen. Die [Arbeitsblätter](/vorlagen/) enthalten die Felder für die interne Ablage.
+
+## Dokumente und Aufzeichnungen lenken
+
+Die Qualitätsleitung führt eine Dokumentenliste. Jedes Dokument erhält Kennung, Titel, Eigentümer, Version, Status, Produktbezug, Prüfer, Freigabe, gültig ab, nächste Prüfung und Aufbewahrungsregel. Externe Kataloge und Normen mit Lieferquelle und Fassung mitführen.
+
+1. Autor erstellt einen Entwurf und beschreibt den Änderungsgrund. Eine fachkundige zweite Person prüft Inhalt, betroffene Arbeitsplätze, Verweise und notwendigen Schulungsumfang.
+2. Die zuständige Rolle gibt eine eindeutig gekennzeichnete Fassung frei. Nur diese Fassung am Arbeitsplatz bereitstellen. Alte Fassungen sperren, archivieren und anhand von Stichproben auf verbliebene Kopien prüfen.
+3. Ausgefüllte Nachweise einschließlich fehlgeschlagener Läufe versioniert und zugriffsbeschränkt ablegen. Korrekturen als nachvollziehbaren Nachtrag mit Autor, Zeitpunkt und Grund anfügen. Dateiprüfsummen dokumentieren Integrität, aber keine fachliche Zustimmung.
+4. Zugriff, Wiederherstellbarkeit und Lesbarkeit regelmäßig prüfen. Löschung erst nach Ablauf der einschlägigen Fristen und Klärung laufender Verfahren. Das öffentliche Repository enthält nur leere Vorlagen und synthetische Beispiele.
+
+## Personal und Werkzeuge qualifizieren
+
+| Aufgabe | Nachweis vor Übernahme | Erneute Prüfung |
+| --- | --- | --- |
+| Fachprüfung | Erfahrung im Verfahren, bearbeiteter Referenzfall und dokumentierte Gegenprüfung | Wechsel von Katalog oder Zielquartal |
+| Entwicklung und Review | Schulung zu Modulgrenzen, Sicherheit und Risiken. Beispieländerung mit negativem Test | Neue Architektur, ungewohnte Änderung oder Fehlerserie |
+| Release und Support | Übung zur Signaturprüfung, Rückkehr und Alarmierung mit Stellvertretung | Neuer Lieferweg oder gescheiterte Übung |
+| Audit und Regulatorik | Fachkenntnis, Unabhängigkeit von der geprüften Arbeit, dokumentierte Befugnisse | Änderung des Geltungsbereichs oder der Rolle |
+
+Auch Werkzeuge für Build, automatisierte Prüfungen und QMS-Ablage können Fehler verbergen. Für jedes kritische Werkzeug Zweck, Version, Risiko und Eignung festhalten. Beispielsweise einen synthetischen Testbericht mit fehlendem Pflichtfall einspeisen. Die Freigabe muss abbrechen. Nach Änderungen des Auswerters den Test wiederholen und das Ergebnis sichern.
+
+## Zulieferer und Fremdsoftware steuern
+
+Den [Abhängigkeitsbestand](/abhaengigkeiten/) mit Datenlieferanten, Hosting, externen Prüfern und Dienstleistern ergänzen. Auch frei verfügbare Software ohne vertraglichen Support braucht einen internen Verantwortlichen.
+
+- **Auswahl** anhand der Folgen eines Ausfalls treffen. Für eine Arzneimitteldatenquelle Aktualität, Herkunft, Korrekturweg und Abdeckung prüfen. Für einen Identitätsdienst Sperrung, Verfügbarkeit und Wiederanlauf testen.
+- **Vereinbarung** mit Leistungsgrenzen, zugesicherten Versionen, Änderungen, Meldewegen, Unterauftragnehmern, Wartungsende und Übergabe festhalten. Fehlen Zusagen, kompensierende Kontrollen und Ersatzweg dokumentieren.
+- **Annahme** mit Herkunft, Version, Lizenz, Integrität, bekannten Fehlern, Schnittstellentests und Ablehnungsgrund protokollieren. Bei einer fehlerhaften Lieferung den betroffenen Stand sperren und alle ausgelieferten Varianten ermitteln.
+- **Neubewertung** bei Vorfall, Versionssprung, Eigentümerwechsel, geändertem Vertrag oder Wartungsende auslösen. Entscheidung über Weiterverwendung, Einschränkung oder Austausch festhalten.
+
+## Eine Änderung bis zur Freigabe verfolgen
+
+| Station | Was geprüft wird | Ergebnis |
+| --- | --- | --- |
+| Eingang | Fehler, Nutzerwunsch, Vorschriftenänderung oder Sicherheitsmeldung. Betroffene Versionen und Standorte feststellen. | Änderungs-ID, Dringlichkeit und Sofortmaßnahme |
+| Auswirkung | Zweck, Risikoklasse, KBV-Antragsangaben, TI-Bestätigung, Datenschutz, UDI, Lieferanten und Schulungen prüfen. Bei Bedarf vor Umsetzung externe Zustimmung einholen. | Freigegebener Umfang, Prüfplan und betroffene Akten |
+| Umsetzung | Akzeptanzkriterien und Architektur vorab prüfen. Code, Migration und Konfiguration mit Review dem Auftrag zuordnen. | Commit, Review, aktualisierte Anforderungen und [Risikodatei](/risikomanagement/) |
+| Prüfung | Funktion, Schnittstellen, Sicherheit, Bedienung und Rückweg am identifizierten Kandidaten prüfen. Abweichungen protokollieren. | [Testbericht](/teststrategie/), Fehlerliste, Wiederholungsnachweise |
+| Übergabe | Signatur, vollständiges Paket, gesperrte Funktionen, Installationsvoraussetzungen, Hinweise und Support prüfen. | Freigabe oder begründete Sperre mit Empfängerliste |
+| Nachkontrolle | Stichproben nach Auslieferung, Beschwerden, Störungen und Rückmeldungen der Nutzer auswerten. | Abschluss, erneute Änderung oder [Korrekturverfahren](/marktbeobachtung/) |
+
+**Beispiel Katalogwechsel.** Beim Übergang ins nächste Quartal den alten und neuen Stand mit Wirksamkeitsdatum sichern. Einen Fall vor, am und nach dem Stichtag prüfen. Eine frühere Verordnung muss im richtigen Kontext lesbar bleiben. Ein falsch datiertes Update muss erkennbar abgewiesen werden. Für die Rückkehr einen konsistenten Datenstand vorsehen.
+
+## Sonderfälle behandeln
+
+**Dringende Korrektur.** Sicherheitsverantwortliche bewerten parallel die Meldepflicht. Den betroffenen Weg sofort begrenzen. Auch unter Zeitdruck Umfang, Mindesttests, Prüfer, Abbruch, Rückweg und Empfänger festhalten. Verschobene Zusatzprüfungen terminieren. Gesetzliche oder vertragliche Voraussetzungen bleiben bestehen.
+
+**KI-Modellwechsel.** Lieferant, Modellkennung, Eingabeaufbereitung, erlaubte Daten und menschliche Kontrolle fixieren. Für den jeweiligen Zweck Testfälle, Teilgruppen, unzulässige Ausgaben und Schwellen vorab festlegen. Bei unklarer Modellversion oder nicht reproduzierbarer Leistung die Funktion gesperrt lassen. Fallback ohne KI und kontrollierte Abschaltung proben.
+
+**Außerbetriebnahme.** Betroffene Installationen ermitteln, Supportende ankündigen, Export und Übernahme prüfen, Zugänge widerrufen, Geheimnisse wechseln und die Löschung bei Dienstleistern nachweisen. Laufende Aufbewahrungs-, Melde- und Überwachungspflichten mit verantwortlicher Stelle weiterführen.

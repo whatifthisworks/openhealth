@@ -1,0 +1,46 @@
+---
+title: Risikomanagement
+description: Gefährdungen erkennen, Schutzmaßnahmen überprüfen und das verbleibende Risiko je Produktversion beurteilen.
+---
+
+Für OpenHealth werden zunächst nur **hypothetische Fehlerketten** beschrieben. Eine dokumentierte Risikoannahme oder ein bestandener Versuch lässt sich daraus nicht ableiten. Im MDR-Fall sind insbesondere [Anhang I Nr. 1 bis 9 und 17 MDR](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101) maßgeblich. Als Arbeitshilfe die Anwendbarkeit von [ISO 14971](https://www.iso.org/standard/14971) prüfen.
+
+## Vor dem ersten Test
+
+Die Risikoleitung legt im Plan fest, welche Varianten, Nutzer, Systeme und Lebensphasen erfasst sind. Von Installation und Schulung über normale Anwendung, vorhersehbare Fehlbedienung, Ausfall und Update bis zur Stilllegung prüfen. Für jedes Risiko Fachperson und Entscheidungsbefugnis benennen.
+
+Schadensschwere und Wahrscheinlichkeit des Schadens getrennt begründen. Definieren, wann die Daten für eine Schätzung ausreichen, welche Kriterien zur Akzeptanz gelten und wann eine weitere fachliche Bewertung notwendig ist. **Unbekannte Wahrscheinlichkeit bleibt unbekannt.** Eine bestandene Testserie liefert keine klinische Schadensrate. Bei unklaren schweren Folgen die Nutzung bis zur Klärung sperren.
+
+## Offene Beispielszenarien
+
+| Risiko und Ereignisfolge | Möglicher Schaden | Vorgesehene Kontrolle und Gegenprobe |
+| --- | --- | --- |
+| RISK-01 · Zwei Akten sind geöffnet. Nach dem Wechsel trifft eine verspätete Antwort für die vorige Person ein. | Fremder Befund beeinflusst die Entscheidung oder wird offengelegt. | Antwort an Akte und Auftrag binden. Mit zwei synthetischen Akten die Reihenfolge umkehren. Anzeige, Speicherung und Export dürfen nichts vermischen. |
+| RISK-02 · Nach einem Verbindungsabbruch wird eine Übermittlung erneut ausgelöst. | Eine Verordnung wird doppelt bearbeitet oder fehlt unerkannt. | Eindeutige Auftragskennung und nachvollziehbaren Versandzustand vorsehen. Nach fehlender Quittung zuerst Status klären. Genau eine Buchung belegen. |
+| RISK-03 · Ein Laborwert kommt mit einer unbekannten Einheit an. | Eine falsche Größenordnung wird klinisch interpretiert. | Quelle und Einheit mitführen. Unbekannte Zuordnung zur Klärung sperren. Referenzwerte mit unterschiedlichem Dezimaltrennzeichen und fehlender Einheit durchspielen. |
+| RISK-04 · Die Ausdruckskalierung verschiebt ein Kreuz in das Nachbarfeld. | Der Empfänger führt eine andere Leistung aus. | Druckprofil begrenzen und physische Maßprobe auf dem Zielgerät wiederholen. [P3-38 und H2](/hmv-einreichung/) mit Sollwert, Messwert und Gegenprüfung verbinden. |
+| RISK-05 · Die Rücksicherung enthält einen noch aktiven Zugang einer inzwischen ausgeschiedenen Person. | Unberechtigter Zugriff auf Akten. | Sperren aus einer unabhängigen Liste abgleichen. Nach Wiederherstellung Konto und alte Sitzung prüfen, bevor die Praxis wieder öffnet. |
+| RISK-06 · Eine KI-Zusammenfassung lässt eine Verneinung aus. | Ein falsch dargestellter Befund wird übernommen. | Entwurf kennzeichnen, Original gegenüberstellen und Übernahme begrenzen. Widersprüche, Verneinungen und fehlende Quellen testen. Unsichere Ausgabe zurückhalten. |
+
+## Kontrollen nachweisen
+
+1. **Gefährdung bis Schaden beschreiben.** Fehlerursache, Ereignisfolge, gefährliche Situation, betroffene Person und mögliche Folgen trennen. Auch fehlende Verfügbarkeit, verspätete Anzeige und vernünftigerweise vorhersehbare Fehlanwendung erfassen.
+2. **Risiko reduzieren.** Im MDR-Fall zuerst ein möglichst sicheres Design, dann technische Schutzmaßnahmen, anschließend Sicherheitsinformationen und nötige Schulung wählen. Prüfen, ob eine Sperre selbst neue Risiken schafft, etwa durch eine Verzögerung im Notfall.
+3. **Zwei Nachweise führen.** Die Codeprüfung belegt, dass die Kontrolle eingebaut ist. Erst der Versuch unter repräsentativen Bedingungen untersucht, ob sie den Schaden tatsächlich verhindert oder vermindert. Soll, Ist, Belege und abweichende Ergebnisse in der [Nachweismatrix](/downloads/nachweismatrix.csv) festhalten.
+4. **Restrisiken entscheiden.** Einzelne Risiken sowie ihr Zusammenwirken beurteilen. Klinisch begründeten Nutzen, verbleibende Unsicherheit, weitere Kontrollmöglichkeiten und erforderliche Nutzerinformation belegen. Bei unvertretbarem Risiko keine Freigabe.
+5. **Fortschreiben.** Neue Beschwerden, Sicherheitsmeldungen, Einsatzorte oder Änderungen einer Datenquelle gegen alle betroffenen Varianten prüfen. Risikobericht und [Überwachungsplan](/marktbeobachtung/) gemeinsam aktualisieren.
+
+## Beispiel einer Nachweiskette
+
+Synthetischer Entwurf für RISK-01. Die folgenden IDs sind lokale Beispiele. Sie bezeichnen keine vorhandenen automatischen Tests.
+
+| Schritt | Inhalt |
+| --- | --- |
+| Nutzerbedarf N-01 | Nach dem Aktenwechsel darf die angezeigte Person nur zu ihren eigenen Befunden passen. |
+| Anforderung REQ-01 | Nur Antworten mit der aktuellen Akten- und Auftragskennung anzeigen. |
+| Kontrolle C-01 | Alte Antwort verwerfen, ausstehende Anzeige zurücksetzen und Ladefehler sichtbar machen. |
+| Verifikation T-01 | Akte A laden, auf B wechseln, Antwort B vor A zustellen. In B darf kein Wert aus A erscheinen. |
+| Validierung U-01 | Repräsentative Anwender erkennen Person und Aktualität auch bei Unterbrechung. Beobachter erfassen Verwechslungen und Hilfebedarf. |
+| Entscheidung | Offen. Testlauf, Beobachtung, Beleg, Restrisikobewertung und Gegenzeichnung fehlen. |
+
+[Arbeitsblatt zur Risikobeurteilung](/vorlagen/) mit dem [Sicherheitskonzept](/sicherheitskonzept/) und der [Datenschutzbewertung](/datenschutz/) verbinden. Die klinischen Folgen, die Sicherheit des Systems und die Auswirkungen auf Betroffenenrechte getrennt bewerten.

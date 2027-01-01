@@ -1,0 +1,44 @@
+---
+title: Muss OpenHealth ein Medizinprodukt sein?
+description: Arbeitsvorschlag für eine administrative Praxissoftware und die gesonderte Prüfung medizinischer Funktionen.
+---
+
+**Nein, nicht pauschal.** Ein System für Termine, Patientenstammdaten, unveränderte Dokumentation und Abrechnung kann als Verwaltungssoftware angeboten werden. Entscheidend sind der vorgesehene Zweck und die konkreten Funktionen der gelieferten Kombination. Die Einordnung des gesamten aktuellen Entwicklungsstands ist offen.
+
+Die [MDR, Art. 2 Nr. 1 und 12 sowie Erwägungsgrund 19](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101) unterscheidet Software mit medizinischer Zweckbestimmung von allgemeiner Software im Gesundheitswesen. Die [europäische Orientierung MDCG 2019-11 Rev. 1, Abschnitt 7 und Anhang I](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf) erläutert modulare Systeme und administrative Anwendungen. Der Leitfaden unterstützt die Bewertung. Für die konkrete Variante ist eine begründete Entscheidung erforderlich.
+
+## Erster Lieferumfang als Praxissoftware
+
+**Entwurf der Zweckbestimmung.** OpenHealth unterstützt Praxispersonal bei der Organisation von Terminen, der Verwaltung von Stammdaten, der unveränderten Ablage und Wiedergabe fachlich erstellter Dokumente sowie der Abrechnung bereits festgelegter Leistungen. In dieser Variante erzeugt die Software keine eigenen patientenbezogenen diagnostischen oder therapeutischen Empfehlungen und übernimmt keine medizinische Überwachung.
+
+Dieser Text beschreibt eine **Zielvariante**. Vor Verwendung müssen Oberfläche, Hintergrunddienste, aktivierbare Module, APIs, Anleitung, Vertrieb und Werbeaussagen die Abgrenzung tatsächlich einhalten. Ein Haftungsausschluss reicht dafür nicht.
+
+| Bereich | Für die administrative Variante vorsehen | Vor Freischaltung gesondert beurteilen |
+| --- | --- | --- |
+| Empfang und Terminbuchung | Anliegen aufnehmen, freie Zeiten zeigen, Personal ordnet zu | Symptome interpretieren und Behandlungsdringlichkeit festlegen |
+| Akte, Labor und Medikation | Fremdbefund mit Quelle und Einheit unverändert anzeigen, verordnete Dosis dokumentieren | Werte klinisch bewerten, Wechselwirkungen patientenspezifisch beurteilen, Dosis berechnen oder einen Alarm erzeugen |
+| Testdiagnostik | Vorgegebene Testwerte, Urheber und Messzeitpunkt erfassen | Antworten auswerten, individuelle Risiken oder eine Verdachtsdiagnose ableiten |
+| Physiotherapie | Bereits ausgestellte Verordnung erfassen, Termine und Zuzahlungen verwalten | Konkrete Behandlung, Intensität oder nächste Übung aus dem Verlauf ableiten |
+| Abrechnung | Erbrachte Leistung übernehmen, Rechnung erstellen, Zahlung zuordnen | Aus Behandlungsdaten ableiten, welche medizinische Maßnahme als Nächstes durchzuführen ist |
+| KI und Sprache | Reine Organisationsaufgaben klar begrenzen | Befunde auswählen, zusammenfassen, priorisieren oder klinisch relevante Inhalte verändern |
+| Geräte und Datenimport | Unveränderten Transport und Herkunft belegen | Gerät steuern, sicherheitsrelevante Signale verarbeiten oder aus Proben diagnostische Ergebnisse ableiten |
+
+## Grenzfall Heilmittelverordnung
+
+Die [Regeln im öffentlichen Quellstand](https://github.com/whatifthisworks/openhealth/blob/b492435dbd26933099032ca4d35c7dcc9b9b27ce/shared/hmv/rules.ts#L145-L176) berücksichtigen unter anderem Alter, Diagnose, Symptomatik und Verordnungsmenge. Deshalb würde eine Beschreibung als bloße Druckfunktion zu kurz greifen.
+
+Für jede Regel prüfen, ob sie eine bereits getroffene Verordnung auf formale oder vertragliche Zulässigkeit kontrolliert oder die Therapieentscheidung medizinisch beeinflussen soll. Wortlaut, Zeitpunkt, Sperrwirkung, Vorauswahl und einen Fall mit geänderter Eingabe festhalten. Die Fachprüfung begründet, welche Handlung die Ausgabe auslösen soll. Bis zur Klärung die ärztliche Verordnungsfunktion aus der administrativen Lieferung ausnehmen. Der [KBV-Nachweis für Muster 13](/germany/hmv/) bleibt ein eigener Vorgang.
+
+## Die Trennung technisch belegen
+
+1. **Lieferliste erstellen.** Erlaubte Module, Versionen, Hintergrundaufgaben, Schnittstellen und Abhängigkeiten benennen. Für jede ausgeschlossene Funktion dokumentieren, wie ihre Aktivierung verhindert wird.
+2. **Negativtest durchführen.** Auf einer frischen Installation und nach einem Update mit synthetischen Konten prüfen, dass ausgeschlossene Funktionen weder über Oberfläche noch über Direktlink, API, Import, geplante Aufgabe oder wiederhergestellte Konfiguration verfügbar sind. Erwartung und tatsächliche Antwort sichern.
+3. **Gemeinsame Komponenten prüfen.** Falls ein medizinisches Modul angebunden wird, dessen Datenwege, Identitätszuordnung, Fehlerzustände und Einfluss auf gemeinsame Komponenten bewerten. Herstellergrenzen, Zubehör und notwendige Abhängigkeiten in die Bewertung einbeziehen. Ein eigener Menüpunkt oder Prozess beweist keine wirksame Trennung.
+4. **Entscheidung dokumentieren.** [Arbeitsblatt zur Abgrenzung](/vorlagen/) ausfüllen. Bei unklarer Zweckbestimmung die Funktion zurückstellen und fachlich oder über den passenden [Statusantrag nach § 6 MPDG](https://www.gesetze-im-internet.de/mpdg/__6.html) klären. Bei jeder wesentlichen Änderung erneut bewerten.
+
+## Was trotzdem zu tun ist
+
+- **Immer vorbereiten** · Verantwortlichkeiten, nachvollziehbare Änderungen, Tests, IT-Sicherheit, Datenschutz, Lieferanten, Rückweg und Support in der [Zulassungsakte](/zulassungsakte/) führen.
+- **Je Angebot prüfen** · [KBV-Themen](/germany/kbv/), [Interoperabilität](/germany/telematics/), [TI-Bestätigungen](/germany/ti-services/), Vertragswege, KI, Cloud und [weitere Produktpflichten](/regelwerke/) separat entscheiden.
+- **Bei dokumentierter administrativer Abgrenzung** · Für diesen Umfang entfällt ein Hersteller-QMS aus der MDR, sofern auch kein anderer MDR-Tatbestand wie Zubehör greift. Ein schlankes [Qualitätsverfahren](/qualitaetsprozesse/) bleibt sinnvoll. Andere QMS-Pflichten oder Vertragsbedingungen einzeln prüfen.
+- **Nur bei einschlägigem Zweck** · [Medizinprodukterecht und Klassifizierung](/germany/medical-devices/), [Hersteller-QMS](/qms/) und [Produktakte](/produktakte/) vertiefen. Die Klasse I ist keine Auffangkategorie für Verwaltungssoftware.

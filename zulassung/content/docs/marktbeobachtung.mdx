@@ -1,0 +1,46 @@
+---
+title: Marktbeobachtung und Vigilanz
+description: Beschwerden aufnehmen, Meldepflichten parallel prüfen, Fehlerursachen beheben und die Wirkung von Korrekturen nachweisen.
+---
+
+**Bei einem möglichen Sicherheitsproblem sofort eskalieren.** Den betroffenen Weg absichern, Verantwortliche und Vertretung alarmieren, Kenntniszeit mit Zeitzone sichern und eine geschützte Vorgangsakte öffnen. Die nachfolgenden Rollen und Abläufe sind ein Arbeitsentwurf. Für eine tatsächliche Meldung die zuständige Stelle und das aktuelle Verfahren prüfen.
+
+## Hinweise aufnehmen und eingrenzen
+
+Support erfasst Ereigniszeit, Eingangskanal, Produkt, Build, Konfiguration, betroffene Funktionen, mögliche Folgen, bereits getroffene Schritte und Rückkontakt. Nur erforderliche Daten über geschützte Kanäle übernehmen. Keine Patientendaten oder Sicherheitsdetails in öffentliche Tickets eintragen.
+
+Die Einsatzleitung trennt sofortige Gefahrenabwehr, Sicherung der Belege und Ursachenanalyse. Sie ermittelt weitere betroffene Versionen und Empfänger, hält den Ersatzbetrieb fest und legt den nächsten Entscheidungstermin fest. Jede Meldepflicht bekommt eine verantwortliche Person, eigene Frist, Empfänger und Versandnachweis.
+
+## Welche Meldewege parallel prüfen?
+
+| Auslöser | Entscheidung und Frist |
+| --- | --- |
+| Mögliches schwerwiegendes Vorkommnis mit einem MDR-Produkt | Hersteller bewertet unverzüglich. Nach [Art. 87 MDR](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101) bei schwerwiegender Gefahr für die öffentliche Gesundheit spätestens zwei Tage ab Kenntnis der Gefahr, bei Tod oder unvorhergesehener schwerwiegender Verschlechterung spätestens zehn Tage ab Kenntnis des Vorkommnisses, sonst bei meldepflichtigem schwerwiegendem Vorkommnis spätestens 15 Tage ab Kenntnis. Kausalitätskriterien und Ausnahmen prüfen. Bei Unsicherheit fristgerecht melden, gegebenenfalls vorläufig. |
+| Sicherheitskorrekturmaßnahme im Feld (FSCA) | Nach Art. 87 Abs. 8 MDR grundsätzlich vor Durchführung ohne ungebührliche Verzögerung melden. Bei Dringlichkeit notwendige Sofortmaßnahmen und Gründe dokumentieren. Sicherheitsanweisung, betroffene Produktkennungen und Rücklauf nach Art. 89 kontrollieren. |
+| Verletzung des Schutzes personenbezogener Daten | Nach [Art. 33 und 34 DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu) meldet der Auftragsverarbeiter dem Verantwortlichen unverzüglich. Dieser meldet der zuständigen Aufsicht unverzüglich, möglichst binnen 72 Stunden nach Bekanntwerden, außer bei voraussichtlich fehlendem Risiko. Verzögerung begründen. Bei voraussichtlich hohem Risiko Betroffene unverzüglich benachrichtigen, Ausnahmen prüfen. Jede Verletzung dokumentieren. |
+| Aktiv ausgenutzte Schwachstelle oder schwerwiegender Sicherheitsvorfall bei erfasstem Produkt mit digitalen Elementen | Anwendbarkeit einschließlich sektoraler Ausschlüsse und Rolle prüfen. Für erfasste Hersteller gilt [Art. 14 CRA](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) seit 11.09.2026. Über die zentrale Meldeplattform unverzüglich frühwarnen, spätestens binnen 24 Stunden ab Kenntnis. Ergänzende Meldung binnen 72 Stunden ab Kenntnis, soweit Angaben fehlen. Abschluss bei Schwachstelle binnen 14 Tagen nach Verfügbarkeit der Abhilfe, bei Vorfall binnen eines Monats nach Vorfallmeldung. Nutzerinformation gesondert prüfen. |
+| Störung einer zertifizierten Funktion, TI-Anbindung oder eines zugesagten Dienstes | Antragsänderungen, betroffene Bescheide, aktuelle Vorgaben des Partners, [BSIG und Lieferpflichten](/germany/distribution/) prüfen. Verantwortliche Stellen unabhängig von den anderen Meldewegen einschalten. |
+
+Diese Höchstfristen sind keine Wartezeiten. Den [BfArM-Meldeweg für Hersteller](https://www.bfarm.de/DE/Medizinprodukte/Antraege-und-Meldungen/Vorkommnis-melden/Hersteller-und-Bevollmaechtigte/_artikel.html) mit aktueller Formularfassung und Zuständigkeit abgleichen. Für [Betreiber und Anwender](https://www.bfarm.de/DE/Medizinprodukte/Antraege-und-Meldungen/Vorkommnis-melden/Anwender-Betreiber-Haendler/_node.html) gelten eigene Pflichten. IVDR-Fälle nach [Art. 82 ff. IVDR](https://eur-lex.europa.eu/eli/reg/2017/746/oj/deu) getrennt beurteilen.
+
+## Korrektur und Vorbeugung (CAPA)
+
+1. **Eindämmen.** Beispiel mit synthetischen Daten. Ein Wiederholungsversuch erzeugt zwei Buchungen. Betroffene Übermittlungsart aussetzen, Empfänger abstimmen und doppelte Vorgänge kontrolliert klären.
+2. **Ursache ermitteln.** Ablauf rekonstruieren, Hypothesen und Gegenproben sichern. Beispielhypothese ist eine fehlende Wiedererkennung nach Verbindungsabbruch. Vergleichbare Versandwege auf denselben Mechanismus untersuchen.
+3. **Maßnahme freigeben.** Korrektur des Einzelfalls, Beseitigung der Ursache und Vorbeugung für weitere Wege getrennt planen. Verantwortliche, Termin, Ressourcen und neue Risiken festlegen. [Änderungsprozess](/qualitaetsprozesse/) anwenden.
+4. **Wirksamkeit belegen.** Vorher festlegen, wie geprüft wird. Beispielsweise je unterstützter Version 20 synthetische Abbruch- und Wiederholungsfälle mit genau einer Buchung und ohne verlorenen Auftrag. Zusätzlich vereinbarte Beobachtungszeit und Fallzahl für den Rücklauf erreichen. Die Zahlen sind ein Übungsbeispiel.
+5. **Abschließen oder wieder öffnen.** Eine zweite Person prüft Ergebnisse und verbleibende Risiken. Bei erneutem Fehler oder unzureichender Beobachtung bleibt die Maßnahme offen. Betroffene Akten aktualisieren und die Leitung informieren.
+
+## Überwachung nach dem Inverkehrbringen
+
+Der Hersteller legt den Überwachungsplan (PMS) gemäß [Art. 83 bis 86 und Anhang III MDR](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02017R0745-20260101) vor Markteinführung an. Beschwerden, Servicefälle, Literatur, Sicherheitsmeldungen, vergleichbare Produkte und klinische Nachbeobachtung aktiv auswerten. Je Datenquelle Methode, Prüfrhythmus, Bezugsgröße, Schwelle, Beobachtungszeitraum und Eskalation vorab bestimmen.
+
+Beispiel für einen Trend ist die Zahl bestätigter Zuordnungsfehler pro 1.000 Übernahmen je Version. Eine geänderte Fallzahl oder bessere Erkennung kann die Quote verändern. Signifikante Zunahmen von Häufigkeit oder Schwere nach den Kriterien des Art. 88 auf eine Trendmeldung prüfen. Ein schwerwiegendes Einzelereignis sofort beurteilen.
+
+| MDR-Klasse | Bericht und Aktualisierung |
+| --- | --- |
+| I | PMS-Bericht nach Art. 85 bei Bedarf aktualisieren und der zuständigen Behörde auf Ersuchen bereitstellen. |
+| IIa | Regelmäßig aktualisierter Sicherheitsbericht (PSUR) nach Art. 86 bei Bedarf, mindestens alle zwei Jahre. |
+| IIb und III | PSUR mindestens jährlich aktualisieren. Den Übermittlungsweg für Klasse III und implantierbare Produkte gesondert prüfen. |
+
+Im PSUR Nutzen-Risiko-Schlussfolgerung, wesentliche PMCF-Ergebnisse, Absatz, geschätzte Nutzerpopulation und nach Möglichkeit Anwendungshäufigkeit berücksichtigen. Berichte, Rückrufe und Wirksamkeitskontrollen in [Risikodatei](/risikomanagement/), [Produktakte](/produktakte/) und [Leitungsbewertung](/audit/) zurückführen.

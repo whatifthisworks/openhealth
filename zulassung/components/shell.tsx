@@ -38,6 +38,16 @@ import review from '@/generated/review.json'
 
 const icons: Record<string, LucideIcon> = {
   '/': LayoutGrid,
+  '/produktgrenze/': Route,
+  '/zulassungsakte/': FileStack,
+  '/qms/': ClipboardCheck,
+  '/qualitaetsprozesse/': Network,
+  '/risikomanagement/': ShieldCheck,
+  '/produktakte/': FileChartColumn,
+  '/marktbeobachtung/': HeartPulse,
+  '/audit/': BadgeCheck,
+  '/regelwerke/': BookOpen,
+  '/vorlagen/': FilePenLine,
   '/planung/': Route,
   '/germany/': ClipboardCheck,
   '/entscheidungen/': CircleDashed,

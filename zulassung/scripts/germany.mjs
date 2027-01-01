@@ -470,6 +470,16 @@ export function germanyFiles(version, onReview) {
   chapters.delete('index')
   // The downloaded handbook also works as a standalone Markdown document.
   const guides = [
+    'produktgrenze',
+    'zulassungsakte',
+    'regelwerke',
+    'qms',
+    'qualitaetsprozesse',
+    'risikomanagement',
+    'produktakte',
+    'marktbeobachtung',
+    'audit',
+    'vorlagen',
     'planung',
     'einreichung',
     'sicherheitskonzept',

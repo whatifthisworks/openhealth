@@ -9,6 +9,7 @@ import { origin } from '@/lib/site.mjs'
 import { GuideSections } from '@/components/guide-sections'
 import { Overview } from '@/components/overview'
 import { SystemPaths } from '@/components/system-paths'
+import { Dossier } from '@/components/akte'
 import { Inventory } from '@/components/inventory'
 
 type Props = { params: Promise<{ slug?: string[] }> }
@@ -80,6 +81,7 @@ export default async function Page({ params }: Props) {
             GuideSections,
             Inventory,
             SystemPaths,
+            ...(page.slugs[0] === 'zulassungsakte' && { table: () => <Dossier /> }),
             ...(procedure && { h2: 'h2' as const }),
           }}
         />
